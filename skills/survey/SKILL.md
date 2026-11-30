@@ -34,4 +34,4 @@ Each with your recommendation.
 
 What another piece of work in the project would need to know, such as the domain's terms, how work here is checked and its traps, goes to `.work/knowledge.md` instead. When you create that file, add `@.work/knowledge.md` to the project's `CLAUDE.md`.
 
-Report the bottom line and the open decisions to the user.
+Report the bottom line and the open decisions to the user, in their language.

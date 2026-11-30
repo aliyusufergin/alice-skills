@@ -26,5 +26,5 @@ Work that spans sessions keeps its spec, handover (`next.md`), journal, a list o
 Say what a skill will do for them, in their words rather than these names. For example:
 
 - `/spec`: "writes a one-page plan that later sessions read, so you never have to explain this again". Tell them to type `/spec` to start it.
-- `/step`: "picks up where we left off". In a new session they can type `/step` or just say to continue.
+- `/step`: "picks up where we left off". In a new session they can type `/step` or just say to continue. After `/compact` they need type nothing.
 - `/steer`: they never need to name it; telling you what changed is enough.

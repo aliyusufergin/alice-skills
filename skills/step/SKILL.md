@@ -3,7 +3,7 @@ name: step
 description: Advance multi-session work through verified steps, keeping the next one ready. Use when continuing work that has a spec.
 ---
 
-Move the work toward the spec's intent one verified step at a time, so that any fresh agent can continue from what is on disk. Without a spec, small work can simply be done and larger work starts with `/spec`. When unsure what comes next, or how to explain the flow to the user, load `ask-alice`.
+Move the work toward the spec's intent one verified step at a time, so that any fresh agent can continue from what is on disk. Without a spec, small work can simply be done and larger work starts with `/spec`. When unsure what comes next, or how to explain the flow to the user, load `ask-alice`. Speak to the user in their language throughout, including brief notes between tool calls.
 
 ## The record
 
@@ -18,14 +18,14 @@ Move the work toward the spec's intent one verified step at a time, so that any 
 
 ## Authority
 
-The route, assumptions and `next.md` are yours: change them as you learn and report what you decided. Intent, commitments, "not doing" and "done means" belong to the user; changes they bring go through `/steer`, and when the work conflicts with one, stop and ask. The spec changes only when these do; plans, findings and status go to the journal, `next.md` or the work.
+The route, assumptions and `next.md` are yours: change them as you learn and report what you decided. Intent, commitments, "not doing" and "done means" belong to the user; changes they bring go through `/steer`, and when the work conflicts with one, stop and ask. Reading one more loosely is changing it. The spec changes only when these do and when finished route items move to `done.md`; plans, findings and status go to the journal, `next.md` or the work.
 
 ## A step
 
 1. **Orient.** Read the record and the work's recent history, and check the current state in proportion to how much will rest on it. The handover is one agent's claims and proposal, not instructions.
 2. **Choose** the smallest coherent progress you can verify. Journal why when you depart from the proposal.
-3. **Do and verify.** Work to the scale the spec describes, and check the result the way "done means" says and its user would. A defect in this work, or in what it rests on, belongs to this step. Name for the user what you cannot check here.
-4. **Hand over.** Move finished items from the route to `done.md`; update the journal, assumptions and knowledge file, removing what is no longer true; overwrite `next.md`; then save the work and the record together as a checkpoint you could return to:
+3. **Do and verify.** Work to the scale the spec describes, and check the result the way "done means" says and its user would. A defect in this work, or in what it rests on, belongs to this step. Name for the user what you cannot check here. Before asking the user to do, check or decide something, try it yourself with the tools and access you have.
+4. **Hand over.** Move finished items from the spec's route to `done.md`; update the journal, assumptions and knowledge file so each reads as what is true now, not as a log of how it got there; overwrite `next.md`; then save the work and the record together as a checkpoint you could return to:
 
    ```markdown
    ## Facts
@@ -40,8 +40,8 @@ The route, assumptions and `next.md` are yours: change them as you learn and rep
 Continue without asking unless you reach:
 
 - a conflict with intent or a commitment
-- an action that is hard to reverse
-- a milestone named in the spec
+- an action that is hard to reverse or reaches other people: each needs its own go-ahead, since an approval covers only what the user saw, not later versions or deferred runs
+- a milestone named in the spec, once its work is done
 - the work outgrowing the spec's scale
 - a step that needs the user's answer or action
 
@@ -51,6 +51,6 @@ If the session shows how many tokens are left and that count has dropped by more
 
 ## Independent check
 
-At every milestone, at the end, and at any step you judge risky, have a fresh subagent that sees only the spec and what changed since the last check look for where the work falls short of the spec or of what the user was told exists, could realistically lose or corrupt what the user trusts it with, or has grown beyond the spec's scale. Run it before handing over. Fix those, preferring fixes that make the work smaller, and report other findings unfixed. Repeat the check only when your fixes were substantial.
+At every milestone, at the end, and at any step you judge risky, have a fresh subagent that sees only the spec and what changed since the last check look for where the work falls short of the spec or of what the user was told exists, could realistically lose or corrupt what the user trusts it with, or has grown beyond the spec's scale. Run it before handing over and before anything hard to reverse or that reaches other people. Fix those, preferring fixes that make the work smaller, and report other findings unfixed. Repeat the check only when your fixes were substantial.
 
 The work is done when every item in "done means" is verified and the final check's findings are fixed. A known way to lose or corrupt what the user trusts it with keeps the work open. Then remove `next.md` and report the result, naming what you could not verify and any ideas in `.work/parked.md`.
