@@ -19,7 +19,7 @@ The usual path is clarify, then survey if needed, then spec, then step after ste
 
 ## The record
 
-Work that spans sessions keeps its spec, handover (`next.md`), journal, a list of finished items (`done.md`) and any survey in `.work/<name>/`. The user owns the spec except its route and assumptions. `.work/knowledge.md` is shared by all work in the project, and `.work/parked.md` holds separate ideas for later. `/step` describes each file.
+Work that spans sessions keeps its spec, handover (`next.md`), journal, a list of finished items (`done.md`) and any survey in `.work/<name>/`. The user owns the spec except its route and assumptions. `.work/knowledge.md` is shared by all work in the project, `.work/parked.md` holds separate ideas for later, and `.work/setup.md` lists what the work installed or changed outside the project and how to undo it. `/step` describes each file.
 
 ## Telling the user
 

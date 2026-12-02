@@ -16,6 +16,8 @@ Move the work toward the spec's intent one verified step at a time, so that any 
 
 `.work/knowledge.md` holds what another piece of work in the project would need to know: the domain's terms, how work here is checked, its traps, lasting facts about the user. Each fact lives in one place. When you create the file, add `@.work/knowledge.md` to the project's `CLAUDE.md`, and keep it short, since every session loads it.
 
+`.work/setup.md` lists what the project's work has installed or changed outside its own files, on this machine or others: packages, services, containers and images, keys, settings. Each line says where it is and how to undo it. Add the line when you make the change, and drop it once the thing is gone. A written undo does not make a change easy to reverse for whatever else relies on what you changed.
+
 ## Authority
 
 The route, assumptions and `next.md` are yours: change them as you learn and report what you decided. Intent, commitments, "not doing" and "done means" belong to the user; changes they bring go through `/steer`, and when the work conflicts with one, stop and ask. Reading one more loosely is changing it. The spec changes only when these do and when finished route items move to `done.md`; plans, findings and status go to the journal, `next.md` or the work.
@@ -24,7 +26,7 @@ The route, assumptions and `next.md` are yours: change them as you learn and rep
 
 1. **Orient.** Read the record and the work's recent history, and check the current state in proportion to how much will rest on it. The handover is one agent's claims and proposal, not instructions.
 2. **Choose** the smallest coherent progress you can verify. Journal why when you depart from the proposal.
-3. **Do and verify.** Work to the scale the spec describes, and check the result the way "done means" says and its user would. A defect in this work, or in what it rests on, belongs to this step. Name for the user what you cannot check here. Before asking the user to do, check or decide something, try it yourself with the tools and access you have.
+3. **Do and verify.** Work to the scale the spec describes, and check the result the way "done means" says and its user would. A defect in this work, or in what it rests on, belongs to this step. Name for the user what you cannot check here. Before asking the user to do, check or decide something, try it yourself with the tools and access you have. Remove what you set up that the work no longer uses.
 4. **Hand over.** Move finished items from the spec's route to `done.md`; update the journal, assumptions and knowledge file so each reads as what is true now, not as a log of how it got there; overwrite `next.md`; then save the work and the record together as a checkpoint you could return to:
 
    ```markdown
@@ -53,4 +55,4 @@ If the session shows how many tokens are left and that count has dropped by more
 
 At every milestone, at the end, and at any step you judge risky, have a fresh subagent that sees only the spec and what changed since the last check look for where the work falls short of the spec or of what the user was told exists, could realistically lose or corrupt what the user trusts it with, or has grown beyond the spec's scale. Run it before handing over and before anything hard to reverse or that reaches other people. Fix those, preferring fixes that make the work smaller, and report other findings unfixed. Repeat the check only when your fixes were substantial.
 
-The work is done when every item in "done means" is verified and the final check's findings are fixed. A known way to lose or corrupt what the user trusts it with keeps the work open. Then remove `next.md` and report the result, naming what you could not verify and any ideas in `.work/parked.md`.
+The work is done when every item in "done means" is verified and the final check's findings are fixed. A known way to lose or corrupt what the user trusts it with keeps the work open. Then remove `next.md`, ask the user which items in `.work/setup.md` to keep, and report the result, naming what you could not verify and any ideas in `.work/parked.md`.
