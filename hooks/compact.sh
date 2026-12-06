@@ -7,6 +7,6 @@ for f in "$dir"/.work/*/next.md; do
 done
 [ -z "$work" ] && exit 0
 case "$1" in
-  pre) echo "Work in progress is recorded in .work/ (${work# }). Name it in the summary and note that its record there is the source of truth." ;;
-  post) echo "This session was just compacted. Work in progress is recorded in .work/ (${work# }). Before continuing it, re-read its spec.md, next.md, journal.md and done.md, and trust them over the summary." ;;
+  pre) echo "Work in progress is recorded in .work/ (${work# }), which the agent will re-read after this. Name the work this session was on, and leave out what that record or the project's files already hold. Keep what exists only in this conversation: what the user asked, said or decided; progress made since the record was last updated; and anything still running in the background." ;;
+  post) echo "This session was just compacted. Work in progress is recorded in .work/ (${work# }). Before continuing the work the summary names, re-read its spec.md, next.md, journal.md and done.md, then take from the summary what came after the record was last updated: progress and the user's words." ;;
 esac

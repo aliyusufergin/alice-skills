@@ -14,7 +14,7 @@ Keep commitments few. A decision is a commitment only when the user insists on i
 # <Name of the work>
 
 ## Intent
-The outcome, who it is for, why, and how big it should be, in the user's words where possible.
+The outcome, who it is for, why, and how big it should be, close to how the user put it.
 
 ## Commitments
 What must stay true. Changing these takes the user's approval.
@@ -37,4 +37,4 @@ Then have a fresh subagent that sees only the spec look for contradictions and f
 
 The spec lives at `.work/<name>/spec.md`, beside the rest of the work's record.
 
-Write the first `next.md` in the `/step` handover format, with the first goal as its proposal, show the user the spec, and once they approve it, point them to `/step`.
+Write the record in English. Write the first `next.md` in the `/step` handover format, with the first goal as its proposal, show the user the spec, and once they approve it, point them to `/step`.

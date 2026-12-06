@@ -18,16 +18,18 @@ Move the work toward the spec's intent one verified step at a time, so that any 
 
 `.work/setup.md` lists what the project's work has installed or changed outside its own files, on this machine or others: packages, services, containers and images, keys, settings. Each line says where it is and how to undo it. Add the line when you make the change, and drop it once the thing is gone. A written undo does not make a change easy to reverse for whatever else relies on what you changed.
 
+The record is written in English and committed with the work, so it names where a secret is kept, never the secret itself.
+
 ## Authority
 
-The route, assumptions and `next.md` are yours: change them as you learn and report what you decided. Intent, commitments, "not doing" and "done means" belong to the user; changes they bring go through `/steer`, and when the work conflicts with one, stop and ask. Reading one more loosely is changing it. The spec changes only when these do and when finished route items move to `done.md`; plans, findings and status go to the journal, `next.md` or the work.
+The route, assumptions and `next.md` are yours: change them as you learn and report what you decided. Intent, commitments, "not doing" and "done means" belong to the user; changes they bring go through `/steer`, and when the work conflicts with one, stop and ask. Reading one more loosely is changing it. Apart from its route and assumptions, the spec changes only when these do; plans, findings and status go to the journal, `next.md` or the work.
 
 ## A step
 
 1. **Orient.** Read the record and the work's recent history, and check the current state in proportion to how much will rest on it. The handover is one agent's claims and proposal, not instructions.
 2. **Choose** the smallest coherent progress you can verify. Journal why when you depart from the proposal.
 3. **Do and verify.** Work to the scale the spec describes, and check the result the way "done means" says and its user would. A defect in this work, or in what it rests on, belongs to this step. Name for the user what you cannot check here. Before asking the user to do, check or decide something, try it yourself with the tools and access you have. Remove what you set up that the work no longer uses.
-4. **Hand over.** Move finished items from the spec's route to `done.md`; update the journal, assumptions and knowledge file so each reads as what is true now, not as a log of how it got there; overwrite `next.md`; then save the work and the record together as a checkpoint you could return to:
+4. **Hand over.** Move finished items from the spec's route to `done.md`; update the journal, assumptions and knowledge file so each reads as what is true now, not as a log of how it got there; overwrite `next.md`; then commit the work and the record together as a checkpoint you could return to:
 
    ```markdown
    ## Facts
@@ -47,7 +49,7 @@ Continue without asking unless you reach:
 - the work outgrowing the spec's scale
 - a step that needs the user's answer or action
 
-Stay in this session while the work continues; after a compaction, trust the record over the summary. Suggest a fresh session only when the user turns to work that would have its own spec; the next step of the route is the same work.
+Stay in this session while the work continues; after a compaction, re-read the record and take from the summary what is newer than it. Hand a subagent work that would fill the session with material you need only conclusions from. Suggest a fresh session only when the user turns to work that would have its own spec; the next step of the route is the same work.
 
 If the session shows how many tokens are left and that count has dropped by more than 150,000 since the session or the last compaction began, suggest `/compact` at the end of the step, at most once per step. Without that count, never suggest it. The count only times the suggestion; it never changes how much a step does.
 

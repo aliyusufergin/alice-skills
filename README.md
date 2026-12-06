@@ -36,11 +36,11 @@ In Claude Code:
 
 ## Hooks
 
-The plugin runs a small shell script (`hooks/compact.sh`) around each compaction. When the project has work in `.work/`, it reminds the summary and the agent that the record there is the source of truth; otherwise it prints nothing. It needs `sh`, so on Windows it works only with Git Bash or WSL.
+The plugin runs a small shell script (`hooks/compact.sh`) around each compaction. When the project has work in `.work/`, it asks the summary to keep what exists only in the conversation rather than what the record already holds, and reminds the agent to re-read the record afterwards; otherwise it prints nothing. It needs `sh`, so on Windows it works only with Git Bash or WSL.
 
 ## Recommended setting
 
-Add this to `~/.claude/settings.json` so that `step` can suggest compacting at the end of a step, once more than 150,000 tokens of context are in use:
+Add this to `~/.claude/settings.json` so that `step` can suggest compacting at the end of a step, once a session has used 150,000 tokens of context since it began or was last compacted:
 
 ```json
 "totalTokensReminder": "countdown"

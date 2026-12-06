@@ -11,7 +11,7 @@ Look wider than an exact match: existing tools, adjacent problems whose solution
 
 Stop when further reading would no longer change your recommendation.
 
-For work that fits in one session, report in the conversation and write no file. Otherwise write `.work/<name>/survey.md`. Leave out any section with nothing that bears on a decision:
+For work that fits in one session, report in the conversation and write no file. Otherwise write `.work/<name>/survey.md` in English. Leave out any section with nothing that bears on a decision:
 
 ```markdown
 ## Intent
