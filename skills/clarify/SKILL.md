@@ -1,6 +1,6 @@
 ---
 name: clarify
-description: Turn a rough idea into a shared understanding of what the user wants, including what they meant but did not say. Use when starting something whose intent is still vague or only partly stated.
+description: Turns a rough idea into a shared understanding of what the user wants, including what they meant but did not say. Use when starting something whose intent is still vague or only partly stated.
 ---
 
 Find out what the user wants to be true when this is done. The goal is their intent, not a list of decisions.

@@ -1,0 +1,5 @@
+- Parse the CSV into records, skipping malformed lines with a warning (`rapor.parse`).
+- Group by month and category (`rapor.group`).
+- Print the report (`rapor.text_report`): Turkish month names, `4.627,16 TL` amounts, case-variant categories merged.
+- `--ay YYYY-MM` filter for a single month.
+- `--html DOSYA.html` writes the report as one self-contained HTML page instead of printing it (`rapor.html_report`, `rapor.write_html`); works with `--ay`.

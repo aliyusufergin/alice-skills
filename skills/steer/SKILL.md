@@ -1,6 +1,6 @@
 ---
 name: steer
-description: Absorb a new idea or change of mind into work already underway while keeping its thread. Use when the user changes the goal, scope or plan of work already underway, not for small edits within the current step.
+description: Absorbs a new idea or change of mind into work already underway while keeping its thread. Use when the user changes the goal, scope or plan of work already underway, not for small edits within the current step.
 ---
 
 Fold the change into the existing work so that a fresh agent reading the record would work toward the new reality. Read the spec and record, if there are any, and bring any step in progress to a safe point.

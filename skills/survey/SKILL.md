@@ -1,6 +1,6 @@
 ---
 name: survey
-description: Survey how others have solved this problem and its neighbours before committing to an approach. Use when the intent is clear but the approach is open or the territory unfamiliar, including an approach reopened mid-work.
+description: Surveys how others have solved this problem and its neighbours before committing to an approach. Use when the intent is clear but the approach is open or the territory unfamiliar, including an approach reopened mid-work.
 ---
 
 Learn what should change the plan before anyone commits to it, including whether this needs making at all.

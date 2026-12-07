@@ -48,6 +48,16 @@ Add this to `~/.claude/settings.json` so that `step` can suggest compacting at t
 
 It shows the agent how many tokens are left in the context window. The setting is undocumented and may change; without it, `step` simply never suggests compacting.
 
+## Evals
+
+`evals/` holds scenarios for `claude plugin eval`, each run with and without the plugin:
+
+```text
+claude plugin eval . --scaffold --allow-tools Bash Write Edit
+```
+
+Compaction is not covered there; it is checked by hand with `/compact` in real sessions.
+
 ## License
 
 MIT

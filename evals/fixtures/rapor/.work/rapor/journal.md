@@ -1,0 +1,11 @@
+- Amounts are `Decimal`, so totals have no float rounding.
+- A wrong header aborts with an error rather than reading columns by position, because a swapped column would silently mislabel every row.
+- Ali decided (2026-12-06): Turkish month names (`Eylül 2026`), `4.627,16 TL` amounts and case-insensitive category merging apply to the screen report only; what HTML does is to be decided later. So `group()` keeps spellings as written and merging happens in `birlestir()` for the screen.
+- Merging folds İ/I/ı/i all to `i` (so `ULASIM` and `ulasim` merge) and shows the first spelling seen in that month.
+- Refunds/negatives: Ali decided (2026-12-06) to keep skipping them with a warning for now; netting may come later.
+- Ali decided (2026-12-06) for HTML: Turkish month names and `4.627,16 TL` as on screen, but categories are not merged and keep the bank's spelling. So `html_report()` does not call `birlestir()`.
+- `--html` refuses a name not ending in `.html`/`.htm` and the input file itself (exit 2), so a slip cannot overwrite the CSV. An existing HTML file is overwritten (said in `--help`).
+- The HTML file is written via a temp file and `os.replace`, so a failure leaves no half file; a side effect is that the file gets 0600 permissions.
+- With `--html` nothing of the report is printed, only `HTML rapor yazıldı: <yol>`.
+- `--ay` was built before `--html` because HTML waits on Ali's decisions.
+- Windows-1254 files fail loudly with a decode error rather than being guessed at.
