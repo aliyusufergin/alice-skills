@@ -4,7 +4,7 @@ disable-model-invocation: true
 description: Writes the smallest spec that lets a fresh agent do the intended work safely. Use when clarified work will span more than one session and has no spec yet.
 ---
 
-Capture what must stay true and what done means. How to get there is for the agents doing the work, who will know more than anyone knows now.
+Capture what must stay true and how the user will know the work is done, so later sessions can carry on without the user explaining it again. How to get there is for the agents doing the work, who will know more than anyone knows now.
 
 Work from the conversation, any `survey.md` and `.work/knowledge.md`. Before writing, settle open decisions: ask the user only what changes what gets made and can neither be discovered nor cheaply reversed. Take the rest as assumptions.
 
