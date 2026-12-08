@@ -3,7 +3,7 @@ name: step
 description: Advances multi-session work through verified steps, keeping the next one ready. Use when continuing work that has a spec.
 ---
 
-Move the work toward the spec's intent one verified step at a time, so that any fresh agent can continue from what is on disk. Without a spec, small work can simply be done and larger work starts with `/spec`. When unsure what comes next, or how to explain the flow to the user, load `ask-alice`. Speak to the user in their language throughout, including brief notes between tool calls.
+Move the work toward the spec's intent one verified step at a time, so that any fresh agent can continue from what is on disk. Without a spec, small work can simply be done and larger work starts with `/spec`. Speak to the user in their language throughout, including brief notes between tool calls.
 
 ## The record
 

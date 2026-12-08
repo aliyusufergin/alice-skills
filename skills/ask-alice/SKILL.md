@@ -19,12 +19,12 @@ The usual path is clarify, then survey if needed, then spec, then step after ste
 
 ## The record
 
-Work that spans sessions keeps its spec, handover (`next.md`), journal, a list of finished items (`done.md`) and any survey in `.work/<name>/`. The user owns the spec except its route and assumptions. `.work/knowledge.md` is shared by all work in the project, `.work/parked.md` holds separate ideas for later, and `.work/setup.md` lists what the work installed or changed outside the project and how to undo it. The record is in English and committed at each checkpoint. `/step` describes each file.
+Work that spans sessions keeps its record in `.work/<name>/`; `/step` describes each file and who owns what.
 
 ## Telling the user
 
 Say what a skill will do for them, in their words rather than these names. For example:
 
-- `/spec`: "writes a one-page plan that later sessions read, so you never have to explain this again". Tell them to type `/spec` to start it.
+- `/spec`: "writes down what you want and how you will know it is done, so later sessions never need it explained again". Tell them to type `/spec` to start it.
 - `/step`: "picks up where we left off". In a new session they can type `/step` or just say to continue. After `/compact` they need type nothing.
 - `/steer`: they never need to name it; telling you what changed is enough.

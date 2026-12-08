@@ -13,4 +13,4 @@ Ask only when the answer changes what gets made and you can neither discover it 
 
 You are done when you can state the intent in a few sentences and the user agrees. Then recommend where to go next, and let them choose: work that fits in one session can simply be done, checked the way its user would use it, and saved as a checkpoint, with `/spec` suggested if it grows or is about to reach other people; and work that spans sessions goes to `/spec`, which they start themselves. Either way, `/survey` comes first when the approach is open or the territory unfamiliar.
 
-When unsure where this work goes next, or how to explain the flow to the user, load `ask-alice`. Speak to the user in their language throughout, including brief notes between tool calls.
+Speak to the user in their language throughout, including brief notes between tool calls.
