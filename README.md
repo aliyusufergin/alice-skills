@@ -36,7 +36,7 @@ In Claude Code:
 
 ## Hooks
 
-The plugin runs a small shell script (`hooks/compact.sh`) around each compaction. When the project has work in `.work/`, it asks the summary to keep what exists only in the conversation rather than what the record already holds, and reminds the agent to re-read the record afterwards; otherwise it prints nothing. It needs `sh`, so on Windows it works only with Git Bash or WSL.
+The plugin runs a small shell script (`hooks/compact.sh`) around each compaction. When the project has work in `.work/`, it asks the summary to keep what exists only in the conversation rather than what the record already holds, and reminds the agent to re-read the record afterwards; otherwise it prints nothing. It also prints nothing when a subagent compacts, so a subagent given only part of the work (such as an independent check) is not sent to read the whole record. It needs `sh`, so on Windows it works only with Git Bash or WSL.
 
 ## Recommended setting
 

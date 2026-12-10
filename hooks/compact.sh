@@ -1,5 +1,9 @@
 #!/bin/sh
 # Keeps work recorded in .work/ intact across a compaction. Prints nothing when there is none.
+# A subagent that compacts (its hook input carries agent_id) was given only what its task needs,
+# such as an independent check that sees only the spec; telling it to re-read the record would undo that.
+[ -t 0 ] || input=$(cat)
+printf '%s' "$input" | grep -q '"agent_id"[[:space:]]*:' && exit 0
 dir="${CLAUDE_PROJECT_DIR:-$PWD}"
 work=""
 for f in "$dir"/.work/*/next.md; do
