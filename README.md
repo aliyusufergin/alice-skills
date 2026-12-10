@@ -18,6 +18,7 @@ Every skill is optional. Small, clear work needs none of them.
 | `step` | Continue the work in verified steps, keeping the next one ready |
 | `steer` | Fold a new idea or change of mind into work underway |
 | `ask-alice` | Map of the flow and how to explain it to the user |
+| `delegate` | Hands work to subagents, and to other companies' agents where a project allows it; loaded by the other skills, not typed |
 
 The skills hold no domain knowledge. What the work learns about its domain, including how work there is checked, goes to `.work/knowledge.md`.
 
@@ -37,6 +38,33 @@ In Claude Code:
 ## Hooks
 
 The plugin runs a small shell script (`hooks/compact.sh`) around each compaction. When the project has work in `.work/`, it asks the summary to keep what exists only in the conversation rather than what the record already holds, and reminds the agent to re-read the record afterwards; otherwise it prints nothing. It also prints nothing when a subagent compacts, so a subagent given only part of the work (such as an independent check) is not sent to read the whole record. It needs `sh`, so on Windows it works only with Git Bash or WSL.
+
+## Other agents
+
+Agents covered: Codex CLI from OpenAI (command `codex`) and Antigravity CLI from Google (command `agy`); `command -v codex agy` shows which are installed.
+
+Where a project allows it, independent checks also go to another company's coding agent installed on the machine, beside the Claude subagent: a different model misses different things, and it runs on its own quota. Claude asks once per project, since the code goes to that company, and records the answer in `.work/knowledge.md`; it then picks the model from those installed and weighs the other agent's findings itself. The commands below were tested on macOS and Linux on 2026-12-10 (Codex CLI 0.174, Antigravity CLI 1.5.28). Both need Claude Code's sandbox off for the call (they write to their own folders in your home directory and reach their own servers), so their own limits are the only guard.
+
+List the installed models with `codex debug models` (skip those with `"visibility": "hide"`; the order is not strength, the descriptions say which is most capable) or `agy models` (no descriptions; the effort is part of the model id). Claude names the model it would use when it asks, so you can name another.
+
+macOS has no `timeout` command; limit a run with the Bash tool's own time limit, or `--print-timeout` for Antigravity.
+
+Codex, read-only:
+
+```sh
+codex exec -s read-only --ephemeral --skip-git-repo-check -m <model> -c model_reasoning_effort=high -o <report-file> "<brief>" </dev/null
+```
+
+Without `</dev/null` it waits for input. In `codex exec`, `-p` selects a profile, not the prompt.
+
+Antigravity, read-only:
+
+```sh
+agy -p "<brief>" --model <model> --print-timeout 1200s \
+  --settings '{"permissions":{"allow":["read_file(<project-dir>)"],"deny":["write_file(*)","command(*)"]}}' </dev/null
+```
+
+Without the deny rules it may edit files: an allow rule alone does not stop it. With `command(*)` denied it has no shell, so put anything it would have run (the date, `git log`, a diff) in the brief.
 
 ## Recommended setting
 
