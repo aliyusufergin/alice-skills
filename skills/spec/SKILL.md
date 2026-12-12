@@ -31,7 +31,7 @@ Guesses that whoever does the work could get wrong without noticing, free to cha
 What remains, in rough order, coarse and honest about what is still unknown. Mark with MILESTONE the few points where the user would want to look. Finished items move to `done.md`; findings go to the journal or the knowledge file.
 ```
 
-Then have a fresh subagent that sees only the spec, handed over as `delegate` describes, look for contradictions and for places where two agents would make things the user would see as different. Resolve those with as few words as possible, asking the user where the answer is theirs. Differences the user would not care about stay open for the work.
+Then, loading `delegate` before the hand-off, have a fresh subagent that sees only the spec look for contradictions and for places where two agents would make things the user would see as different. Resolve those with as few words as possible, asking the user where the answer is theirs. Differences the user would not care about stay open for the work.
 
 ## The record
 

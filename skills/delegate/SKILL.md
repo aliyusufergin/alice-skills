@@ -8,7 +8,12 @@ Subagents keep this session light and give views free of its context. Where the 
 
 ## Every hand-off
 
-Before each hand-off, to a Claude subagent as much as to another agent, tell the user in one line per agent which agent, model and effort the work goes to and what it is asked to do, so they can see where their work and quota go. For example: `<agent> (<model>, <effort>): <what it is asked to do>`.
+Write one line per agent in your message to the user before you start any hand-off, to a Claude subagent as much as to another agent: which agent, model and effort, and what it is asked to do, so they can see where their work and quota go. A Claude subagent runs on this session's model and effort unless you set others. For example:
+
+```text
+Claude subagent (<model>, <effort>): check the change against the spec
+<other agent> (<model>, <effort>): the same check, read-only
+```
 
 ## Whether another agent may be used
 
@@ -18,7 +23,7 @@ The project's code leaves the machine for that agent's company, so use one only 
 
 Run the other agent beside the Claude subagent the check already uses, not instead of it: the two find partly different faults. Give both the same brief. The other agent may change no file, since a check that edits what it checks leaves this session working on files it has not seen.
 
-Use the README's commands, which carry the agents' traps: they run outside Claude Code's sandbox, so their own limits are the only guard, and some write files unless told not to. Choose from the models installed at that moment: the strongest, judged by the agent's own descriptions rather than list order, at high effort, since a weaker reviewer from another company adds nothing measurable; a model the user named in the knowledge file wins. Run the call in the background with a time limit.
+Use the README's commands, which carry the agents' traps: they run outside Claude Code's sandbox, so their own limits are the only guard, and some write files unless told not to. Choose from the models installed at that moment: the strongest, judged by the agent's own descriptions rather than list order (where it gives none, by the names, telling the user it is a guess rather than leaving the agent out), at high effort, since a weaker reviewer from another company adds nothing measurable; a model the user named in the knowledge file wins. Run the call in the background with a time limit.
 
 ## Its result
 
