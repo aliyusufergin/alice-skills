@@ -14,7 +14,7 @@ Every skill is optional. Small, clear work needs none of them.
 |---|---|
 | `clarify` | Understand and widen the intent, asking only what matters |
 | `survey` | Research the approach: current guidance, good practice and pitfalls |
-| `spec` | Write the smallest spec a fresh agent can work from safely |
+| `spec` | Write the smallest spec a fresh agent can work from safely; started only by you |
 | `step` | Continue the work in verified steps, keeping the next one ready |
 | `steer` | Fold a new idea or change of mind into work underway |
 | `ask-alice` | Map of the flow and how to explain it to the user |
@@ -37,7 +37,7 @@ In Claude Code:
 
 ## Hooks
 
-The plugin runs a small shell script (`hooks/compact.sh`) around each compaction. When the project has work in `.work/`, it asks the summary to keep what exists only in the conversation rather than what the record already holds, and reminds the agent to re-read the record afterwards; otherwise it prints nothing. It also prints nothing when a subagent compacts, so a subagent given only part of the work (such as an independent check) is not sent to read the whole record. It needs `sh`, so on Windows it works only with Git Bash or WSL.
+The plugin runs a small shell script (`hooks/compact.sh`) around each compaction. When the project has work in progress in `.work/` (a `next.md` handover), it asks the summary to keep what exists only in the conversation rather than what the record already holds, and reminds the agent to re-read the record afterwards; otherwise it prints nothing. It also prints nothing when a subagent compacts, so a subagent given only part of the work (such as an independent check) is not sent to read the whole record. It needs `sh`, so on Windows it works only with Git Bash or WSL.
 
 ## Other agents
 
@@ -47,7 +47,7 @@ Where a project allows it, independent checks also go to another company's codin
 
 List the installed models with `codex debug models` (skip those with `"visibility": "hide"`; the order is not strength, the descriptions say which is most capable) or `agy models` (no descriptions; the effort is part of the model id). Claude names the model it would use when it asks, so you can name another.
 
-macOS has no `timeout` command; limit a run with the Bash tool's own time limit, or `--print-timeout` for Antigravity.
+macOS has no `timeout` command: Antigravity takes `--print-timeout`, and a Codex run in the background that goes past its time limit is stopped by Claude.
 
 Codex, read-only:
 
