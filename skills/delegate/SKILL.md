@@ -8,10 +8,10 @@ Subagents keep this session light and give views free of its context. Where the 
 
 ## Every hand-off
 
-Write one line per agent in your message to the user before you start any hand-off, to a Claude subagent as much as to another agent: which agent, model and effort, and what it is asked to do, so they can see where their work and quota go. A Claude subagent runs on this session's model and effort unless you set others. For example:
+When you report what the hand-offs found, give one line per agent, a Claude subagent as much as another agent: which agent, model and effort, and what it was asked to do, so the user can see where their work and quota went. A Claude subagent runs on this session's model and effort unless you set others. For example:
 
 ```text
-Claude subagent (<model>, <effort>): check the change against the spec
+Claude subagent (<model>, <effort>): checked the change against the spec
 <other agent> (<model>, <effort>): the same check, read-only
 ```
 
