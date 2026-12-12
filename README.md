@@ -43,7 +43,7 @@ The plugin runs a small shell script (`hooks/compact.sh`) around each compaction
 
 Agents covered: Codex CLI from OpenAI (command `codex`) and Antigravity CLI from Google (command `agy`); `command -v codex agy` shows which are installed.
 
-Where a project allows it, independent checks also go to another company's coding agent installed on the machine, beside the Claude subagent: a different model misses different things, and it runs on its own quota. Claude asks once per project, since the code goes to that company, and records the answer in `.work/knowledge.md`; it then picks the model from those installed and weighs the other agent's findings itself. The commands below were tested on macOS and Linux on 2026-12-11 (Codex CLI 0.170 to 0.176, Antigravity CLI 1.5.28). Both need Claude Code's sandbox off for the call (they write to their own folders in your home directory and reach their own servers), so their own limits are the only guard.
+Where a project allows it, independent checks also go to another company's coding agent installed on the machine, beside the Claude subagent: a different model misses different things, and it runs on its own quota. Claude asks once per project, since the code goes to that company, and records the answer in `.work/knowledge.md`; it then picks the model from those installed and weighs the other agent's findings itself. The commands below were tested on macOS and Linux on 2026-12-11 (Codex CLI 0.170 to 0.177, Antigravity CLI 1.5.28). Both need Claude Code's sandbox off for the call (they write to their own folders in your home directory and reach their own servers), so their own limits are the only guard.
 
 List the installed models with `codex debug models` (skip those with `"visibility": "hide"`; the order is not strength, the descriptions say which is most capable) or `agy models` (no descriptions; the effort is part of the model id). Claude names the model it would use when it asks, so you can name another.
 
@@ -52,10 +52,10 @@ macOS has no `timeout` command: Antigravity takes `--print-timeout`, and a Codex
 Codex, read-only:
 
 ```sh
-codex exec -s read-only --ephemeral --skip-git-repo-check -m <model> -c model_reasoning_effort=high -o <report-file> "<brief>" </dev/null
+codex exec -s read-only -c approval_policy=never --ephemeral --skip-git-repo-check -m <model> -c model_reasoning_effort=high -o <report-file> "<brief>" </dev/null
 ```
 
-Without `</dev/null` it waits for input. In `codex exec`, `-p` selects a profile, not the prompt.
+`-s read-only` alone is not enough: since Codex CLI 0.174, `exec` follows the approval settings in `~/.codex/config.toml`, and with automatic review there (`approvals_reviewer = "auto_review"`) it approved its own escalation and wrote files on 0.177.3; `approval_policy=never` turns escalation off. Without `</dev/null` it waits for input. In `codex exec`, `-p` selects a profile, not the prompt.
 
 Antigravity, read-only:
 
