@@ -43,7 +43,7 @@ The plugin runs a small shell script (`hooks/compact.sh`) around each compaction
 
 Agents covered: Codex CLI from OpenAI (command `codex`) and Antigravity CLI from Google (command `agy`); `command -v codex agy` shows which are installed.
 
-Where a project allows it, independent checks also go to another company's coding agent installed on the machine, beside the Claude subagent: a different model misses different things, and it runs on its own quota. Claude asks once per project, since the code goes to that company, and records the answer in `.work/knowledge.md`; it then picks the model from those installed and weighs the other agent's findings itself. The commands below were tested on macOS and Linux on 2026-12-11 (Codex CLI 0.170 to 0.177, Antigravity CLI 1.5.28 to 1.5.30). Both need Claude Code's sandbox off for the call (they write to their own folders in your home directory and reach their own servers), so their own limits are the only guard.
+Where a project allows it, work also goes to another company's coding agent installed on the machine: independent checks, beside the Claude subagent, since a different model misses different things; and, off your Claude quota, investigation and heavy reading that return a summary, and implementing a step the spec defines, which returns a diff Claude reviews. Claude asks once per project, since the code goes to that company, and records the answer in `.work/knowledge.md`; it then picks the model from those installed and judges what the other agent returns itself. The commands below were tested on macOS and Linux (read-only on 2026-12-11 with Codex CLI 0.170 to 0.177 and Antigravity CLI 1.5.28 to 1.5.30; write on 2026-12-12 with Codex CLI 0.177 and Antigravity CLI 1.5.30). Both need Claude Code's sandbox off for the call (they write to their own folders in your home directory and reach their own servers), so their own limits are the only guard.
 
 List the installed models with `codex debug models` (skip those with `"visibility": "hide"`; the order is not strength, the descriptions say which is most capable) or `agy models` (no descriptions; the effort is part of the model id). Claude names the model it would use when it asks, so you can name another.
 
@@ -65,6 +65,25 @@ agy -p "<brief>" --model <model> --print-timeout 1200s \
 ```
 
 Without the deny rules it may edit files: an allow rule alone does not stop it. With `command(*)` denied it has no shell, so put anything it would have run (the date, `git log`, a diff) in the brief.
+
+Codex, writing the project's files but not `.work/` or `.git/`:
+
+```sh
+codex exec -C <project-dir> -c approval_policy=never -c 'default_permissions="impl"' \
+  -c 'permissions.impl={extends=":workspace",filesystem={":workspace_roots"={"."="write",".work"="read",".git"="read"}}}' \
+  --ephemeral -m <model> -c model_reasoning_effort=<effort> -o <report-file> "<brief>" </dev/null
+```
+
+It can still write the temporary folders (`/tmp`, `$TMPDIR`), which builds and tests need. Without the `.git` entry it can commit, which hides its changes from `git status`.
+
+Antigravity, writing the project's files but not `.work/` or `.git/` (run it in the project directory, which it takes as its workspace):
+
+```sh
+agy -p "<brief>" --mode accept-edits --model <model> --print-timeout 1200s \
+  --settings '{"allowNonWorkspaceAccess":false,"permissions":{"allow":["read_file(<project-dir>)"],"deny":["write_file(<project-dir>/.work)","write_file(<project-dir>/.git)","command(*)"]}}' </dev/null
+```
+
+Both `--mode accept-edits` and `"allowNonWorkspaceAccess":false` are needed: with either alone it wrote outside the project. It has no shell here, so Claude runs the tests.
 
 ## Recommended setting
 
