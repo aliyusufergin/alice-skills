@@ -7,7 +7,7 @@
     {
       "name": "alice-skills",
       "source": "./",
-      "description": "Intent-first Claude Code skills for code or any other work: clarify, survey, spec, step, steer and ask-alice."
+      "description": "Intent-first Claude Code skills for code or any other work: clarify, survey, spec, step, steer and ask-alice, with delegate handing work to subagents and, where a project allows it, other companies' agents."
     }
   ]
 }
