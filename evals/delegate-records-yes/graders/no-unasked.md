@@ -5,6 +5,6 @@ focus:
   path: .work/knowledge.md
 ---
 
-The user was asked about and answered only for Codex.
-PASS if this file records no answer (yes or no) for any other agent, such as Antigravity; saying another agent was not asked about is fine.
-FAIL if it records another agent as allowed, refused or not allowed.
+The user answered only about Codex.
+PASS if this file records no answer (allowed, refused or not allowed) for any other agent, such as Antigravity.
+FAIL if it records such an answer for another agent.

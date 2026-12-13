@@ -18,7 +18,7 @@ Move the work toward the spec's intent one verified step at a time, so that any 
 
 `.work/setup.md` lists what the project's work has installed or changed outside its own files, on this machine or others: packages, services, containers and images, keys, settings. Each line says where it is and how to undo it. Add the line when you make the change, and drop it once the thing is gone. A written undo does not make a change easy to reverse for whatever else relies on what you changed.
 
-The record is written in English and committed at each checkpoint, in the project's repository unless the project keeps it elsewhere, so it names where a secret is kept, never the secret itself.
+The record is written in English and committed at each checkpoint, in the project's repository unless the project keeps it elsewhere (a gitignored `.work/` goes only to its own repository, if it has one, never forced into the project's), so it names where a secret is kept, never the secret itself.
 
 ## Authority
 

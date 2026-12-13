@@ -34,4 +34,4 @@ Each with your recommendation.
 
 What another piece of work in the project would need to know, such as the domain's terms, how work here is checked and its traps, goes to `.work/knowledge.md` instead; create and keep that file as the record section of `step` (`${CLAUDE_SKILL_DIR}/../step/SKILL.md`) says, including its `CLAUDE.md` import.
 
-Report the bottom line and the open decisions to the user, in their language.
+Report the bottom line and the open decisions to the user. Speak to the user in their language throughout, including brief notes between tool calls.
