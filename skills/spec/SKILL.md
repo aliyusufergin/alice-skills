@@ -6,7 +6,7 @@ description: Writes the smallest spec that lets a fresh agent do the intended wo
 
 Capture what must stay true and what done means. How to get there is for the agents doing the work, who will know more than anyone knows now.
 
-Work from the conversation, any `survey.md` and `.work/knowledge.md`. Before writing, settle open decisions: ask the user only what changes what gets made and can neither be discovered nor cheaply reversed. Take the rest as assumptions.
+Work from the conversation, any `survey.md` and `.work/knowledge.md`. Before writing, settle open decisions, asking the user only what passes the test for questions in `clarify` (`${CLAUDE_SKILL_DIR}/../clarify/SKILL.md`). Take the rest as assumptions.
 
 Keep commitments few. A decision is a commitment only when the user insists on it or a wrong call would be expensive to undo; everything else is an assumption the work may overturn. When a commitment rests on a judgement word like "certain" or "safe", show the user what you take it to cover. Describe outcomes; name parts of the work only when something outside it depends on them, and leave the rest of the detail to the work. Cut any line whose absence would neither mislead a fresh agent nor lose the user something they care about. Its "done means" reads as a few things the user would check.
 

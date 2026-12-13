@@ -22,6 +22,8 @@ Every skill is optional. Small, clear work needs none of them.
 
 The skills hold no domain knowledge. What the work learns about its domain, including how work there is checked, goes to `.work/knowledge.md`.
 
+Work that spans sessions keeps its record in `.work/<name>/`. The skills commit the work and its record together at each checkpoint, create `.work/knowledge.md` and add `@.work/knowledge.md` to the project's `CLAUDE.md` so every session loads it, and list in `.work/setup.md` whatever the work installs or changes outside the project, with how to undo it.
+
 Plans are rewritten as the work teaches something. The user owns intent, commitments, "not doing" and "done means". Agents own the route.
 
 Before adding a line to a skill, ask whether the model would go wrong without it.
@@ -37,7 +39,7 @@ In Claude Code:
 
 ## Hooks
 
-The plugin runs a small shell script (`hooks/compact.sh`) around each compaction. When the project has work in progress in `.work/` (a `next.md` handover), it asks the summary to keep what exists only in the conversation rather than what the record already holds, and reminds the agent to re-read the record afterwards; otherwise it prints nothing. It also prints nothing when a subagent compacts, so a subagent given only part of the work (such as an independent check) is not sent to read the whole record. It needs `sh`, so on Windows it works only with Git Bash or WSL.
+The plugin runs a small shell script (`hooks/compact.sh`) around each compaction. When the project has work in progress in `.work/` (a `next.md` handover), it asks the summary to keep what exists only in the conversation rather than what the record already holds, and reminds the agent to re-read the record afterwards; otherwise it prints nothing. It also prints nothing when a subagent compacts, so a subagent given only part of the work (such as an independent check) is not sent to read the whole record. That silence needs Claude Code 2.1.323 or later, the first version whose compaction hooks receive the subagent's `agent_id`; before it, a compacting subagent is also told to re-read the record. It needs `sh`, so on Windows it works only with Git Bash or WSL.
 
 ## Other agents
 

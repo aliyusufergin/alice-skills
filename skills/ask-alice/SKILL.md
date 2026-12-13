@@ -28,3 +28,5 @@ Say what a skill will do for them, in their words rather than these names. For e
 - `/spec`: "writes down what you want and how you will know it is done, so later sessions never need it explained again". Tell them to start it by typing the command as their session lists it, such as `/alice-skills:spec`.
 - `/step`: "picks up where we left off". In a new session they can start it the same way or just say to continue. After `/compact` they need type nothing.
 - `/steer`: they never need to name it; telling you what changed is enough.
+
+When they ask how these skills work, also tell them that Claude may ask to hand checks, reading or implementing to another company's coding agent installed on the machine, which sends the project's code to that company; `delegate` covers when and how.
