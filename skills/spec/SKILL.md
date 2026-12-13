@@ -38,3 +38,5 @@ Then, loading `delegate` before the hand-off, have a fresh subagent that sees on
 The spec lives at `.work/<name>/spec.md`, beside the rest of the work's record.
 
 Write the record in English. Write the first `next.md` in the `/step` handover format, with the first goal as its proposal, show the user the spec, and once they approve it, point them to `/step`.
+
+Speak to the user in their language throughout, including brief notes between tool calls.

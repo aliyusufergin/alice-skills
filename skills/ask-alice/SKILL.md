@@ -30,3 +30,5 @@ Say what a skill will do for them, in their words rather than these names. For e
 - `/steer`: they never need to name it; telling you what changed is enough.
 
 When they ask how these skills work, also tell them that Claude may ask to hand checks, reading or implementing to another company's coding agent installed on the machine, which sends the project's code to that company; `delegate` covers when and how.
+
+Speak to the user in their language throughout, including brief notes between tool calls.
