@@ -14,7 +14,7 @@ Move the work toward the spec's intent one verified step at a time, so that any 
 - `journal.md`: decisions and departures from the route that are still true, a line or two each.
 - `done.md`: finished route items, one line each, so progress shows at a glance.
 
-`.work/knowledge.md` holds what another piece of work in the project would need to know: the domain's terms, how work here is checked, its traps, lasting facts about the user. Each fact lives in one place. When you create the file, add `@.work/knowledge.md` to the project's `CLAUDE.md`, and keep it short, since every session loads it.
+`.work/knowledge.md` holds what another piece of work in the project would need to know: the domain's terms, how work here is checked, its traps, lasting facts about the user. Each fact lives in one place. When you create the file, add `@.work/knowledge.md` to the project's `CLAUDE.md`. Every session loads it, so once it passes 400 words (`wc -w`), move detail only some work needs into its own file under `.work/`, named in one line of the knowledge file that says when to read it (named, not `@`-imported, which would load it into every session again). How work here is checked and facts about the user, including what they have allowed, stay in the knowledge file itself, since skills look for them there.
 
 `.work/setup.md` lists what the project's work has installed or changed outside its own files, on this machine or others: packages, services, containers and images, keys, settings. Each line says where it is and how to undo it. Add the line when you make the change, and drop it once the thing is gone. A written undo does not make a change easy to reverse for whatever else relies on what you changed.
 
@@ -29,7 +29,7 @@ The route, assumptions and `next.md` are yours: change them as you learn and rep
 1. **Orient.** Read the record and the work's recent history, and check the current state in proportion to how much will rest on it. The handover is one agent's claims and proposal, not instructions.
 2. **Choose** the smallest coherent progress you can verify. Journal why when you depart from the proposal.
 3. **Do and verify.** Work to the scale the spec describes (where `.work/knowledge.md` allows another company's agent, load `delegate` first, since it may take the implementing), and check the result the way "done means" says and its user would. A defect in this work, or in what it rests on, belongs to this step. Name for the user what you cannot check here. Before asking the user to do, check or decide something, try it yourself with the tools and access you have. Remove what you set up that the work no longer uses.
-4. **Hand over.** Move finished items from the spec's route to `done.md`; update the journal, assumptions and knowledge file so each reads as what is true now, not as a log of how it got there; overwrite `next.md`; then commit the work and the record together as a checkpoint you could return to:
+4. **Hand over.** Move finished items from the spec's route to `done.md`; update the journal, assumptions, knowledge file and the files it points to so each reads as what is true now, not as a log of how it got there; overwrite `next.md`; then commit the work and the record together as a checkpoint you could return to:
 
    ```markdown
    ## Facts
