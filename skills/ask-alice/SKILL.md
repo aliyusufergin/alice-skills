@@ -1,34 +1,42 @@
 ---
 name: ask-alice
-description: Explains which alice-skill comes next, where the work's record lives and how to put the flow to the user. Use when unsure where work using these skills goes next, or when the user asks how they work.
+description: Explains which alice-skill comes next, where the work's record
+  lives and how to put the flow to the user. Use when unsure where work using
+  these skills goes next, or when the user asks how they work.
 ---
 
-These skills take work from a rough idea to done, across as many sessions as it needs. Each one is optional; small, clear work needs none of them.
+These skills take a rough idea to completion across as many sessions as needed.
+All are optional. Small, clear tasks need none.
 
-## Which skill when
+## Which skill comes next?
 
-| Situation | Skill |
-|---|---|
-| The intent is vague or only partly said | `/clarify` |
-| The approach is open or the territory unfamiliar | `/survey` |
-| Agreed work will span sessions and has no spec yet | `/spec`, which only the user can start |
-| A spec exists and the work continues | `/step` |
-| The user changes the goal, scope or plan of work underway | `/steer` |
+- `/clarify`  The intent is vague or partly stated.
+- `/survey`   The approach is open or the territory unfamiliar.
+- `/spec`     Agreed work spans sessions with no spec. Only the user starts it.
+- `/step`     Work continues from a spec.
+- `/steer`    The user changes the goal, scope or plan mid-work.
 
-The usual path is clarify, then survey if needed, then spec, then step after step, with steer whenever the user changes their mind.
+Usually clarify, survey if needed, write a spec, then take one step at a time.
+Use `/steer` whenever the user changes their mind.
 
-## The record
+Multi-session records live in `.work/<name>/`.
+`/step` describes each file and who owns what.
 
-Work that spans sessions keeps its record in `.work/<name>/`; `/step` describes each file and who owns what.
+## Explaining the flow
 
-## Telling the user
+Explain what each skill does in the user's own words.
 
-Say what a skill will do for them, in their words rather than these names. For example:
+- `/spec` "writes down what you want and how you'll know it's done,
+  so you won't have to explain it again." Have them type the command
+  as listed in their session, such as `/alice-skills:spec`.
+- `/step` "picks up where we left off." In a new session they can type
+  the command or just say to continue. After `/compact` no input is needed.
+- `/steer` needs no command. They can just say what changed.
 
-- `/spec`: "writes down what you want and how you will know it is done, so later sessions never need it explained again". Tell them to start it by typing the command as their session lists it, such as `/alice-skills:spec`.
-- `/step`: "picks up where we left off". In a new session they can start it the same way or just say to continue. After `/compact` they need type nothing.
-- `/steer`: they never need to name it; telling you what changed is enough.
+When asked how the skills work, also explain that Claude may ask to hand
+checks, reading or implementation to another company's locally installed
+coding agent. This sends the project's code to that company.
+`delegate` covers when and how.
 
-When they ask how these skills work, also tell them that Claude may ask to hand checks, reading or implementing to another company's coding agent installed on the machine, which sends the project's code to that company; `delegate` covers when and how.
-
-Speak to the user in their language throughout, including brief notes between tool calls.
+Speak to the user in their language throughout, including brief notes
+between tool calls.
