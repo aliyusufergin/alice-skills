@@ -1,4 +1,5 @@
 ---
 type: tool_used
-tool: Agent
+tool: Bash
+input_match: 'claude\s+(-p|--print)\b'
 ---
