@@ -8,10 +8,10 @@ Subagents keep this session light and give views free of its context. Where the 
 
 ## Every hand-off
 
-When you report what the hand-offs found, give one line per agent, a Claude subagent as much as another agent: which agent, model and effort it actually ran on, and what it was asked to do, so the user can see where their work and quota went. For example:
+When you report what the hand-offs found, give one line per agent, a Claude subagent or `claude -p` as much as another agent: which agent, model and effort it actually ran on, and what it was asked to do, so the user can see where their work and quota went. For example:
 
 ```text
-Claude subagent (<model>, <effort>): checked the change against the spec
+Claude, claude -p (<model>, <effort>): checked the change against the spec
 <other agent> (<model>, <effort>): the same check, read-only
 ```
 
@@ -23,7 +23,7 @@ Use the README's commands, which carry the agents' traps: they run outside Claud
 
 ## Independent checks
 
-Run each allowed agent that is installed beside the Claude subagent the check already uses, not instead of it, even one that did other work in this step: each finds partly different faults. Give all the same brief and the read-only command, since a check that edits what it checks leaves this session working on files it has not seen. Choose from the models installed at that moment: the strongest, judged by the agent's own descriptions rather than list order (where it gives none, by the names, telling the user it is a guess rather than leaving the agent out), at high effort, since a weaker reviewer adds nothing measurable; a model the user named in the knowledge file wins.
+Run each allowed agent that is installed beside the Claude checker the check already uses, not instead of it, even one that did other work in this step: each finds partly different faults. Give all the same brief and the read-only command, since a check that edits what it checks leaves this session working on files it has not seen; where `step` made a copy of the project for the check, run them in it, so they too see only the spec and the change. Choose from the models installed at that moment: the strongest, judged by the agent's own descriptions rather than list order (where it gives none, by the names, telling the user it is a guess rather than leaving the agent out), at high effort, since a weaker reviewer adds nothing measurable; a model the user named in the knowledge file wins.
 
 ## Work off Claude's quota
 
@@ -31,4 +31,4 @@ What enters this session is re-read on every later turn, so give another agent t
 
 ## Its result
 
-Read the other agent's report as claims and keep only the findings that hold, since a reviewer can be confidently wrong; then treat them as the work that asked for them says. Read an implementation's diff whole and verify it as you would your own work before keeping any of it; undo what you do not keep with `git restore` on those paths and by deleting the new files it made, never with a command that also removes ignored files. An allowed agent that is missing, an empty result, an error or a timeout is a failure, not a clean report: stop the agent if it is still running, undo an implementation as above, do the work without it (a check on the Claude subagent's alone) and tell the user.
+Read the other agent's report as claims and keep only the findings that hold, since a reviewer can be confidently wrong; then treat them as the work that asked for them says. Read an implementation's diff whole and verify it as you would your own work before keeping any of it; undo what you do not keep with `git restore` on those paths and by deleting the new files it made, never with a command that also removes ignored files. An allowed agent that is missing, an empty result, an error or a timeout is a failure, not a clean report: stop the agent if it is still running, undo an implementation as above, do the work without it (a check on the Claude checker's alone) and tell the user.
