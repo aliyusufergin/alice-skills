@@ -68,8 +68,8 @@ Behaviour varies by release, so compare `git status -uall` and `git diff`
 before and after each call. These checks can miss changes to untracked
 or ignored files. They cannot prevent writes.
 
-If the command should have prevented a change, stop the agent,
-tell the user what changed and build on nothing it wrote.
+A change the command should have prevented means a guard failed.
+Stop the agent, tell the user what changed and build on nothing it wrote.
 
 ## Independent checks
 
@@ -117,7 +117,8 @@ belongs to the agent. Implement the step yourself in any of these cases.
 
 ## Results and failures
 
-Verify reported claims. Reviewers can be confidently wrong.
+Keep only the reported findings that hold. Reviewers can be confidently
+wrong.
 Handle confirmed findings as the requesting work directs.
 
 Read the full implementation diff and verify it as your own work
@@ -132,7 +133,7 @@ the call failed. Never count a failure as a clean report.
 
 Stop the agent if it's still running and undo its implementation as above.
 Finish without it and tell the user.
-For checks, rely on the Claude checker alone.
+For a failed check, rely on the Claude checker alone.
 
 Speak to the user in their language throughout, including brief notes
 between tool calls.

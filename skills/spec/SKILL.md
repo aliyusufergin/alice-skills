@@ -34,7 +34,7 @@ nor cost the user something they care about.
 # <Name of the work>
 
 ## Intent
-Outcome, audience, purpose and scale in the user's words.
+Outcome, audience, purpose and scale, close to how the user put it.
 
 ## Commitments
 What must stay true. Changes require user approval.
@@ -45,7 +45,7 @@ What must stay true. Changes require user approval.
 List a few checks the user would make. Go beyond checking what the work
 produced and verify that it serves its purpose.
 
-For each check, say how to perform it and what to observe.
+For each check, say how to perform it and what to observe, not judge.
 Use the method in the knowledge file when it gives one.
 
 ## Assumptions

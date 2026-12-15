@@ -36,7 +36,7 @@ Summarize the intent in a few sentences. Once the user agrees,
 recommend a path and let them choose.
 
 - If the work fits in one session, it can go straight ahead.
-  Check it as the user would and save a checkpoint. Suggest `/spec`
+  Check it as its user would and save a checkpoint. Suggest `/spec`
   if it grows or is about to reach other people.
 - If the work spans sessions, recommend `/spec`. The user starts it.
 

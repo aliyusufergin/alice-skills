@@ -7,7 +7,7 @@ description: Surveys how others have solved this problem and its neighbours
 ---
 
 Before committing to a plan, find out what could change it.
-Consider whether the work needs doing at all.
+Find out whether anything needs making at all.
 
 ## Frame the questions
 
@@ -15,7 +15,7 @@ Before reading, identify the decisions the plan depends on, what is most
 likely to fail and what the user, project and environment already have.
 
 Start with what's at hand. It changes which questions remain.
-Check how the makers currently recommend using the tools and platforms
+Read the makers' current guidance on using the tools and platforms
 and how skilled practitioners structure similar work.
 
 Then ask what a domain expert would add to your questions.

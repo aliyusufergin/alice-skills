@@ -84,7 +84,7 @@ If `.work/knowledge.md` allows another company's agent, load `delegate`
 first. It may handle implementation.
 
 Work at the spec's scale. Follow the checks in "done means" and try
-the result as the user would. Any defect in the work or what it depends
+the result as its user would. Any defect in the work or what it depends
 on belongs to this step.
 
 Tell the user what you can't verify here. Before asking them to do,
@@ -126,7 +126,8 @@ Continue without asking unless one of these applies.
 
 ### Session continuity
 
-Stay in this session for the next step on the route. It's the same work.
+Stay in this session while the work continues. The route's next step
+is the same work.
 Suggest a fresh session only when the user turns to work needing its own spec.
 
 After compaction, reread the record. Take anything newer from the summary.
@@ -168,8 +169,8 @@ Run a separate read-only `claude -p` using the commands under
 
 - Use a temporary project copy that includes uncommitted changes.
   From `.work/`, include only the spec.
-- Build the brief from the spec, the changes and what the user was told.
-  Keep the knowledge file's contents out of the brief too.
+- Build the brief from the spec, the changes and what the user was told,
+  not from the knowledge file.
 - Delete the copy once all checkers finish.
 
 If that check can't run, use a subagent and tell the user it also saw

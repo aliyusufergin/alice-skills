@@ -16,12 +16,11 @@ case fits so they can overrule it. Resume after any required confirmation.
 
 ## Within the intent and scale
 
-Add it to the route and, if due soon, to `next.md`. Carry on.
+Add it to the route and, if it should come soon, to `next.md`. Carry on.
 
 ## Changes to what the user agreed to
 
-This includes changes to intent, scale, commitments, "not doing"
-or "done means".
+That is only intent, scale, commitments, "not doing" or "done means".
 
 Show the user what would change and which finished work it affects.
 Ask for confirmation only if something would surprise them.
