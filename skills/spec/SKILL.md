@@ -15,10 +15,10 @@ Use the conversation, any `survey.md` and `.work/knowledge.md`.
 Settle open decisions. Ask only questions that pass the test in
 `clarify` (`${CLAUDE_SKILL_DIR}/../clarify/SKILL.md`).
 
-Make a commitment only if the user insists or a mistake would be costly
-to undo. Treat other decisions as assumptions the work may overturn.
-If a commitment hinges on words like "certain" or "safe", explain to
-the user what you take them to cover.
+Keep commitments few. Make one only if the user insists or a mistake would
+be costly to undo. Treat other decisions as assumptions the work may
+overturn. If a commitment hinges on words like "certain" or "safe", explain
+to the user what you take them to cover.
 
 Describe outcomes. Name parts only when something outside the work
 depends on them. Leave other details to the agents. Cut any line whose
@@ -39,7 +39,8 @@ What must stay true. Changes require user approval.
 ## Not doing
 
 ## Done means
-A few things the user would check to see if the work serves its purpose.
+A few things the user would check to see if the work serves its purpose,
+not only what it produced.
 Give each an observable test. Use the knowledge file's method when given.
 
 ## Assumptions

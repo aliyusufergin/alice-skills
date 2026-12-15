@@ -32,7 +32,8 @@ On creation, add `@.work/knowledge.md` to the project's `CLAUDE.md`.
 
 Every session loads it. Above 400 words (`wc -w`), move details only some
 work needs to separate files under `.work/`. Leave one line per file naming
-it and when to read it. An `@` import would load it every session.
+it and when to read it. Name it rather than `@`-importing it, which would
+load it every session again.
 
 Keep check methods and user facts, including permissions, in the knowledge
 file itself. Skills look for them there.
@@ -54,7 +55,7 @@ The user owns intent, commitments, "not doing" and "done means".
 Handle their changes through `/steer`. Stop and ask if work conflicts
 with any of these. A looser reading counts as a change.
 
-Otherwise only the route and assumptions change in the spec.
+Beyond its route and assumptions, the spec changes only when these do.
 Keep plans, findings and status in the journal, `next.md` or the work.
 
 ## A step
@@ -67,7 +68,7 @@ and proposal, not instructions.
 
 ### 2. Choose
 
-Take the smallest coherent step you can verify.
+Choose the smallest coherent step you can verify.
 Journal why if you depart from the proposal.
 
 ### 3. Do and verify
@@ -76,8 +77,6 @@ If `.work/knowledge.md` allows another company's agent, load `delegate`
 first. It may handle implementation.
 
 Work at the spec's scale. Check "done means" and test as the user would.
-Look at the rendered result for anything users will see on a screen or page.
-Even correct source and text can display incorrectly.
 
 Defects in this work or what it relies on belong to this step.
 Tell the user what you can't verify here. Before asking them to do,
@@ -118,8 +117,9 @@ Continue without asking unless one of these applies.
 ### Session continuity
 
 Stay in this session across steps. Suggest a fresh session only when the
-user turns to work needing its own spec. After compaction, reread the record
-and take newer information from the summary.
+user turns to work needing its own spec. The route's next step is the same
+work. After compaction, reread the record and take newer information from
+the summary.
 
 Give a subagent work that would fill the session when you need only
 conclusions. Load `delegate` before any hand-off.
@@ -161,7 +161,7 @@ Report other findings unfixed. Repeat only after substantial fixes.
 ## Finish
 
 Verify every "done means" item and fix the final check's findings.
-Any known risk of losing or corrupting what the user entrusted to the work
+A known way to lose or corrupt what the user entrusted to the work
 keeps it open.
 
 Once done, remove `next.md`, ask which items in `.work/setup.md` to keep

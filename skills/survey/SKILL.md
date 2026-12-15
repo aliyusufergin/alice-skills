@@ -7,7 +7,7 @@ description: Surveys how others have solved this problem and its neighbours
 ---
 
 Find what could change the plan before committing, including whether
-anything needs building.
+it needs making at all.
 
 ## Frame the questions
 
