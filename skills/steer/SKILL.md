@@ -1,16 +1,36 @@
 ---
 name: steer
-description: Absorbs a new idea or change of mind into work already underway while keeping its thread. Use when the user changes the goal, scope or plan of work already underway, not for small edits within the current step.
+description: Absorbs a new idea or change of mind into work already underway
+  while keeping its thread. Use when the user changes the goal, scope or plan of
+  work already underway, not for small edits within the current step.
 ---
 
-Fold the change into the existing work so that a fresh agent reading the record would work toward the new reality. Read the spec and record, if there are any, and bring any step in progress to a safe point.
+Fold the change into the existing work so a fresh agent can follow
+the new direction from the record.
 
-Sort each change, asking only what the sorting needs:
+Read the spec and record if they exist. Bring any step in progress
+to a safe point.
 
-- **Within the intent and its scale:** add it to the route, and to `next.md` if it should come soon. Carry on.
-- **Changes the intent, its scale, a commitment, "not doing" or "done means":** show the user what would change, including which finished work it affects. Ask them to confirm only if something there would surprise them. Then update the spec in their words, rewrite the remaining route, including any rework, journal why, and rewrite `next.md`.
-- **A separate piece of work:** add one line to `.work/parked.md` and carry on with the current work.
+Ask only what you need to classify each change. Tell the user which
+case fits so they can overrule it. Resume after any required confirmation.
 
-Tell the user which case you chose, so they can overrule it. Work resumes once any confirmation you need has come.
+## Within the intent and scale
 
-Speak to the user in their language throughout, including brief notes between tool calls.
+Add it to the route and, if it should come soon, to `next.md`. Carry on.
+
+## Changes to what the user agreed to
+
+That is only intent, scale, commitments, "not doing" or "done means".
+
+Show the user what would change and which finished work it affects.
+Ask for confirmation only if something would surprise them.
+
+Update the spec in their words. Rewrite the remaining route, including
+any rework. Record why in the journal and rewrite `next.md`.
+
+## Separate work
+
+Add one line to `.work/parked.md` and continue the current work.
+
+Speak to the user in their language throughout, including brief notes
+between tool calls.

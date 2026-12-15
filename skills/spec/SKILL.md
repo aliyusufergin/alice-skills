@@ -1,42 +1,78 @@
 ---
 name: spec
 disable-model-invocation: true
-description: Writes the smallest spec that lets a fresh agent do the intended work safely. Use when clarified work will span more than one session and has no spec yet.
+description: Writes the smallest spec that lets a fresh agent do the intended
+  work safely. Use when clarified work will span more than one session and has
+  no spec yet.
 ---
 
-Capture what must stay true and what done means. How to get there is for the agents doing the work, who will know more than anyone knows now.
+Capture what must stay true and what done means. Leave the approach
+to the agents doing the work, who will know more by then.
 
-Work from the conversation, any `survey.md` and `.work/knowledge.md`. Before writing, settle open decisions, asking the user only what passes the test for questions in `clarify` (`${CLAUDE_SKILL_DIR}/../clarify/SKILL.md`). Take the rest as assumptions.
+## Before writing
 
-Keep commitments few. A decision is a commitment only when the user insists on it or a wrong call would be expensive to undo; everything else is an assumption the work may overturn. When a commitment rests on a judgement word like "certain" or "safe", show the user what you take it to cover. Describe outcomes; name parts of the work only when something outside it depends on them, and leave the rest of the detail to the work. Cut any line whose absence would neither mislead a fresh agent nor lose the user something they care about. Its "done means" reads as a few things the user would check.
+Use the conversation, any `survey.md` and `.work/knowledge.md`.
+Settle open decisions. Ask only questions that pass the test in
+`clarify` (`${CLAUDE_SKILL_DIR}/../clarify/SKILL.md`).
+
+Keep commitments few. Make a commitment only when the user insists
+or a mistake would be costly to undo. Other decisions are assumptions
+that later work may overturn.
+
+If a commitment depends on a word like "certain" or "safe", show
+the user what you understand it to cover.
+
+Describe outcomes. Name parts of the work only when something outside
+it depends on them. Leave other details to the agents doing the work.
+
+Cut a line if removing it would neither mislead a fresh agent
+nor cost the user something they care about.
+
+## Spec template
 
 ```markdown
 # <Name of the work>
 
 ## Intent
-The outcome, who it is for, why, and how big it should be, close to how the user put it.
+Outcome, audience, purpose and scale, close to how the user put it.
 
 ## Commitments
-What must stay true. Changing these takes the user's approval.
+What must stay true. Changes require user approval.
 
 ## Not doing
 
 ## Done means
-Check what the work is for, not only what it produced: each item with how it will be checked, as something observed rather than judged. Take the way of checking from the knowledge file when it has one.
+List a few checks the user would make. Go beyond checking what the work
+produced and verify that it serves its purpose.
+
+For each check, say how to perform it and what to observe, not judge.
+Use the method in the knowledge file when it gives one.
 
 ## Assumptions
-Guesses that whoever does the work could get wrong without noticing, free to change with evidence.
+Guesses an agent might get wrong without noticing. Revise with evidence.
 
 ## Route
-What remains, in rough order, coarse and honest about what is still unknown. Mark with MILESTONE the few points where the user would want to look. Finished items move to `done.md`; findings go to the journal or the knowledge file.
+A broad outline of remaining work in rough order, with unknowns explicit.
+Mark the few points the user would want to review with MILESTONE.
+Move finished items to `done.md` and findings to the journal or knowledge file.
 ```
 
-Then, loading `delegate` before the hand-off, have a fresh subagent that sees only the spec look for contradictions and for places where two agents would make things the user would see as different. Resolve those with as few words as possible, asking the user where the answer is theirs. Differences the user would not care about stay open for the work.
+## Check the spec
+
+Load `delegate` before the hand-off. Have a fresh subagent that can
+see only the spec check it for contradictions and for places where
+two agents could produce results the user would see as different.
+
+Resolve those gaps briefly. Ask the user about decisions they own.
+Leave differences they wouldn't care about open.
 
 ## The record
 
-The spec lives at `.work/<name>/spec.md`, beside the rest of the work's record.
+Write the record in English. Save the spec at `.work/<name>/spec.md`.
+Write the first `next.md` beside it in the `/step` handover format.
+Propose the first goal there.
 
-Write the record in English. Write the first `next.md` in the `/step` handover format, with the first goal as its proposal, show the user the spec, and once they approve it, point them to `/step`.
+Show the spec to the user. Once they approve it, point them to `/step`.
 
-Speak to the user in their language throughout, including brief notes between tool calls.
+Speak to the user in their language throughout, including brief notes
+between tool calls.

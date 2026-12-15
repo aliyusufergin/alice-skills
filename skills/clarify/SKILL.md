@@ -1,16 +1,47 @@
 ---
 name: clarify
-description: Turns a rough idea into a shared understanding of what the user wants, including what they meant but did not say. Use when starting something whose intent is still vague or only partly stated.
+description: Turns a rough idea into a shared understanding of what the user
+  wants, including what they meant but did not say. Use when starting something
+  whose intent is still vague or only partly stated.
 ---
 
-Find out what the user wants to be true when this is done. The goal is their intent, not a list of decisions.
+Find out what the user wants to be true when the work is done.
+A list of decisions alone won't tell you their intent.
 
-Learn what you can from the project and the request first, and check what may have changed since you learned it. Facts are your job; intent and preferences are theirs.
+## Restate the intent
 
-Say the intent back wider than they stated it, including what they probably want but did not say, what they would rule out, who else the work touches and what the user already has. A concrete guess is faster to correct than an open question is to answer. Name what you take to matter most, since that decides what comes first.
+Start with the request and project. Recheck anything that may have changed.
+Facts are yours to find. Intent and preferences belong to the user.
 
-Ask only when the answer changes what gets made and you can neither discover it nor cheaply reverse it later. Put each question with your recommended answer, all in one round. Take a further round only when an answer opens a new question that passes the same test. Everything else is your call: name it as an assumption so it stays easy to change.
+Restate the user's intent more broadly than they did. Include what they
+probably want but left unsaid, what they'd rule out, who else is affected
+and what they already have.
 
-You are done when you can state the intent in a few sentences and the user agrees. Then recommend where to go next, and let them choose: work that fits in one session can simply be done, checked the way its user would use it, and saved as a checkpoint, with `/spec` suggested if it grows or is about to reach other people; and work that spans sessions goes to `/spec`, which they start themselves. Either way, `/survey` comes first when the approach is open or the territory unfamiliar.
+A concrete guess is faster to correct than an open question is to answer.
+Say what you think matters most, since that sets priorities.
 
-Speak to the user in their language throughout, including brief notes between tool calls.
+## Ask only what matters
+
+Ask only if the answer changes what gets made and you can neither
+discover it nor cheaply reverse the decision later.
+
+Ask all qualifying questions in one round. Recommend an answer to each.
+Ask again only if a reply raises a new question that passes the same test.
+
+Decide the rest and state your assumptions so they're easy to change.
+
+## Next step
+
+Summarize the intent in a few sentences. Once the user agrees,
+recommend a path and let them choose.
+
+- If the work fits in one session, it can go straight ahead.
+  Check it as its user would and save a checkpoint. Suggest `/spec`
+  if it grows or is about to reach other people.
+- If the work spans sessions, recommend `/spec`. The user starts it.
+
+In either case, start with `/survey` if the approach is open or
+the territory unfamiliar.
+
+Speak to the user in their language throughout, including brief notes
+between tool calls.
