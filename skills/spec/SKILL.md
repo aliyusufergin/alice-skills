@@ -15,15 +15,18 @@ Use the conversation, any `survey.md` and `.work/knowledge.md`.
 Settle open decisions. Ask only questions that pass the test in
 `clarify` (`${CLAUDE_SKILL_DIR}/../clarify/SKILL.md`).
 
-Keep commitments few. Make one only if the user insists or a mistake would
-be costly to undo. Treat other decisions as assumptions the work may
-overturn. If a commitment hinges on words like "certain" or "safe", explain
-to the user what you take them to cover.
+Keep commitments few. Make a commitment only when the user insists
+or a mistake would be costly to undo. Other decisions are assumptions
+that later work may overturn.
 
-Describe outcomes. Name parts only when something outside the work
-depends on them. Leave other details to the agents. Cut any line whose
-absence would neither mislead a fresh agent nor cost the user something
-they care about.
+If a commitment depends on a word like "certain" or "safe", show
+the user what you understand it to cover.
+
+Describe outcomes. Name parts of the work only when something outside
+it depends on them. Leave other details to the agents doing the work.
+
+Cut a line if removing it would neither mislead a fresh agent
+nor cost the user something they care about.
 
 ## Spec template
 
@@ -39,9 +42,11 @@ What must stay true. Changes require user approval.
 ## Not doing
 
 ## Done means
-A few things the user would check to see if the work serves its purpose.
-Not just what it produced.
-Give each an observable test. Use the knowledge file's method when given.
+List a few checks the user would make. Go beyond checking what the work
+produced and verify that it serves its purpose.
+
+For each check, say how to perform it and what to observe.
+Use the method in the knowledge file when it gives one.
 
 ## Assumptions
 Guesses an agent might get wrong without noticing. Revise with evidence.
@@ -54,8 +59,8 @@ Move finished items to `done.md` and findings to the journal or knowledge file.
 
 ## Check the spec
 
-Load `delegate` before handing only the spec to a fresh subagent.
-Ask it to find contradictions and places where two agents might produce
+Load `delegate` before the hand-off. Give a fresh subagent only the spec.
+Ask it to find contradictions and places where two agents could produce
 results the user would see as different.
 
 Resolve those gaps briefly. Ask the user about decisions they own.
@@ -63,10 +68,11 @@ Leave differences they wouldn't care about open.
 
 ## The record
 
-Write the record in English. Save `.work/<name>/spec.md` beside the other
-records. Write the first `next.md` in the `/step` handover format,
-proposing the first goal. Show the spec to the user.
-Once they approve it, point them to `/step`.
+Write the record in English. Save the spec at `.work/<name>/spec.md`.
+Write the first `next.md` beside it in the `/step` handover format.
+Propose the first goal there.
+
+Show the spec to the user. Once they approve it, point them to `/step`.
 
 Speak to the user in their language throughout, including brief notes
 between tool calls.

@@ -7,9 +7,9 @@ description: Hands work to a subagent, or to another company's coding agent
   the project allows another agent.
 ---
 
-Subagents keep this session light and give views free of its context.
-Where allowed, another company's locally installed coding agent can help.
-Its blind spots differ from Claude's and it uses its own quota.
+Subagents keep this session light and bring a perspective free of its context.
+Where the project allows it, another company's locally installed coding agent
+can help. Its blind spots differ from Claude's and it uses its own quota.
 
 ## Every hand-off
 
@@ -24,30 +24,36 @@ Claude, claude -p (<model>, <effort>): checked the change against the spec
 
 ## Permission for another company's agent
 
-Project code leaves the machine for that company. Proceed only if
-`.work/knowledge.md` records the user's informed approval for that
-agent and that use.
-A recorded yes counts as approval for the agents and uses it names.
-Approval for checks alone covers only checks.
+Using another company's agent sends project code to that company.
+Use it only with the user's informed approval in `.work/knowledge.md`.
+
+A recorded yes authorizes exactly the agents and uses it names.
+Permission for checks alone covers only checks.
+
+### When to ask
 
 Before looking for agents, read all of "Other agents" in the plugin README
 (`${CLAUDE_SKILL_DIR}/../../README.md`). Only agents it covers have
 tested commands.
 
-If a covered agent is installed, the work has a record in `.work/`
-and the knowledge file records no answer, ask once before the first
-eligible hand-off so the answer applies to it. Cover all three points.
+Ask once if a covered agent is installed, the work has a record in `.work/`
+and the knowledge file has no answer. Ask before the first hand-off the
+agent could join so the answer can apply to it.
 
 - Name the company that would receive the code.
-- Explain checks, reading and implementing steps by writing project files.
+- Explain what the agent would do, including checks, reading and
+  implementing steps by writing project files.
 - Propose one model per agent for checks so the user can choose another.
+
+### What to record
 
 Record the answer, yes or no, so later sessions needn't ask again.
 Include only agents you asked about and the uses and models agreed on.
 The user can change their answer anytime.
 
-If the knowledge file is missing, create it and its `CLAUDE.md` import as
-"The record" in `step` (`${CLAUDE_SKILL_DIR}/../step/SKILL.md`) describes.
+If the knowledge file is missing, follow "The record" in `step`
+(`${CLAUDE_SKILL_DIR}/../step/SKILL.md`) to create it and add
+its `CLAUDE.md` import.
 
 ## Running external agents
 
@@ -55,10 +61,12 @@ Use the README commands. These agents run outside Claude Code's sandbox
 with only their own limits. Some write unless the command forbids it.
 A request in the brief cannot enforce that.
 
-Run each call in the background with a time limit. Write nothing yourself
-while it runs. Behaviour varies by release, so compare `git status -uall`
-and `git diff` before and after. These checks can miss changes to
-untracked or ignored files. They cannot prevent writes.
+Run each call in the background with a time limit.
+Write nothing yourself while it runs.
+
+Behaviour varies by release, so compare `git status -uall` and `git diff`
+before and after each call. These checks can miss changes to untracked
+or ignored files. They cannot prevent writes.
 
 If the command should have prevented a change, stop the agent,
 tell the user what changed and build on nothing it wrote.
@@ -72,46 +80,59 @@ Give all the same brief and use read-only commands. Edits during review
 would leave this session working on unseen changes. If `step` made a copy,
 run them there so they too see only the spec and change.
 
-Use high effort. Choose the strongest installed model unless the user
-named another in the knowledge file. Weaker reviewers add no measurable
-value. Rank models by the agent's descriptions, ignoring list order.
-Without descriptions, infer from names and disclose the guess to the user
-instead of skipping the agent.
+Use high effort. If the user named a model in the knowledge file, use it.
+Otherwise choose the strongest model currently installed, since weaker
+reviewers add no measurable value.
+
+Rank models by the agent's descriptions, ignoring list order.
+If descriptions are missing, use the names and tell the user you're
+guessing. Keep the agent in the check.
 
 ## Work off Claude's quota
 
-This session rereads its context each turn. Offload bulky work.
+This session rereads its context each turn. Hand off work that would
+otherwise bring large amounts of material into the session.
 
-- Investigation and heavy reading (codebases, logs, long output)
-  use the read-only command and return a short summary.
-- Implementation of a step already defined by the spec uses the write
-  command. Allow changes to project files except `.work/` and `.git/`.
-  Outside the project allow only temporary folders.
+- For investigation and heavy reading (codebases, logs, long output),
+  use the read-only command and ask for a short summary.
+- For implementation of a step the spec already defines, use the write
+  command. It allows changes to project files except `.work/` and `.git/`.
+  Outside the project it allows writes only in temporary folders.
 
-Match model and effort to the task's weight. The strongest isn't needed.
-The user's model choice wins.
-Leave the material to the agent to avoid paying twice for reading it.
-Afterwards verify only claims you'll rely on.
+Choose the model and effort based on how demanding the task is.
+Don't default to the strongest model. The user's model choice wins.
 
-Hand off implementation only with clean `git status` so the entire diff
-belongs to the agent. Implement it yourself without git, with uncommitted
-changes or if ignored files at risk (such as local data) lack backups.
+Leave the material to the agent while it works. Reading it twice
+would waste the tokens you saved. Afterwards, check only the claims
+you'll rely on.
+
+### When to implement it yourself
+
+Hand off implementation only with a clean `git status` so the entire diff
+belongs to the agent. Implement the step yourself in any of these cases.
+
+- Git is unavailable or the project doesn't use it.
+- There are uncommitted changes.
+- Ignored files the work could damage, such as local data, have no backup.
 
 ## Results and failures
 
 Verify reported claims. Reviewers can be confidently wrong.
 Handle confirmed findings as the requesting work directs.
 
-Read the full implementation diff and verify it as your own before keeping
-anything. Undo rejected edits with `git restore` on those paths and delete
-new files the agent made that you reject. Never use a command that also
-removes ignored files.
+Read the full implementation diff and verify it as your own work
+before keeping any of it.
 
-A missing approved agent, empty result, error or timeout means failure.
-Never treat it as a clean report.
-Stop the agent if still running, undo its implementation as above,
-finish without it (for checks, rely on the Claude checker alone)
-and tell the user.
+Undo rejected edits with `git restore` on those paths. Delete new files
+the agent made that you reject. Never use a command that also removes
+ignored files.
+
+A missing approved agent, an empty result, an error or a timeout means
+the call failed. Never count a failure as a clean report.
+
+Stop the agent if it's still running and undo its implementation as above.
+Finish without it and tell the user.
+For checks, rely on the Claude checker alone.
 
 Speak to the user in their language throughout, including brief notes
 between tool calls.

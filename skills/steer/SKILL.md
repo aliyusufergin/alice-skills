@@ -5,24 +5,29 @@ description: Absorbs a new idea or change of mind into work already underway
   work already underway, not for small edits within the current step.
 ---
 
-Fold the change into the existing work. A fresh agent reading the record
-should follow the new direction.
-Read any spec and record. Bring ongoing work to a safe point.
+Fold the change into the existing work so a fresh agent can follow
+the new direction from the record.
 
-Ask only enough to classify each change. Tell the user which case fits
-so they can overrule it. Resume after any needed confirmation.
+Read the spec and record if they exist. Bring any step in progress
+to a safe point.
+
+Ask only what you need to classify each change. Tell the user which
+case fits so they can overrule it. Resume after any required confirmation.
 
 ## Within the intent and scale
 
 Add it to the route and, if due soon, to `next.md`. Carry on.
 
-## Changes intent, scale, a commitment, "not doing" or "done means"
+## Changes to what the user agreed to
 
-Show what would change, including affected finished work.
-Ask for confirmation only if something would surprise the user.
+This includes changes to intent, scale, commitments, "not doing"
+or "done means".
 
-Update the spec in their words. Rewrite the remaining route,
-including rework. Journal why and rewrite `next.md`.
+Show the user what would change and which finished work it affects.
+Ask for confirmation only if something would surprise them.
+
+Update the spec in their words. Rewrite the remaining route, including
+any rework. Record why in the journal and rewrite `next.md`.
 
 ## Separate work
 

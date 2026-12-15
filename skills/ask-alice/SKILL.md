@@ -25,14 +25,18 @@ Multi-session records live in `.work/<name>/`.
 ## Explaining the flow
 
 Explain what each skill will do for the user.
-Use their words, not skill names.
+Use the user's own words. Leave skill names out of the explanation.
 
-- `/spec` "writes down what you want and how you'll know it's done,
-  so you won't have to explain it again." Have them type the command
-  as listed in their session, such as `/alice-skills:spec`.
-- `/step` "picks up where we left off." In a new session they can type
-  the command or just say to continue. After `/compact` no input is needed.
-- `/steer` needs no command. They can just say what changed.
+- `/spec`  "We'll write down what you want and how you'll know it's done,
+  so you won't have to explain it again in later sessions."
+  Tell the user to type the command as their session lists it,
+  for example `/alice-skills:spec`.
+
+- `/step`  "We'll pick up where we left off."
+  In a new session the user can type the command or just say to continue.
+  After `/compact` they don't need to type anything.
+
+- `/steer`  "Just tell me what changed. You don't need a command."
 
 When asked how the skills work, also explain that Claude may ask to hand
 checks, reading or implementation to another company's locally installed

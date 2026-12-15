@@ -5,38 +5,43 @@ description: Turns a rough idea into a shared understanding of what the user
   whose intent is still vague or only partly stated.
 ---
 
-Understand the outcome the user wants. A decision list alone won't do.
+Find out what the user wants to be true when the work is done.
+A list of decisions alone won't tell you their intent.
 
 ## Restate the intent
 
 Start with the request and project. Recheck anything that may have changed.
 Facts are yours to find. Intent and preferences belong to the user.
 
-Restate it more broadly than they did.
-Include what the user likely left unsaid, what they would rule out,
-who else is affected and what they already have. Say what you think
-matters most because it sets priorities.
-Correcting a concrete guess is easier than answering an open question.
+Restate the user's intent more broadly than they did. Include what they
+probably want but left unsaid, what they'd rule out, who else is affected
+and what they already have.
+
+A concrete guess is easier to correct than an open question is to answer.
+Say what you think matters most, since that sets priorities.
 
 ## Ask only what matters
 
 Ask only if the answer changes what gets made and you can neither
 discover it nor cheaply reverse the decision later.
 
-Group questions with recommended answers in one round. Ask again only
-if a reply raises a question that passes the same test. Decide the rest
-and state assumptions so they're easy to change.
+Ask all qualifying questions in one round. Recommend an answer to each.
+Ask again only if a reply raises a new question that passes the same test.
+
+Decide the rest and state your assumptions so they're easy to change.
 
 ## Next step
 
 Summarize the intent in a few sentences. Once the user agrees,
 recommend a path and let them choose.
 
-Start with `/survey` if the approach is open or the territory unfamiliar.
+- If the work fits in one session, it can go straight ahead.
+  Check it as the user would and save a checkpoint. Suggest `/spec`
+  if it grows or is about to reach other people.
+- If the work spans sessions, recommend `/spec`. The user starts it.
 
-- One session? Do the work, check it as its user would and save a checkpoint.
-  Suggest `/spec` if it grows or is about to reach others.
-- Multiple sessions? The user starts `/spec`.
+In either case, start with `/survey` if the approach is open or
+the territory unfamiliar.
 
 Speak to the user in their language throughout, including brief notes
 between tool calls.
