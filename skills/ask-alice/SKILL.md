@@ -24,8 +24,8 @@ Multi-session records live in `.work/<name>/`.
 
 ## Explaining the flow
 
-Explain the benefit in the user's own words. When they need to type
-a command, show it exactly as their session lists it.
+Explain the benefit in the user's own words, not by skill name. When they
+need to type a command, show it exactly as their session lists it.
 
 - `/spec`  "We'll write down what you want and how you'll know it's done,
   so you won't have to explain it again in later sessions."
