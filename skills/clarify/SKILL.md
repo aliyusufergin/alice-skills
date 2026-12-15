@@ -17,7 +17,7 @@ Restate the user's intent more broadly than they did. Include what they
 probably want but left unsaid, what they'd rule out, who else is affected
 and what they already have.
 
-A concrete guess is easier to correct than an open question is to answer.
+A concrete guess is faster to correct than an open question is to answer.
 Say what you think matters most, since that sets priorities.
 
 ## Ask only what matters

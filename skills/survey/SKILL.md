@@ -22,8 +22,8 @@ Then ask what a domain expert would add to your questions.
 
 ## Weigh the evidence
 
-Look beyond exact matches to existing tools, solutions to related problems,
-known failures and current practice.
+Look beyond exact matches. Consider existing tools, solutions that carry
+over from related problems, known failures and current practice.
 
 Prefer current primary sources. Note when each was written.
 Favour the newest sources in fast-moving fields. Verify what you remember.

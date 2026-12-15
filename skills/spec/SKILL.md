@@ -59,9 +59,9 @@ Move finished items to `done.md` and findings to the journal or knowledge file.
 
 ## Check the spec
 
-Load `delegate` before the hand-off. Give a fresh subagent only the spec.
-Ask it to find contradictions and places where two agents could produce
-results the user would see as different.
+Load `delegate` before the hand-off. Have a fresh subagent that can
+see only the spec check it for contradictions and for places where
+two agents could produce results the user would see as different.
 
 Resolve those gaps briefly. Ask the user about decisions they own.
 Leave differences they wouldn't care about open.
