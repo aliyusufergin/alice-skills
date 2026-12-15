@@ -32,8 +32,8 @@ On creation, add `@.work/knowledge.md` to the project's `CLAUDE.md`.
 
 Every session loads it. Above 400 words (`wc -w`), move details only some
 work needs to separate files under `.work/`. Leave one line per file naming
-it and when to read it. Name it rather than `@`-importing it, which would
-load it every session again.
+it and when to read it. Don't `@` import it. That would load it every
+session.
 
 Keep check methods and user facts, including permissions, in the knowledge
 file itself. Skills look for them there.
@@ -55,7 +55,7 @@ The user owns intent, commitments, "not doing" and "done means".
 Handle their changes through `/steer`. Stop and ask if work conflicts
 with any of these. A looser reading counts as a change.
 
-Beyond its route and assumptions, the spec changes only when these do.
+Otherwise only the route and assumptions change in the spec.
 Keep plans, findings and status in the journal, `next.md` or the work.
 
 ## A step
@@ -117,7 +117,7 @@ Continue without asking unless one of these applies.
 ### Session continuity
 
 Stay in this session across steps. Suggest a fresh session only when the
-user turns to work needing its own spec. The route's next step is the same
+user turns to work needing its own spec. The route's next step is not new
 work. After compaction, reread the record and take newer information from
 the summary.
 
@@ -161,8 +161,8 @@ Report other findings unfixed. Repeat only after substantial fixes.
 ## Finish
 
 Verify every "done means" item and fix the final check's findings.
-A known way to lose or corrupt what the user entrusted to the work
-keeps it open.
+A known way to lose or corrupt what the user entrusted keeps the work
+open.
 
 Once done, remove `next.md`, ask which items in `.work/setup.md` to keep
 and report the result, including anything unverified and any ideas in

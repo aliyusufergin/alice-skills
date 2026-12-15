@@ -5,8 +5,8 @@ description: Absorbs a new idea or change of mind into work already underway
   work already underway, not for small edits within the current step.
 ---
 
-Fold the change into the work so a fresh agent reading the record
-works toward the new direction.
+Fold the change into the existing work. A fresh agent reading the record
+should follow the new direction.
 Read any spec and record. Bring ongoing work to a safe point.
 
 Ask only enough to classify each change. Tell the user which case fits

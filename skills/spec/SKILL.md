@@ -39,8 +39,8 @@ What must stay true. Changes require user approval.
 ## Not doing
 
 ## Done means
-A few things the user would check to see if the work serves its purpose,
-not only what it produced.
+A few things the user would check to see if the work serves its purpose.
+Not just what it produced.
 Give each an observable test. Use the knowledge file's method when given.
 
 ## Assumptions

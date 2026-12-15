@@ -27,7 +27,7 @@ Claude, claude -p (<model>, <effort>): checked the change against the spec
 Project code leaves the machine for that company. Proceed only if
 `.work/knowledge.md` records the user's informed approval for that
 agent and that use.
-A recorded yes is the go-ahead for the uses and agents it names.
+A recorded yes counts as approval for the agents and uses it names.
 Approval for checks alone covers only checks.
 
 Before looking for agents, read all of "Other agents" in the plugin README
@@ -88,8 +88,8 @@ This session rereads its context each turn. Offload bulky work.
   command. Allow changes to project files except `.work/` and `.git/`.
   Outside the project allow only temporary folders.
 
-Match model and effort to the task's weight rather than taking the
-strongest. The user's model choice wins.
+Match model and effort to the task's weight. The strongest isn't needed.
+The user's model choice wins.
 Leave the material to the agent to avoid paying twice for reading it.
 Afterwards verify only claims you'll rely on.
 
@@ -107,8 +107,8 @@ anything. Undo rejected edits with `git restore` on those paths and delete
 new files the agent made that you reject. Never use a command that also
 removes ignored files.
 
-A missing approved agent, empty result, error or timeout is a failure,
-not a clean report.
+A missing approved agent, empty result, error or timeout means failure.
+Never treat it as a clean report.
 Stop the agent if still running, undo its implementation as above,
 finish without it (for checks, rely on the Claude checker alone)
 and tell the user.

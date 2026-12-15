@@ -24,8 +24,8 @@ Multi-session records live in `.work/<name>/`.
 
 ## Explaining the flow
 
-Say what each skill will do for the user, in their words rather than
-these names.
+Explain what each skill will do for the user.
+Use their words, not skill names.
 
 - `/spec` "writes down what you want and how you'll know it's done,
   so you won't have to explain it again." Have them type the command
