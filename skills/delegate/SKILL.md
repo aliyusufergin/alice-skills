@@ -131,8 +131,8 @@ before keeping any of it.
 Before undoing rejected edits, save their diff, binary changes included,
 and any new files to a temporary folder, and tell the user where.
 The user may have edited the same files meanwhile.
-Then undo them with `git restore` on those paths and delete the new files. Never use a command that also removes
-ignored files.
+Then undo them with `git restore` on those paths and delete the new files.
+Never use a command that also removes ignored files.
 
 A missing approved agent, an empty result, an error or a timeout means
 the call failed. Never count a failure as a clean report.
