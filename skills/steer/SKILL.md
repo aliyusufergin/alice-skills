@@ -9,7 +9,7 @@ Fold the change into the existing work so a fresh agent can follow
 the new direction from the record.
 
 Read the spec and record if they exist. Bring any step in progress
-to a safe point.
+to a safe point. Write the record in English.
 
 Ask only what you need to classify each change. Tell the user which
 case fits so they can overrule it. Resume after any required confirmation.
