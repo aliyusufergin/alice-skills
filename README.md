@@ -43,28 +43,31 @@ The plugin runs a small shell script (`hooks/compact.sh`) around each compaction
 
 ## Independent checks
 
-At milestones and at the end, `step` has a fresh Claude look for where the work falls short of its spec. A subagent started from your session carries the project's instructions and through them the knowledge file, which could fill a gap the spec leaves and hide it. So the check runs as a separate `claude -p` in a temporary copy of the project: the files git does not ignore, uncommitted changes included, and of `.work/` only the spec. The brief it gets is built from the spec, the change and what you were told, not from the knowledge file. The check uses your Claude subscription like a subagent would. Tested on macOS with Claude Code 2.1.346 and git 2.54 (2026-12-14), from the project directory; the block stops at the first failed step and then removes what it made:
+At milestones and at the end, `step` has a fresh Claude look for where the work falls short of its spec. A subagent started from your session carries the project's instructions and through them the knowledge file, which could fill a gap the spec leaves and hide it. So the check runs as a separate `claude -p` in a temporary copy of the project: the files git does not ignore, uncommitted changes included, and of `.work/` only the spec. The brief it gets is built from the spec, the change and what you were told, not from the knowledge file. The check uses your Claude subscription like a subagent would. Tested on macOS with Claude Code 2.1.348 and git 2.54, and the copy steps on Linux with git 2.53 (2026-12-16), from the project directory; the block stops at the first failed step and then removes what it made:
 
 ```sh
-w=$(mktemp -d "${TMPDIR:-/tmp}/check.XXXXXX") &&
-GIT_INDEX_FILE="$w/index" git add -A . &&
-GIT_INDEX_FILE="$w/index" git rm -r -q --cached --ignore-unmatch -- .work &&
-GIT_INDEX_FILE="$w/index" git checkout-index -a --prefix="$w/copy/" &&
+w=$(mktemp -d "${TMPDIR:-/tmp}/check.XXXXXX") && mkdir "$w/objects" &&
+o=$(cd "$(git rev-parse --git-path objects)" && pwd) &&
+( export GIT_INDEX_FILE="$w/index" GIT_OBJECT_DIRECTORY="$w/objects" GIT_ALTERNATE_OBJECT_DIRECTORIES="$o" &&
+  { ! git rev-parse -q --verify HEAD >/dev/null || git read-tree HEAD; } &&
+  git add -A . && git rm -r -q --cached --ignore-unmatch -- .work &&
+  git checkout-index -a --prefix="$w/copy/" ) &&
 c="$w/copy/$(git rev-parse --show-prefix)" &&
 mkdir -p "$c/.work/<name>" && cp .work/<name>/spec.md "$c/.work/<name>/" &&
 { printf '%s\n\n' "<brief>" && git status --short -- . ':(exclude).work' &&
   git diff <since-last-check> -- . ':(exclude).work'; } > "$w/brief" &&
-echo "$c" || { [ -n "$w" ] && rm -rf "$w"; }
+(cd "$c" && find . | sort) > "$w/files" &&
+echo "$c" || { [ -n "$w" ] && rm -rf "$w"; false; }
 ```
 
-The separate index (`$w/index`) leaves the project's own staging untouched. The copy has no ignored files (dependencies, build output, local data, and an ignored `CLAUDE.md`), no submodule contents and no `.git`; the brief, with the status and diff, sits beside it in the private folder `$w`. Then, in the background, with the report file outside `$w`:
+The separate index (`$w/index`, started from the last commit so that tracked files later gitignored stay in) leaves the project's staging untouched, and the separate object folder (`$w/objects`) keeps the contents of uncommitted and untracked files out of the project's `.git`. The copy has no ignored files (dependencies, build output, local data, and an ignored `CLAUDE.md`), no submodule contents and no `.git`; the brief, with the status and diff, sits beside it in the private folder `$w`. Then, in the background, with the report file outside `$w`:
 
 ```sh
 cd <copy> && claude -p --model <model> --effort <effort> --strict-mcp-config \
-  --disallowedTools "Bash,Edit,Write,NotebookEdit,Agent" < <folder>/brief > <report-file>
+  --disallowedTools "Bash,PowerShell,Edit,Write,NotebookEdit,Agent" < <folder>/brief > <report-file>
 ```
 
-`--disallowedTools` keeps the checker read-only even where your settings allow those tools, and `--strict-mcp-config` leaves out MCP servers, which may offer tools that write. Inside Claude Code's sandbox the nested `claude` needs `api.anthropic.com` allowed, so expect a permission prompt. Other agents that take part in the check run in the same copy with the same brief (see below). Once every checker has finished, `rm -rf <folder>`. The copy keeps the knowledge file out of what a checker loads; it does not stop one from opening your project by its full path, nor the project's own hooks from running, as they do in any session there. Without git, copy the project leaving out `.work/` except the spec. Where the check cannot run this way, it falls back to a subagent and Claude tells you the check also saw the knowledge file.
+`--disallowedTools` keeps the checker read-only even where your settings allow those tools, and `--strict-mcp-config` leaves out MCP servers, which may offer tools that write. Inside Claude Code's sandbox the nested `claude` needs `api.anthropic.com` allowed, so expect a permission prompt. Other agents that take part in the check run in the same copy with the same brief (see below). The copy has no `.git` for the before-and-after comparison `delegate` makes around other agents, so once a checker finishes, `find <copy> -type f -newer <folder>/brief` lists files it changed or added there and `(cd <copy> && find . | sort) | diff <folder>/files -` shows files it added or removed. Once every checker has finished, `rm -rf <folder>`. The copy keeps the knowledge file out of what a checker loads; it does not stop one from opening your project by its full path, nor the project's own hooks from running, as they do in any session there. Without git, copy the project leaving out `.work/` except the spec. Where the check cannot run this way, it falls back to a subagent and Claude tells you the check also saw the knowledge file.
 
 ## Other agents
 

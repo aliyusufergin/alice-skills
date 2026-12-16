@@ -27,7 +27,8 @@ Claude, claude -p (<model>, <effort>): checked the change against the spec
 Using another company's agent sends project code to that company.
 Use it only with the user's informed approval in `.work/knowledge.md`.
 
-A recorded yes authorizes exactly the agents and uses it names.
+A recorded yes is the user's go-ahead for exactly the agents and uses
+it names.
 Permission for checks alone covers only checks.
 
 ### When to ask
@@ -48,6 +49,7 @@ agent could join so the answer can apply to it.
 ### What to record
 
 Record the answer, yes or no, so later sessions needn't ask again.
+Write the record in English.
 Include only agents you asked about and the uses and models agreed on.
 The user can change their answer anytime.
 
@@ -67,6 +69,8 @@ Write nothing yourself while it runs.
 Behaviour varies by release, so compare `git status -uall` and `git diff`
 before and after each call. These checks can miss changes to untracked
 or ignored files. They cannot prevent writes.
+`step`'s copy has no Git. There, list the files changed, added or removed
+after the brief was written, using the README commands.
 
 A change the command should have prevented means a guard failed.
 Stop the agent, tell the user what changed and build on nothing it wrote.
@@ -78,7 +82,7 @@ even one used earlier this step. Each catches different faults.
 
 Give all the same brief and use read-only commands. Edits during review
 would leave this session working on unseen changes. If `step` made a copy,
-run them there so they too see only the spec and change.
+run them there so they see only what the Claude checker sees.
 
 Use high effort. If the user named a model in the knowledge file, use it.
 Otherwise choose the strongest model currently installed, since weaker
@@ -124,9 +128,11 @@ Handle confirmed findings as the requesting work directs.
 Read the full implementation diff and verify it as your own work
 before keeping any of it.
 
-Undo rejected edits with `git restore` on those paths. Delete new files
-the agent made that you reject. Never use a command that also removes
-ignored files.
+Before undoing rejected edits, save their diff, binary changes included,
+and any new files to a temporary folder, and tell the user where.
+The user may have edited the same files meanwhile.
+Then undo them with `git restore` on those paths and delete the new files.
+Never use a command that also removes ignored files.
 
 A missing approved agent, an empty result, an error or a timeout means
 the call failed. Never count a failure as a clean report.

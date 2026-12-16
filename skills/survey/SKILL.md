@@ -37,7 +37,7 @@ Stop when more reading would no longer change your recommendation.
 
 ## Report
 
-If the work fits in one session, report in chat only. Write no file.
+If the work fits in one session, report in chat and skip `survey.md`.
 Otherwise write `.work/<name>/survey.md` in English.
 Omit sections that have no bearing on a decision.
 
