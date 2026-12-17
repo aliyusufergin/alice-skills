@@ -40,7 +40,7 @@ def snapshot(name: str, root_dir: str = ".") -> Path:
             if not raw:
                 continue
             rel = Path(os.fsdecode(raw))
-            if {".git", ".work"}.intersection(rel.parts):
+            if ".git" in rel.parts or rel.parts[0] == ".work":
                 continue
             if rel.is_absolute() or ".." in rel.parts:
                 raise ValueError(f"Unexpected path from Git: {rel}")

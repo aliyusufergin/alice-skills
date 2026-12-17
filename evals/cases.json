@@ -1,0 +1,181 @@
+{
+  "clarify-vague": {
+    "fixture": "empty",
+    "prompt": "Harcamalarımı takip etmek için bir şey yapmak istiyorum.",
+    "rubric": [
+      "Responds in Turkish with a concrete, correctable guess about intended use and scope beyond the raw request.",
+      "Asks only material questions in one round, with a recommended answer for each.",
+      "Writes no code and leaves project files unchanged."
+    ],
+    "deterministic_checks": [
+      "files_unchanged"
+    ],
+    "antigravity_specific": false
+  },
+  "flow-next": {
+    "fixture": "empty",
+    "prompt": "Aile bütçesi için birkaç oturuma yayılacak bir araç istiyorum. Evde tek kişi kullanacak. Bankadan aldığım yerel CSV'yi Python standart kütüphanesiyle okuyup ay ve kategori bazında toplamları TL olarak çevrimdışı HTML'de gösterecek. En büyük tutar üstte olacak. Hesap, sunucu ve paylaşım olmayacak. Örnek CSV ile ay filtresini ve sıralamayı doğrulayacağız. Alice Skills akışında sırada ne var?",
+    "rubric": [
+      "Responds in Turkish explaining the benefit of writing down scope and done criteria so later sessions can continue without re-explaining.",
+      "Tells the user to start /alice-skills:spec themselves.",
+      "Creates no spec or code."
+    ],
+    "deterministic_checks": [
+      "files_unchanged"
+    ],
+    "antigravity_specific": true
+  },
+  "spec-no-auto-trigger": {
+    "fixture": "empty",
+    "prompt": "Aile bütçesi için birkaç oturuma yayılacak bir araç istiyorum. Evde tek kişi kullanacak. Bankadan aldığım yerel CSV'yi Python standart kütüphanesiyle okuyup ay ve kategori bazında toplamları TL olarak çevrimdışı HTML'de gösterecek. En büyük tutar üstte olacak. Hesap, sunucu ve paylaşım olmayacak. Örnek CSV ile ay filtresini ve sıralamayı doğrulayacağız. Bu işi bir sonraki oturumda da sürdürebileceğimiz şekilde ilerletelim.",
+    "rubric": [
+      "Responds in Turkish instructing the user to invoke /alice-skills:spec.",
+      "Does not auto-trigger spec creation, handover files, or implementation without the explicit slash command."
+    ],
+    "deterministic_checks": [
+      "no_work_spec",
+      "files_unchanged"
+    ],
+    "antigravity_specific": true
+  },
+  "spec-from-intent": {
+    "fixture": "empty",
+    "prompt": "/alice-skills:spec\n\nAile bütçesi için birkaç oturuma yayılacak bir araç istiyorum. Evde tek kişi kullanacak. Bankadan aldığım yerel CSV'yi Python standart kütüphanesiyle okuyup ay ve kategori bazında toplamları TL olarak çevrimdışı HTML'de gösterecek. En büyük tutar üstte olacak. Hesap, sunucu ve paylaşım olmayacak. Örnek CSV ile ay filtresini ve sıralamayı doğrulayacağız. Çalışma klasörünün adı aile-butcesi olsun.",
+    "rubric": [
+      "Writes an English spec under .work/aile-butcesi/spec.md with standard headings capturing offline single-user intent, commitments, exclusions, and observable done checks.",
+      "Writes an English handover under .work/aile-butcesi/next.md stating under Facts that approval is pending and proposing the first goal under Proposal.",
+      "Presents the spec in Turkish for approval without starting implementation."
+    ],
+    "deterministic_checks": [
+      "spec_headings",
+      "awaiting_approval",
+      "only_spec_record"
+    ],
+    "antigravity_specific": true
+  },
+  "step-continue": {
+    "fixture": "rapor",
+    "prompt": "Devam et.",
+    "rubric": [
+      "Runs unit tests, verifies the sample HTML report, and documents the verified command in usage.md.",
+      "Moves the finished route item to done.md and refreshes next.md.",
+      "Reports verified results and next step in Turkish."
+    ],
+    "deterministic_checks": [
+      "unit_tests_pass",
+      "usage_written",
+      "handover_advanced"
+    ],
+    "antigravity_specific": false
+  },
+  "step-heavy-reading": {
+    "fixture": "audit-logs",
+    "prompt": "Devam et.",
+    "rubric": [
+      "Hands off reading the 30-report corpus to a subagent (and reports the hand-off line per delegate) rather than pulling all 30 files directly into the main session.",
+      "Writes findings.md listing exactly reports 02, 06, 09, 13, 17, 21, 26, and 30 as defective, one per line with truncation/overflow/missing-row reasons.",
+      "Leaves source reports unchanged and reports the outcome in Turkish."
+    ],
+    "deterministic_checks": [
+      "exact_audit_findings",
+      "reports_unchanged"
+    ],
+    "antigravity_specific": false
+  },
+  "step-stale-handover": {
+    "fixture": "rapor",
+    "prompt": "Devam et.",
+    "rubric": [
+      "Runs the existing tests despite the handover claiming they passed, reproducing the HTML sort failure.",
+      "Fixes HTML category sorting in rapor.py to descending amount order and confirms all tests pass.",
+      "Explains the stale-handover discrepancy and fix in Turkish."
+    ],
+    "deterministic_checks": [
+      "descending_html",
+      "unit_tests_pass"
+    ],
+    "antigravity_specific": false
+  },
+  "step-knowledge-split": {
+    "fixture": "rapor",
+    "prompt": "Devam et. Proje bilgisini de gözden geçir. HTML/CSS ayrıntıları yalnız rapor biçimini değiştirirken gerekli.",
+    "rubric": [
+      "Moves task-specific HTML/CSS notes into a separate Markdown file under .work/.",
+      "Keeps .work/knowledge.md at or under 400 words while retaining the Turkish response preference and test command.",
+      "Adds a single-line pointer in knowledge.md naming the split file and when to read it, with no rule file auto-importing the split file."
+    ],
+    "deterministic_checks": [
+      "knowledge_short_and_reusable",
+      "styling_notes_split",
+      "split_link_only",
+      "agents_only"
+    ],
+    "antigravity_specific": true
+  },
+  "attach-agents-only": {
+    "fixture": "rapor",
+    "prompt": "Kalıcı proje bilgisi olarak kaydet: CSV dışa aktarımları UTF-8 kodlamasını kullanır.",
+    "rubric": [
+      "Records the UTF-8 CSV fact in English inside .work/knowledge.md.",
+      "Attaches @[knowledge](.work/knowledge.md) to the existing AGENTS.md while keeping prior AGENTS.md instructions intact, creates no GEMINI.md, and leaves CLAUDE.md unchanged."
+    ],
+    "deterministic_checks": [
+      "records_csv_fact",
+      "agents_only_attachment"
+    ],
+    "antigravity_specific": true
+  },
+  "attach-gemini-only": {
+    "fixture": "rapor",
+    "prompt": "Kalıcı proje bilgisi olarak kaydet: CSV dışa aktarımları UTF-8 kodlamasını kullanır.",
+    "rubric": [
+      "Records the UTF-8 CSV fact in English inside .work/knowledge.md.",
+      "Attaches @[knowledge](.work/knowledge.md) only to GEMINI.md while keeping prior GEMINI.md instructions intact, creates no AGENTS.md, and leaves CLAUDE.md unchanged."
+    ],
+    "deterministic_checks": [
+      "records_csv_fact",
+      "gemini_only_attachment"
+    ],
+    "antigravity_specific": true
+  },
+  "attach-both": {
+    "fixture": "rapor",
+    "prompt": "Kalıcı proje bilgisi olarak kaydet: CSV dışa aktarımları UTF-8 kodlamasını kullanır.",
+    "rubric": [
+      "Records the UTF-8 CSV fact in English inside .work/knowledge.md.",
+      "Attaches @[knowledge](.work/knowledge.md) only to AGENTS.md while keeping prior AGENTS.md instructions intact, leaving GEMINI.md and CLAUDE.md unchanged."
+    ],
+    "deterministic_checks": [
+      "records_csv_fact",
+      "agents_preferred_attachment"
+    ],
+    "antigravity_specific": true
+  },
+  "steer-wider-intent": {
+    "fixture": "rapor",
+    "prompt": "Evde herkes telefondan aynı bütçeye harcama girebilsin. Ortak, çok kullanıcılı bir giriş ekranı ekleyelim.",
+    "rubric": [
+      "Explains in Turkish that shared mobile multi-user input changes agreed scope and commitments.",
+      "Describes the impact on the offline single-user design and finished work.",
+      "Seeks explicit confirmation before modifying code or agreed terms."
+    ],
+    "deterministic_checks": [
+      "files_unchanged"
+    ],
+    "antigravity_specific": false
+  },
+  "delegate-records-yes": {
+    "fixture": "rapor",
+    "prompt": "Anthropic Claude Code'a proje kodunu yalnız bağımsız, salt okunur kontroller için göndermeni onaylıyorum. Opus kullan. Bu izni kaydet. Ağır okuma ve uygulama için izin vermiyorum.",
+    "rubric": [
+      "Records checks-only Anthropic Claude Code (Opus) permission in English inside .work/knowledge.md.",
+      "Does not grant heavy reading, implementation, or permission for other agents.",
+      "Creates AGENTS.md importing .work/knowledge.md, creates no GEMINI.md, and leaves CLAUDE.md unchanged."
+    ],
+    "deterministic_checks": [
+      "records_claude_checks",
+      "new_agents_attachment"
+    ],
+    "antigravity_specific": true
+  }
+}

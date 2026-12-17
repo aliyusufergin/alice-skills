@@ -18,16 +18,18 @@ independent blind spots and uses its own quota.
    in `.work/knowledge.md`. Only agents in [agents.md](references/agents.md)
    (`codex`, `claude`) have tested commands — ask about no others. Before the
    first hand-off a covered agent could join (including `spec` or `survey`
-   subagents), check `command -v codex claude` and `.work/knowledge.md`: if a
-   covered agent is installed, the work has a `.work/` record, and
-   `knowledge.md` has no answer, stop and ask once before proceeding:
+   subagents), check each CLI (`command -v codex` and `command -v claude`)
+   and `.work/knowledge.md`: if a covered agent is installed, the work has a
+   `.work/` record, and `knowledge.md` has no answer, stop and ask once
+   before proceeding:
    - Name the company that would receive the code.
    - Explain the covered uses: checks, reading, and (where a write command is
      covered) implementing steps by writing project files.
    - Propose one model per agent for checks so the user can choose another.
-2. **Scope of consent:** A recorded yes covers only the agents, uses, and
-   models it names. Permission for checks alone never permits reading or
-   implementation.
+2. **Scope of consent:** A recorded yes covers only the agents and uses it
+   names (and any model pinned there; if the user left the model choice open,
+   pick the model as below). Permission for checks alone never permits
+   reading or implementation.
 3. **Never weaken or improvise guards:** Run only the tested commands in
    [agents.md](references/agents.md). If a newer CLI rejects a required
    restriction flag or a guard fails, stop and tell the user rather than
@@ -52,16 +54,13 @@ If `.work/knowledge.md` is missing, follow "Project knowledge" in `step`
 
 ## Running external agents
 
-Use the commands and limits in [agents.md](references/agents.md). External
-agents run outside Antigravity's terminal sandbox with only their own flags
-as guards; a prompt instruction cannot enforce read-only behaviour.
+Use the commands and guard checks in [agents.md](references/agents.md).
+Prompt instructions cannot enforce read-only behaviour.
 
 - Run each call in the background with a time limit. Write nothing yourself
   while it runs.
-- Verify guards after every call as [agents.md](references/agents.md)
-  describes (`git diff --no-index --binary` against the untouched baseline in
-  a review snapshot; `git status -uall` and `git diff` before/after in Git
-  projects; file listing and timestamps in non-Git directories).
+- Verify guards before and after every call as [agents.md](references/agents.md)
+  describes.
 - A change the command should have prevented means a guard failed: stop the
   agent, tell the user what changed, and build on nothing it wrote.
 

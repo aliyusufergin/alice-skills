@@ -75,7 +75,8 @@ leave differences they would not care about open.
 ## The record
 
 Save the spec at `.work/<name>/spec.md`. Write the first `next.md` beside it
-in `step`'s handover format, proposing the first goal. Until the user
+in `step`'s handover format ([step](../step/SKILL.md), `## Facts` and
+`## Proposal`), proposing the first goal under `## Proposal`. Until the user
 approves the spec, state under `## Facts` that the spec awaits their approval
 so a later session asks before starting.
 

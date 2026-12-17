@@ -121,7 +121,8 @@ show and anything you told the user you would do.
 The next goal and why. Leave the how open.
 ```
 
-Then commit work and record together as a checkpoint you can return to.
+Then commit work and record together following "The record" above as a
+checkpoint you can return to.
 
 ## Session continuity and compaction
 
@@ -147,11 +148,9 @@ any action that is hard to reverse or reaches others.
 A normal subagent inherits project instructions, including `knowledge.md`,
 which can fill gaps in the spec and hide them. Run a separate read-only
 `agy -p` (plus every installed, approved external reviewer) in a stripped
-temporary copy created with `skills/delegate/scripts/snapshot.py` and the
-commands in [agents.md](../delegate/references/agents.md):
+temporary copy created with [snapshot.py](../delegate/scripts/snapshot.py)
+and the commands in [agents.md](../delegate/references/agents.md):
 
-- The snapshot includes uncommitted edits and, from `.work/`, only the active
-  `spec.md` (`.work/knowledge.md` is excluded).
 - Build the brief from the spec, the changes since the last checked commit,
   and what the user was told exists — never from `knowledge.md`.
 - Put the data first (spec path, user-visible claims, `git status`, `git diff`)

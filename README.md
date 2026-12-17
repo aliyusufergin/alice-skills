@@ -72,7 +72,7 @@ Antigravity does not currently expose `PreCompact` or post-compaction lifecycle 
 
 At milestones, at the end, and on risky steps, `step` runs an isolated read-only check before handover or any hard-to-reverse action:
 
-1. `snapshot.py` creates a private temporary copy of tracked files and non-ignored untracked files (including uncommitted edits) while excluding `.git`, symlinks, gitignored files, and all of `.work/` except the active `.work/<name>/spec.md`.
+1. `snapshot.py` creates a private temporary copy of tracked files (including previously tracked files later added to `.gitignore`) and non-ignored untracked files with uncommitted edits, while excluding `.git`, symlinks, untracked gitignored files, and the project root's `.work/` except the active `.work/<name>/spec.md`.
 2. A fresh `agy -p` runs read-only inside that copy with a data-first brief (spec path, user-visible claims, status/diff first; the three review questions anchored at the end), never drawing from `.work/knowledge.md`.
 3. If `agy -p` cannot run, `step` falls back to the bundled read-only `spec-checker` subagent (reporting that it ran in the live workspace rather than a stripped snapshot), or to a standard subagent if `spec-checker` is unavailable (reporting that it also saw `knowledge.md`).
 4. Where the project's `.work/knowledge.md` approves them, installed external CLIs covered in [`skills/delegate/references/agents.md`](skills/delegate/references/agents.md) — **Codex CLI** (`codex`, OpenAI: read-only checks, heavy reading, and scoped implementation excluding `.work/` and `.git/`) and **Claude Code** (`claude`, Anthropic: read-only checks) — run alongside Antigravity with explicit read-only/scope guards and pre/post diff checks. `delegate` asks once per project before the first hand-off (naming the company, covered uses, and proposed check model) and records the user's answer in `.work/knowledge.md`.
@@ -81,7 +81,7 @@ See [`skills/delegate/references/agents.md`](skills/delegate/references/agents.m
 
 ## Development and testing
 
-All validation and deterministic tests use Python 3 standard library only plus `agy` CLI (no external paid providers required):
+All validation and deterministic tests use Python 3 standard library, Git, and `agy` CLI (no external paid providers required):
 
 - **Strict plugin validation:**
   ```sh
@@ -96,7 +96,7 @@ All validation and deterministic tests use Python 3 standard library only plus `
   ```sh
   python3 evals/run.py --model gemini-4-carbon-medium --effort medium
   ```
-  Pass `--baseline <git-ref>` (for example `--baseline 78536da`) to compare against an earlier revision in isolated temporary workspaces without touching your local plugin install, and `--no-sandbox` on hosts where Antigravity's OS terminal sandbox is unavailable (sandbox stays enabled by default).
+  Pass `--baseline <git-ref>` (for example `--baseline 78536da`) to compare against an earlier revision in isolated temporary workspaces without touching your local plugin install, `--keep-artifacts <dir>` to inspect generated files and diffs for manual rubric review, and `--no-sandbox` only on hosts where Antigravity's OS terminal sandbox is unavailable (sandbox stays enabled by default; `--no-sandbox` disables OS-level shell command sandboxing).
 
 ## License
 

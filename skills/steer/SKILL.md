@@ -12,7 +12,8 @@ direction from the record.
 
 - Write the record in English.
 - Before changing the record, leave any edit in progress in a clean, runnable
-  state (or revert half-finished edits) so no file is left broken.
+  state (or save a diff and revert only your own half-finished edits) so no
+  file is left broken.
 - If a change touches intent, scale, commitments, "not doing", or "done
   means", treat it as a user-agreed change even if it stays near the original
   goal.
@@ -35,7 +36,7 @@ Carry on.
 Applies to intent, scale, commitments, "not doing", or "done means".
 
 Show the user what would change and which finished work it affects. Ask for
-confirmation before changing anything that would surprise them.
+explicit confirmation before changing agreed terms or writing code.
 
 Update the spec in their words, rewrite the remaining route (including any
 rework), record why in `journal.md`, and rewrite `next.md`.
