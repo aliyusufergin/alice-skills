@@ -2,33 +2,38 @@
 name: spec
 disable-model-invocation: true
 description: Writes the smallest spec that lets a fresh agent do the intended
-  work safely. Use when clarified work will span more than one session and has
-  no spec yet.
+  work safely. Use only when the user invokes it for clarified work that spans
+  more than one session and has no spec yet.
 ---
 
-Capture what must stay true and what done means. Leave the approach
-to the agents doing the work, who will know more by then.
+Capture what must stay true and what done means. Leave the approach to the
+agents doing the work, who will know more by then.
+
+## Boundaries
+
+- Do not start implementing the work from this skill; stop once the spec is
+  saved, checked, and shown to the user for approval.
+- Keep commitments few — make one only when the user insists or a mistake
+  would be costly to undo. Other decisions belong under Assumptions so later
+  work can overturn them with evidence.
+- Cut a line if removing it would neither mislead a fresh agent nor drop
+  something the user cares about.
+- Write the record in English.
 
 ## Before writing
 
-Use the conversation, any `survey.md` and `.work/knowledge.md`.
-Settle open decisions. Ask only questions that pass the test in
-`clarify` ([clarify](../clarify/SKILL.md)).
+Use the conversation, any `survey.md`, and `.work/knowledge.md`. Settle open
+decisions, asking only questions that pass the test in `clarify`
+([clarify](../clarify/SKILL.md)).
 
-Keep commitments few. Make a commitment only when the user insists
-or a mistake would be costly to undo. Other decisions are assumptions
-that later work may overturn.
-
-If a commitment depends on a word like "certain" or "safe", show
-the user what you understand it to cover.
-
-Describe outcomes. Name parts of the work only when something outside
-it depends on them. Leave other details to the agents doing the work.
-
-Cut a line if removing it would neither mislead a fresh agent
-nor cost the user something they care about.
+If a commitment depends on a judgement word like "certain" or "safe", state
+what it covers. Describe outcomes; name internal parts only when something
+outside the work depends on them.
 
 ## Spec template
+
+Keep these exact headings so Claude Code, Codex, and Antigravity sessions
+read the same spec:
 
 ```markdown
 # <Name of the work>
@@ -54,28 +59,28 @@ Guesses an agent might get wrong without noticing. Revise with evidence.
 ## Route
 A broad outline of remaining work in rough order, with unknowns explicit.
 Mark the few points the user would want to review with MILESTONE.
-Move finished items to `done.md` and findings to the journal or knowledge file.
 ```
 
 ## Check the spec
 
-Load `delegate` before the hand-off. Give a fresh subagent only the spec
-and have it check for contradictions and for places where two agents
-could produce results the user would see as different. It may also load
-the project's instructions, as the agents doing the work will.
+Load `delegate` before the hand-off. Give a fresh subagent the spec first,
+followed at the end by the check request: find contradictions and places
+where two agents could produce results the user would see as different.
+The subagent usually inherits project instructions, as the agents doing the
+work will.
 
-Resolve those gaps briefly. Ask the user about decisions they own.
-Leave differences they wouldn't care about open.
+Resolve confirmed gaps briefly. Ask the user about decisions they own, and
+leave differences they would not care about open.
 
 ## The record
 
-Write the record in English. Save the spec at `.work/<name>/spec.md`.
-Write the first `next.md` beside it in the `/step` handover format.
-Propose the first goal there. Until the user approves the spec, say under
-Facts that it awaits their approval, so a later session asks before starting.
+Save the spec at `.work/<name>/spec.md`. Write the first `next.md` beside it
+in `step`'s handover format, proposing the first goal. Until the user
+approves the spec, state under `## Facts` that the spec awaits their approval
+so a later session asks before starting.
 
-Show the spec to the user. Once they approve it, remove that line from
-`next.md` and point them to `/step`.
+Show the spec to the user. Once they approve it, remove that awaiting-approval
+line from `next.md` and point them to `/alice-skills:step`.
 
 Speak to the user in their language throughout, including brief notes
 between tool calls.

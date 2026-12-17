@@ -1,47 +1,50 @@
 ---
 name: clarify
 description: Turns a rough idea into a shared understanding of what the user
-  wants, including what they meant but did not say. Use when starting something
+  wants, including what they meant but did not say. Use when starting work
   whose intent is still vague or only partly stated.
 ---
 
 Find out what the user wants to be true when the work is done.
-A list of decisions alone won't tell you their intent.
+A list of decisions alone will not tell you their intent.
+
+## Boundaries
+
+- Facts about the project and environment are yours to verify directly; intent
+  and preferences belong to the user. Do not ask the user for facts you can
+  check yourself, and do not invent commitments they did not make.
+- Ask only questions whose answer changes what gets made and that you can
+  neither discover nor cheaply reverse later.
 
 ## Restate the intent
 
-Start with the request and project. Recheck anything that may have changed.
-Facts are yours to find. Intent and preferences belong to the user.
-
-Restate the user's intent more broadly than they did. Include what they
-probably want but left unsaid, what they'd rule out, who else is affected
-and what they already have.
+Start from the request and the current project state, rechecking anything that
+may have changed. Restate the user's intent more broadly than they did:
+include what they probably want but left unsaid, what they would rule out, who
+else is affected, what they already have, and what matters most (since that
+sets priorities).
 
 A concrete guess is faster to correct than an open question is to answer.
-Say what you think matters most, since that sets priorities.
 
 ## Ask only what matters
 
-Ask only if the answer changes what gets made and you can neither
-discover it nor cheaply reverse the decision later.
-
-Ask all qualifying questions in one round. Recommend an answer to each.
-Ask again only if a reply raises a new question that passes the same test.
-
-Decide the rest and state your assumptions so they're easy to change.
+Ask all qualifying questions in one round, recommending an answer to each.
+Ask a second round only if a reply raises a new question that passes the same
+test. Decide the rest yourself and state your assumptions so they are easy to
+change.
 
 ## Next step
 
-Summarize the intent in a few sentences. Once the user agrees,
-recommend a path and let them choose.
+Summarize the intent in a few sentences. Once the user agrees, recommend a
+path and let them choose:
 
-- If the work fits in one session, it can go straight ahead.
-  Check it as its user would and save a checkpoint. Suggest `/spec`
-  if it grows or is about to reach other people.
-- If the work spans sessions, recommend `/spec`. The user starts it.
-
-In either case, start with `/survey` if the approach is open or
-the territory unfamiliar.
+- If the work fits in one session, it can go straight ahead. Check the result
+  as its user would and save a checkpoint; suggest `/alice-skills:spec` if it
+  grows or is about to reach other people.
+- If the work spans sessions, recommend `/alice-skills:spec` (started only by
+  the user).
+- In either case, start with `/alice-skills:survey` if the approach is open
+  or the territory unfamiliar.
 
 Speak to the user in their language throughout, including brief notes
 between tool calls.

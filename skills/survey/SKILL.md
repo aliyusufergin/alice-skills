@@ -2,44 +2,39 @@
 name: survey
 description: Surveys how others have solved this problem and its neighbours
   before committing to an approach. Use when the intent is clear but the
-  approach is open or the territory unfamiliar, including an approach
-  reopened mid-work.
+  approach is open or the territory unfamiliar, including an approach reopened
+  mid-work.
 ---
 
-Before committing to a plan, find out what could change it.
-Find out whether anything needs making at all.
+Before committing to a plan, find out what could change it and whether
+anything needs making at all.
 
-## Frame the questions
+## Boundaries
 
-Before reading, identify the decisions the plan depends on, what is most
-likely to fail and what the user, project and environment already have.
+- Distinguish what primary sources show from what you infer, and verify what
+  you remember rather than relying on stale knowledge.
+- Stop reading once more reading would no longer change your recommendation.
+- If reading would fill this session's context, load `delegate` before handing
+  it to subagents or an approved external agent, and give each its questions
+  and needed context.
 
-Start with what's at hand. It changes which questions remain.
-Read the makers' current guidance on using the tools and platforms
-and how skilled practitioners structure similar work.
+## What to investigate
 
-Then ask what a domain expert would add to your questions.
+Focus on the decisions the plan depends on, what is most likely to fail, and
+what the user, project, and environment already have — checking what is at
+hand changes which questions remain.
 
-## Weigh the evidence
-
-Look beyond exact matches. Consider existing tools, solutions that carry
-over from related problems, known failures and current practice.
-
-Prefer current primary sources. Note when each was written.
-Favour the newest sources in fast-moving fields. Verify what you remember.
-Distinguish what sources show from what you infer.
-
-If the reading would fill this session, give it to subagents to keep
-the session light. Load `delegate` before any hand-off.
-Give each subagent its questions and enough context to answer them.
-
-Stop when more reading would no longer change your recommendation.
+Look beyond exact matches: read makers' current guidance on the tools and
+platforms involved, see how skilled practitioners handle similar or adjacent
+problems, check known failures, and ask what a domain expert would add.
+Prefer current primary sources, note when each was written, and favour the
+newest sources in fast-moving fields.
 
 ## Report
 
 If the work fits in one session, report in chat and skip `survey.md`.
-Otherwise write `.work/<name>/survey.md` in English.
-Omit sections that have no bearing on a decision.
+Otherwise write `.work/<name>/survey.md` in English, keeping these headings
+(omit sections with no bearing on a decision):
 
 ```markdown
 ## Intent
@@ -60,10 +55,9 @@ Each with your recommendation.
 ## Sources
 ```
 
-Put facts other work in this project needs, such as domain terms,
-checks and traps, in `.work/knowledge.md` instead. Follow "The record"
-in `step` ([step](../step/SKILL.md)) to create and maintain it,
-including the `AGENTS.md` import.
+Put reusable project facts (such as domain terms, check methods, and traps)
+in `.work/knowledge.md` instead, following "Project knowledge" in `step`
+([step](../step/SKILL.md)).
 
 Tell the user the bottom line and the open decisions.
 
