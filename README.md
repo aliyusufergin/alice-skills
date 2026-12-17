@@ -1,71 +1,71 @@
 # Alice Skills · Codex
 
-[alice-skills 0.4.7](https://github.com/aliyusufergin/alice-skills/tree/831f552ffa8fa344bc6586269310a3b95704f1e7) eklentisinin Codex portu. Bir fikri netleştirir, kararları kaydeder ve sonraki oturumda doğrulanmış bir adımdan devam eder. Küçük bir iş için tüm akışı izlemek gerekmez.
+The Codex port of [alice-skills 0.4.7](https://github.com/aliyusufergin/alice-skills/tree/831f552ffa8fa344bc6586269310a3b95704f1e7) helps you turn a rough idea into a plan, record decisions and pick up where you left off across sessions. Use only the skills you need. Small, clear tasks may need none.
 
-## Kurulum
+## Install
 
-Codex CLI 0.178.0 ile denendi. Terminalde çalıştırın.
+Run these commands in your terminal. Tested with Codex CLI 0.178.0.
 
 ```sh
 codex plugin marketplace add aliyusufergin/alice-skills --ref codex
 codex plugin add alice-skills@alice-skills
 ```
 
-Codex sürümü [`codex` dalında](https://github.com/aliyusufergin/alice-skills/tree/codex), Claude Code sürümü [`main` dalında](https://github.com/aliyusufergin/alice-skills/tree/main) yer alır. Yerel kurulum için ilk komutta depo adı ve `--ref codex` yerine indirdiğiniz Codex dizininin yolunu kullanın.
+The [`codex` branch](https://github.com/aliyusufergin/alice-skills/tree/codex) contains the Codex plugin. The [`main` branch](https://github.com/aliyusufergin/alice-skills/tree/main) contains the Claude Code version. To install from a local copy, replace `aliyusufergin/alice-skills --ref codex` in the first command with the path to your Codex checkout.
 
-Yeni bir Codex oturumu açın. `$` menüsünden `alice-skills:ask-alice` becerisini seçip “Bu projede hangi adımdan başlamalıyız?” diye sorun. Sıkıştırma hatırlatması için `/hooks` ekranından komutu inceleyip güvenilir olarak işaretleyin. [Codex kanca belgeleri](https://learn.chatgpt.com/docs/hooks) izinleri ve desteklenen olayları açıklıyor.
+Start a new Codex session, select `alice-skills:ask-alice` from the `$` menu and ask “Where should I start on this project?” To enable the optional reminder after compaction, review and trust the command in `/hooks`. The [Codex hooks guide](https://learn.chatgpt.com/docs/hooks) explains permissions and supported events.
 
-[Codex kataloğu](.agents/plugins/marketplace.json) tek bir [eklenti paketine](plugins/alice-skills/) işaret eder. [Eklenti manifesti](plugins/alice-skills/.codex-plugin/plugin.json) becerileri ve sıkıştırma kancasını tanımlar.
+The [marketplace catalog](.agents/plugins/marketplace.json) points to a single [plugin package](plugins/alice-skills/). Its [manifest](plugins/alice-skills/.codex-plugin/plugin.json) declares the skills and the compaction hook.
 
-Kaldırmak için aşağıdaki komutları çalıştırın. Projelerdeki çalışma kayıtları yerinde kalır.
+To uninstall, run the following commands. Your project records stay in place.
 
 ```sh
 codex plugin remove alice-skills@alice-skills
 codex plugin marketplace remove alice-skills
 ```
 
-## Kullanım
+## Usage
 
-| Beceri | Ne zaman kullanılır? |
+| Skill | When to use it |
 | --- | --- |
-| `$alice-skills:clarify` | “Aile harcamalarımızı takip etmek istiyorum.” Hedefi ve sonucu değiştirecek kararları netleştirir. |
-| `$alice-skills:survey` | Yaklaşımları, güncel kaynakları ve olası sorunları araştırır. |
-| `$alice-skills:spec` | Birden çok oturuma yayılacak işin hedefini, kapsamını ve kabul ölçütlerini yazar. Yalnızca siz başlatırsınız. |
-| `$alice-skills:step` | Onaylanmış işin kaydını okur, mevcut durumu doğrular, ilerler ve sıradaki adımı kaydeder. |
-| `$alice-skills:steer` | Yeni bir isteğin kapsamı nasıl değiştirdiğini belirler ve planı günceller. |
-| `$alice-skills:ask-alice` | Akışı ve bir sonraki adımı açıklar. |
-| `$alice-skills:delegate` | Diğer becerilerin kullandığı yardımcıdır. Görev paylaşımını ve dış sağlayıcı izinlerini yönetir. |
+| `$alice-skills:clarify` | Start with a rough idea like “I want to track our family spending.” Clarify the goal and the decisions that would change the outcome. |
+| `$alice-skills:survey` | Compare approaches, current guidance and common pitfalls. |
+| `$alice-skills:spec` | Define the goal, scope and acceptance checks for work that spans sessions. Only you can start this skill. |
+| `$alice-skills:step` | Resume approved work, verify the current state, make progress and record the next step. |
+| `$alice-skills:steer` | Work out how a new request affects the scope and update the plan. |
+| `$alice-skills:ask-alice` | Learn how the workflow fits together and what to do next. |
+| `$alice-skills:delegate` | Other skills use this helper to coordinate agents and manage permissions for external providers. |
 
-Örneğin `$alice-skills:spec` seçip “Banka CSV dosyalarından aylık kategori toplamlarını veren çevrimdışı bir araç istiyorum” yazın. Taslağı inceleyip onaylayın. Sonraki oturumda `$alice-skills:step` ile veya “Devam et” diyerek çalışmayı sürdürebilirsiniz. Birden çok açık iş varsa adını belirtin.
+For example, select `$alice-skills:spec` and ask for “an offline tool that reads bank CSV files and shows monthly totals by category.” Review the draft and approve it when ready. In a later session, select `$alice-skills:step` or simply say “Continue.” If several tasks are open, name the one you want to resume.
 
-## Oturumlar arasında neler kalır?
+## What carries over between sessions?
 
-Beceriler sizin dilinizde konuşur ve kaynak eklentideki gibi kayıtları İngilizce tutar. Önceden oluşturduğunuz `.work/` dosyalarını aynı projede kullanabilirsiniz.
+Alice replies in your language and keeps the written record in English. You can reuse existing `.work/` files in the same project.
 
-- `.work/<iş>/` altında `spec.md` anlaşmayı, `next.md` son durumu ve öneriyi, `journal.md` kararları, `done.md` tamamlananları tutar. Araştırma varsa `survey.md` aynı dizine yazılır. İş bittiğinde o işe ait `next.md` kaldırılır.
-- `.work/knowledge.md` proje bilgilerini, kontrol yöntemlerini ve izinleri saklar. 400 kelimeyi aşınca yalnızca bazı işler için gereken ayrıntılar ayrı dosyalara taşınır. Beceriler, proje talimatlarına bu dosyayı okuma yönergesi ekler. Mevcut `AGENTS.md` veya etkin `AGENTS.override.md` korunur.
-- `.work/setup.md` proje dışındaki kurulumları ve geri alma yollarını, `.work/parked.md` sonraya bırakılan fikirleri tutar.
+- Each task has a `.work/<name>/` directory. `spec.md` holds the agreement, `next.md` the current state and proposed next step, `journal.md` the decisions and `done.md` the completed work. Research goes in `survey.md` when needed. Alice removes the task’s `next.md` when the work is complete.
+- `.work/knowledge.md` holds project facts, verification methods and permissions. Once it exceeds 400 words, Alice moves task-specific details into separate files and leaves pointers. It adds a reminder to read the knowledge file to the project’s `AGENTS.md` or active `AGENTS.override.md`, preserving existing instructions.
+- `.work/setup.md` tracks changes outside the project and how to undo them. `.work/parked.md` holds ideas for later.
 
-**Git ve gizlilik.** `step` proje kuralları ve izinler elverdiğinde değişikliklerle kayıtları birlikte yerel olarak commit eder. Otomatik push yapmaz. Kayıtlar kişisel bilgi içerebilir. Herkese açık projelerde ilk kullanımdan önce `/.work/` dizinini Git dışında tutun. Daha önce izlenen dosyalar için geçmişi ayrıca kontrol edin. Git'in yok saydığı kayıtlar yalnızca kendi ayrı depoları varsa orada commit edilir.
+**Git and privacy.** When project rules and permissions allow, `step` commits changes and records together locally. It never pushes automatically. Records can contain personal information. In a public repository, add `/.work/` to `.gitignore` before first use and check the history for any files already tracked. If Git ignores the records, Alice commits them only if they have a separate repository of their own.
 
-## Codex'e uyarlanan davranışlar
+## How the Codex port works
 
-- `spec` otomatik beceri seçiminin dışında tutulur. Onay gelene kadar `next.md` bekleme durumunu korur. `delegate` Codex'in beceri listesinde de görünür.
-- [Sıkıştırma kancası](plugins/alice-skills/hooks/compact.py) Python 3 kullanır. Codex'in `PreCompact` olayı özete talimat eklemediği için `step` güncel bilgiyi kayıtta tutar. `SessionStart` olayında kaynak `compact` ise ve açık iş varsa kanca kaydı yeniden okumayı hatırlatır. Kayıtların içeriğini veya klasör adlarını talimat olarak eklemez. Kanca kapalıyken de `step` aynı kayıtları okuyabilir.
-- Dönüm noktalarında ve işin sonunda bağımsız kontrol için geçici kopyada salt okunur `codex exec` kullanılır. Git ve Python 3 gerektiren kopyalama aracı, kayıtlardan yalnız ilgili `spec.md` dosyasını dahil eder. Ayrı bir Codex çağrısı kotanızı kullanır. Çalıştırılamazsa izinli bir alt ajan, o da yoksa açıkça belirtilen bir öz denetim kullanılır.
-- Harici seçenekler Anthropic Claude Code ve Google Antigravity CLI'dır. Her ikisi de isteğe bağlıdır. İlgili sağlayıcıya kod gönderilmesi için projeye ve kullanım amacına özgü izniniz gerekir. Yalnızca kontrol izni uygulama yetkisi vermez. Başka bir ortamda Codex için verilmiş izin Claude Code'a aktarılmaz. [Komutlar ve sınırlar](plugins/alice-skills/skills/delegate/references/agents.md) eklentinin içindedir.
+- **Skill selection.** You invoke `spec` explicitly. Until you approve the draft, `next.md` records that approval is pending. The `delegate` helper also appears in the Codex skill list.
+- **Compaction.** The [hook](plugins/alice-skills/hooks/compact.py) uses Python 3. Codex’s `PreCompact` event cannot add instructions to the summary, so `step` keeps the record up to date. When `SessionStart` reports `compact` and work is open, the hook reminds Codex to reread the record. It keeps file contents and directory names out of the reminder. With the hook disabled, `step` can still read the same records.
+- **Independent checks.** At milestones and at the end, a read-only `codex exec` reviews a temporary project copy. The copy helper requires Git and Python 3. Of the files in `.work/`, it includes only the active `spec.md`. A separate Codex call uses your quota. If it cannot run, Alice uses an authorized subagent when available. Otherwise, it reports that it performed a self-review.
+- **Other providers.** Anthropic’s Claude Code and Google’s Antigravity CLI are optional. Sending code to either provider requires your approval for that project and purpose. Permission to review code does not cover implementation. Permission previously granted to Codex does not transfer to Claude Code. See [agent commands and limits](plugins/alice-skills/skills/delegate/references/agents.md).
 
-## Geliştirme ve doğrulama
+## Development and testing
 
-Kaynak depoda Python 3, Git ve Codex CLI ile çalıştırın.
+From a source checkout with Python 3, Git and the Codex CLI, run the following commands.
 
 ```sh
 python3 -m unittest discover -s tests -v
 python3 evals/run.py step-stale-handover
 ```
 
-İlk komut geçici Codex dizinlerinde kurulumu, beceri kayıtlarını, `spec` görünürlüğünü, kancayı, inceleme kopyasını ve dokuz senaryonun başlangıç durumunu sınar. Codex CLI yoksa kurulum testi atlanır. İkinci komut seçilen senaryoyu geçici bir Git deposunda hazırlar, Türkçe isteği ve değerlendirme ölçütlerini gösterir.
+The first command checks installation in temporary Codex directories, skill registration, `spec` visibility, the hook, the review copy and the initial state of all nine scenarios. It skips the installation test if the Codex CLI is unavailable. The second command prepares a scenario in a temporary Git repository and prints the Turkish prompt and evaluation criteria.
 
-[Senaryolardan](evals/cases.json) birini kurulu eklentiyle çalıştırmak için `--run`, karşılaştırma için `--run --baseline` ekleyin. Bunlar gerçek Codex çağrılarıdır ve kota kullanır. Çıktıyı ve proje dosyalarını senaryonun ölçütleriyle karşılaştırın. İşiniz bitince ekrana yazılan geçici proje dizinini ve yanındaki yanıt dosyasını kaldırabilirsiniz.
+To run a [scenario](evals/cases.json) with the installed plugin, append `--run`. For comparison, use `--run --baseline`. Both options make live Codex calls and use your quota. Compare the response and project files with the scenario criteria. When finished, you can remove the temporary project directory and the response file beside it.
 
-[MIT lisansı](LICENSE) · aliyusufergin
+[MIT license](LICENSE) · aliyusufergin
