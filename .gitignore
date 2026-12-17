@@ -2,7 +2,4 @@
 
 # Local working record, not published
 /.work/
-/CLAUDE.md
-
-# Eval run output
-evals/results/
+/AGENTS.md

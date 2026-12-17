@@ -33,14 +33,15 @@ Keep facts that other work in this project needs in `.work/knowledge.md`.
 These include domain terms, checks, traps and lasting facts about the user.
 Keep each fact in one place.
 
-When you create the file, add `@.work/knowledge.md` to the project's
-`CLAUDE.md`. Every session loads it.
+When you create the file, add `@[knowledge](.work/knowledge.md)` to the
+project's `AGENTS.md`. Every session loads it.
 
 Once `knowledge.md` exceeds 400 words (`wc -w`), move details needed only
 for some tasks into separate files under `.work/`.
 
 - Give each file one line in `knowledge.md` with its name and when to read it.
-  Don't import these files with `@`. That would load them in every session.
+  Don't import these files with `@[...](...)`. That would load them in every
+  session.
 - Keep check methods and user facts, including permissions, in `knowledge.md`.
   Skills look for them there.
 
@@ -139,15 +140,6 @@ After compaction, reread the record. Take anything newer from the summary.
 When you need only conclusions from material that would fill the session,
 hand the work to a subagent. Load `delegate` before any hand-off.
 
-### When to suggest `/compact`
-
-If the session shows how many tokens remain, compare that count with
-the count at session start or the last compaction. If it has dropped by
-more than 150,000, suggest `/compact` at step end, at most once per step.
-
-Without a visible count, never suggest it. The count only determines
-when to make the suggestion. It never changes the size of a step.
-
 ## Independent check
 
 At each milestone, at the end and at any step you judge risky, hand
@@ -169,8 +161,8 @@ Ask it to answer three questions.
 A subagent inherits project instructions, including the knowledge file.
 That file can fill gaps in the spec and hide them from the checker.
 
-Run a separate read-only `claude -p` using the commands under
-"Independent checks" in `${CLAUDE_SKILL_DIR}/../../README.md`.
+Run a separate read-only `agy -p` using the commands under
+"Independent checks" in the plugin README ([README](../../README.md)).
 
 - Use a temporary project copy that includes uncommitted changes.
   From `.work/`, include only the spec.

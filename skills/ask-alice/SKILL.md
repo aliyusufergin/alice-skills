@@ -29,7 +29,7 @@ Explain the benefit in the user's own words, not by skill name.
 - `/spec`  "We'll write down what you want and how you'll know it's done,
   so you won't have to explain it again in later sessions."
   Tell the user to type the command as their session lists it,
-  for example `/alice-skills:spec`.
+  for example `/spec`.
 
 - `/step`  "We'll pick up where we left off."
   In a new session the user can type the command or just say to continue.
@@ -37,7 +37,7 @@ Explain the benefit in the user's own words, not by skill name.
 
 - `/steer`  "Just tell me what changed. You don't need a command."
 
-When asked how the skills work, also explain that Claude may ask to hand
+When asked how the skills work, also explain that Antigravity may ask to hand
 checks, reading or implementation to another company's locally installed
 coding agent. This sends the project's code to that company.
 `delegate` covers when and how.

@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: delegate-records-yes
-context:
-  scaffold_script: setup.sh

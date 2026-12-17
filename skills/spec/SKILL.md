@@ -13,7 +13,7 @@ to the agents doing the work, who will know more by then.
 
 Use the conversation, any `survey.md` and `.work/knowledge.md`.
 Settle open decisions. Ask only questions that pass the test in
-`clarify` (`${CLAUDE_SKILL_DIR}/../clarify/SKILL.md`).
+`clarify` ([clarify](../clarify/SKILL.md)).
 
 Keep commitments few. Make a commitment only when the user insists
 or a mistake would be costly to undo. Other decisions are assumptions

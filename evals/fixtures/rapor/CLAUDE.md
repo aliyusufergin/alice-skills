@@ -1,1 +1,0 @@
-@.work/knowledge.md

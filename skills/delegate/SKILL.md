@@ -9,16 +9,16 @@ description: Hands work to a subagent, or to another company's coding agent
 
 Subagents keep this session light and bring a perspective free of its context.
 Where the project allows it, another company's locally installed coding agent
-can help. Its blind spots differ from Claude's and it uses its own quota.
+can help. Its blind spots differ from Antigravity's and it uses its own quota.
 
 ## Every hand-off
 
-When reporting findings, give one line per agent, including Claude
-subagents and `claude -p`. Show the assignment and actual agent, model
+When reporting findings, give one line per agent, including Antigravity
+subagents and `agy -p`. Show the assignment and actual agent, model
 and effort so the user knows where the work and quota went.
 
 ```text
-Claude, claude -p (<model>, <effort>): checked the change against the spec
+Antigravity, agy -p (<model>, <effort>): checked the change against the spec
 <other agent> (<model>, <effort>): the same check, read-only
 ```
 
@@ -34,8 +34,7 @@ Permission for checks alone covers only checks.
 ### When to ask
 
 Before looking for agents, read all of "Other agents" in the plugin README
-(`${CLAUDE_SKILL_DIR}/../../README.md`). Only agents it covers have
-tested commands.
+([README](../../README.md)). Only agents it covers have tested commands.
 
 Ask once if a covered agent is installed, the work has a record in `.work/`
 and the knowledge file has no answer. Ask before the first hand-off the
@@ -43,7 +42,8 @@ agent could join so the answer can apply to it.
 
 - Name the company that would receive the code.
 - Explain what the agent would do, including checks, reading and
-  implementing steps by writing project files.
+  (where its write command is covered) implementing steps by writing
+  project files.
 - Propose one model per agent for checks so the user can choose another.
 
 ### What to record
@@ -54,13 +54,12 @@ Include only agents you asked about and the uses and models agreed on.
 The user can change their answer anytime.
 
 If the knowledge file is missing, follow "The record" in `step`
-(`${CLAUDE_SKILL_DIR}/../step/SKILL.md`) to create it and add
-its `CLAUDE.md` import.
+([step](../step/SKILL.md)) to create it and add its `AGENTS.md` import.
 
 ## Running external agents
 
-Use the README commands. These agents run outside Claude Code's sandbox
-with only their own limits. Some write unless the command forbids it.
+Use the README commands. These agents run outside Antigravity's terminal
+sandbox with only their own limits. Some write unless the command forbids it.
 A request in the brief cannot enforce that.
 
 Run each call in the background with a time limit.
@@ -77,12 +76,12 @@ Stop the agent, tell the user what changed and build on nothing it wrote.
 
 ## Independent checks
 
-Run every installed, approved agent alongside the usual Claude checker,
+Run every installed, approved agent alongside the usual Antigravity checker,
 even one used earlier this step. Each catches different faults.
 
 Give all the same brief and use read-only commands. Edits during review
 would leave this session working on unseen changes. If `step` made a copy,
-run them there so they see only what the Claude checker sees.
+run them there so they see only what the Antigravity checker sees.
 
 Use high effort. If the user named a model in the knowledge file, use it.
 Otherwise choose the strongest model currently installed, since weaker
@@ -92,16 +91,17 @@ Rank models by the agent's descriptions, ignoring list order.
 If descriptions are missing, use the names and tell the user you're
 guessing. Keep the agent in the check.
 
-## Work off Claude's quota
+## Work off Antigravity's quota
 
 This session rereads its context each turn. Hand off work that would
 otherwise bring large amounts of material into the session.
 
 - For investigation and heavy reading (codebases, logs, long output),
   use the read-only command and ask for a short summary.
-- For implementation of a step the spec already defines, use the write
-  command. It allows changes to project files except `.work/` and `.git/`.
-  Outside the project it allows writes only in temporary folders.
+- For implementation of a step the spec already defines, by an agent
+  whose write command the README covers, use the write command. It allows
+  changes to project files except `.work/` and `.git/`. Outside the
+  project it allows writes only in temporary folders.
 
 Choose the model and effort based on how demanding the task is.
 Don't default to the strongest model. The user's model choice wins.
@@ -139,7 +139,7 @@ the call failed. Never count a failure as a clean report.
 
 Stop the agent if it's still running and undo its implementation as above.
 Finish without it and tell the user.
-For a failed check, rely on the Claude checker alone.
+For a failed check, rely on the Antigravity checker alone.
 
 Speak to the user in their language throughout, including brief notes
 between tool calls.
