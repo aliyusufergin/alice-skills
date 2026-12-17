@@ -1,6 +1,6 @@
 # alice-skills
 
-[Install for Claude Code](#claude-code) · [Install for Codex](#codex) · [Install for Antigravity](#antigravity) · [Codex guide](https://github.com/aliyusufergin/alice-skills/blob/codex/README.md)
+[Install for Claude Code](#claude-code) · [Install for Codex](#codex) · [Install for Antigravity](#antigravity)
 
 Intent-first Claude Code skills for working on code or anything else. They state what good looks like and leave the how to the model. They stay firm only at the boundaries: who may change what, and what one agent hands to the next.
 
