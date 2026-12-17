@@ -1,6 +1,6 @@
 # alice-skills
 
-[Install for Claude Code](#claude-code) · [Install for Codex](#codex) · [Türkçe Codex kılavuzu](https://github.com/aliyusufergin/alice-skills/blob/codex/README.md)
+[Install for Claude Code](#claude-code) · [Install for Codex](#codex) · [Install for Antigravity](#antigravity) · [Türkçe Codex kılavuzu](https://github.com/aliyusufergin/alice-skills/blob/codex/README.md)
 
 Intent-first Claude Code skills for working on code or anything else. They state what good looks like and leave the how to the model. They stay firm only at the boundaries: who may change what, and what one agent hands to the next.
 
@@ -50,51 +50,19 @@ codex plugin marketplace add aliyusufergin/alice-skills --ref codex
 codex plugin add alice-skills@alice-skills
 ```
 
-Start a new Codex session and select `$alice-skills:ask-alice` from the `# alice-skills
+Start a new Codex session and select `$alice-skills:ask-alice` from the `$` menu. You can reuse your existing `.work/` records. For the optional compaction reminder, review and trust the hook in `/hooks`.
 
-[Install for Claude Code](#claude-code) · [Install for Codex](#codex) · [Türkçe Codex kılavuzu](https://github.com/aliyusufergin/alice-skills/blob/codex/README.md)
+See the [Codex guide in Turkish](https://github.com/aliyusufergin/alice-skills/blob/codex/README.md) for project instructions, hooks and independent checks.
 
-Intent-first Claude Code skills for working on code or anything else. They state what good looks like and leave the how to the model. They stay firm only at the boundaries: who may change what, and what one agent hands to the next.
+### Antigravity
 
-```text
-/clarify → /survey → /spec → /step → /step → ... → done
-                               ↑
-                             /steer
+The [`antigravity` branch](https://github.com/aliyusufergin/alice-skills/tree/antigravity) packages all seven skills for Antigravity. Run this command in your terminal.
+
+```sh
+agy plugin install https://github.com/aliyusufergin/alice-skills/tree/antigravity
 ```
 
-Every skill is optional. Small, clear work needs none of them.
-
-| Skill | Purpose |
-|---|---|
-| `clarify` | Understand and widen the intent, asking only what matters |
-| `survey` | Research the approach: current guidance, good practice and pitfalls |
-| `spec` | Write the smallest spec a fresh agent can work from safely; started only by you |
-| `step` | Continue the work in verified steps, keeping the next one ready |
-| `steer` | Fold a new idea or change of mind into work underway |
-| `ask-alice` | Map of the flow and how to explain it to the user |
-| `delegate` | Hands work to subagents, and to other companies' agents where a project allows it; loaded by the other skills, not typed |
-
-The skills hold no domain knowledge. What the work learns about its domain, including how work there is checked, goes to `.work/knowledge.md`.
-
-Work that spans sessions keeps its record in `.work/<name>/`. The skills commit the work and its record together at each checkpoint, create `.work/knowledge.md` and add `@.work/knowledge.md` to the project's `CLAUDE.md` so every session loads it (past 400 words, the knowledge file keeps a one-line pointer to detail only some work needs and moves that detail to its own file in `.work/`), and list in `.work/setup.md` whatever the work installs or changes outside the project, with how to undo it. `.work/` holds what the work learns, including facts about you, so in a public repository keep it out of the project's history before a push publishes it: gitignore it, and give it a repository of its own if you want its history (this plugin's repository does both); the skills then commit the record only there.
-
-Plans are rewritten as the work teaches something. The user owns intent, commitments, "not doing" and "done means". Agents own the route.
-
-Before adding a line to a skill, ask whether the model would go wrong without it.
-
-## Install
-
-### Claude Code
-
-Run these commands in Claude Code.
-
-```text
-/plugin marketplace add aliyusufergin/alice-skills
-/plugin install alice-skills@alice-skills
-```
- menu. You can reuse your existing `.work/` records. For the optional compaction reminder, review and trust the hook in `/hooks`.
-
-See the [Codex guide in Turkish](https://github.com/aliyusufergin/alice-skills/blob/codex/README.md) for project instructions, hooks and independent checks. The sections below cover Claude Code.
+You can reuse your existing `.work/` records. See the [Antigravity guide](https://github.com/aliyusufergin/alice-skills/blob/antigravity/README.md) for compaction, independent checks and other agents. The sections below cover Claude Code.
 
 ## Hooks
 
