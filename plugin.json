@@ -1,10 +1,27 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "alice-skills",
+  "displayName": "Alice Skills",
   "version": "0.4.7",
-  "description": "Intent-first Antigravity skills for code or any other work: clarify, survey, spec, step, steer and ask-alice, with delegate handing work to subagents and, where a project allows it, other companies' agents.",
+  "description": "Intent-first Antigravity skills for code or any other work: clarify, survey, spec, step, steer, ask-alice, and delegate.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Help me clarify what I want to build before writing code",
+    "Show me how Alice Skills work and which step comes next",
+    "Continue our multi-session work from .work/"
+  ],
   "author": {
-    "name": "aliyusufergin"
+    "name": "aliyusufergin",
+    "url": "https://github.com/aliyusufergin"
   },
+  "homepage": "https://github.com/aliyusufergin/alice-skills/tree/antigravity",
   "repository": "https://github.com/aliyusufergin/alice-skills",
-  "license": "MIT"
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "spec",
+    "planning",
+    "multi-session",
+    "delegation"
+  ]
 }
