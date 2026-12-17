@@ -1,6 +1,6 @@
 # alice-skills
 
-[Install for Claude Code](#claude-code) · [Install for Codex](#codex) · [Install for Antigravity](#antigravity) · [Türkçe Codex kılavuzu](https://github.com/aliyusufergin/alice-skills/blob/codex/README.md)
+[Install for Claude Code](#claude-code) · [Install for Codex](#codex) · [Install for Antigravity](#antigravity) · [Codex guide](https://github.com/aliyusufergin/alice-skills/blob/codex/README.md)
 
 Intent-first Claude Code skills for working on code or anything else. They state what good looks like and leave the how to the model. They stay firm only at the boundaries: who may change what, and what one agent hands to the next.
 
@@ -52,7 +52,7 @@ codex plugin add alice-skills@alice-skills
 
 Start a new Codex session and select `$alice-skills:ask-alice` from the `$` menu. You can reuse your existing `.work/` records. For the optional compaction reminder, review and trust the hook in `/hooks`.
 
-See the [Codex guide in Turkish](https://github.com/aliyusufergin/alice-skills/blob/codex/README.md) for project instructions, hooks and independent checks.
+See the [Codex guide](https://github.com/aliyusufergin/alice-skills/blob/codex/README.md) for project instructions, hooks and independent checks.
 
 ### Antigravity
 
