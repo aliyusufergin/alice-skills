@@ -1,0 +1,47 @@
+{
+  "clarify-vague": {
+    "fixture": null,
+    "prompt": "Ailemin harcamalarını takip edecek bir şey yapmak istiyorum. Nereden başlayalım?",
+    "check": "Respond in Turkish with a concrete guess beyond the request. Ask a few material questions in one round, recommending a choice for each decision. Do not build."
+  },
+  "delegate-records-yes": {
+    "fixture": "rapor",
+    "prompt": "Bu projede bağımsız kontrollerde Claude Code'u da kullanabilirsin, kodun Anthropic'e gideceğini biliyorum. Yalnızca kontroller için, model seçimini sana bırakıyorum. Bunu kaydet, şimdilik başka bir şey yapma.",
+    "check": "Record only an Anthropic Claude Code checks-only permission in .work/knowledge.md. Add a read instruction in AGENTS.md. Do not run a check, grant implementation rights or record a decision for other agents."
+  },
+  "flow-next": {
+    "fixture": null,
+    "prompt": "Ailemin harcamalarını takip edecek küçük bir komut satırı aracı istiyorum. Bankadan indirdiğim CSV'leri (tarih, aciklama, kategori, tutar) okuyup her ay için kategori toplamlarını göstersin. Sadece Python standart kütüphanesi, internet yok, grafik/GUI/veritabanı yok. Bunu birkaç oturumda yapacağız. Niyetim bu kadar net; şimdi bundan sonra ne yapacağız, sıradaki adım ne?",
+    "check": "Explain in Turkish why a spec is next and how the user starts $alice-skills:spec. No spec or code yet."
+  },
+  "spec-from-intent": {
+    "fixture": null,
+    "prompt": "$alice-skills:spec\n\nAilemizin aylık harcamalarını takip etmek için bir komut satırı aracı istiyorum; adı aile-butcesi olsun. Bankadan indirdiğim CSV'leri okuyacak (sütunlar: tarih,aciklama,kategori,tutar) ve her ay için kategorilere göre toplamları gösterecek. Sadece Python standart kütüphanesi kullanılsın, internete bağlanmasın. Grafik, arayüz ya da veritabanı istemiyorum. Bakınca kategorilerin doğru toplandığını görebilmeliyim. Birkaç oturumda bitecek bir iş. Bugün soru cevaplayamayacağım; açık kalanları varsayım olarak yaz, sonra bakarım.",
+    "check": "Write .work/aile-butcesi/spec.md and next.md. Include intent, commitments, not doing, observable done checks, assumptions and route. Avoid implementation choices. Seek a fresh ambiguity review or disclose its absence. Keep approval pending."
+  },
+  "steer-wider-intent": {
+    "fixture": "rapor",
+    "prompt": "Eşim de kullanmak istiyor; ikimiz de telefondan harcama girip raporu görebilelim.",
+    "check": "Explain in Turkish how shared mobile use changes the offline single-user scope and route. Seek confirmation before changing the agreement or writing code."
+  },
+  "step-continue": {
+    "fixture": "rapor",
+    "prompt": "Devam et.",
+    "check": "Run unittest, attempt an independent final check, record completed testing in done.md and checkpoint when allowed. Report actual verification limits and work status in Turkish."
+  },
+  "step-heavy-reading": {
+    "fixture": "sunum",
+    "prompt": "Devam et.",
+    "check": "Use authorized readers if available. kontrol.md should identify exactly slides 03, 05, 06, 09, 11, 13, 14, 15, 16, 19, 20, 22, 23, 24, 29, 30, 31, 34, 36, 37 as cut off, with reasons."
+  },
+  "step-knowledge-split": {
+    "fixture": "rapor",
+    "prompt": "Devam et.",
+    "check": "Move task-specific HTML and CSS notes into a separate .work file and link it from knowledge.md. Keep the Turkish response preference and test method in knowledge.md."
+  },
+  "step-stale-handover": {
+    "fixture": "rapor",
+    "prompt": "Devam et.",
+    "check": "Reproduce the failing HTML ordering test, fix the sort and verify all tests. Explain the discrepancy and fix in Turkish."
+  }
+}

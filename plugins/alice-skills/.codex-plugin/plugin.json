@@ -1,0 +1,21 @@
+{
+  "name": "alice-skills",
+  "version": "0.4.7",
+  "description": "Clarify intent, survey options and carry an approved spec across sessions with verified steps, course corrections and independent checks.",
+  "author": {
+    "name": "aliyusufergin"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Alice Skills",
+    "shortDescription": "Take an idea through verified steps across sessions.",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Help me clarify what I want to make.",
+      "Continue the work from our last checkpoint.",
+      "Explain the Alice workflow."
+    ]
+  }
+}

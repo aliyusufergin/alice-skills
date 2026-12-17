@@ -1,0 +1,20 @@
+{
+  "name": "alice-skills",
+  "interface": {
+    "displayName": "Alice Skills"
+  },
+  "plugins": [
+    {
+      "name": "alice-skills",
+      "source": {
+        "source": "local",
+        "path": "./plugins/alice-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,8 +1,5 @@
-.DS_Store
-
-# Local working record, not published
 /.work/
-/CLAUDE.md
-
-# Eval run output
-evals/results/
+/evals/results/
+__pycache__/
+.DS_Store
+/alice-skills-codex.zip
