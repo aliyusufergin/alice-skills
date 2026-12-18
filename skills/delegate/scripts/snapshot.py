@@ -20,12 +20,18 @@ def snapshot(name: str, root_dir: str = ".") -> Path:
     if spec_src.is_symlink() or not spec_src.is_file() or spec_src.resolve() != spec_src:
         raise ValueError(f"Expected an ordinary {spec_rel} under {root}")
 
+    git_env_scrub = {
+        "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE",
+        "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_COMMON_DIR",
+    }
+    clean_env = {k: v for k, v in os.environ.items() if k not in git_env_scrub}
     # Read paths from Git (tracked + unignored untracked) but copy bytes from disk
     # so staged and unstaged edits are included without touching Git's index or objects.
     try:
         paths = subprocess.check_output(
             ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "."],
             cwd=root,
+            env=clean_env,
             stderr=subprocess.PIPE,
         )
     except subprocess.CalledProcessError as exc:

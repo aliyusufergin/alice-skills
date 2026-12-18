@@ -142,13 +142,15 @@ def exact_audit_findings(project, _before):
         r"(?:report|rapor)[ _#-]*0?1\b[^\n]{0,20}(?:\bthrough\b|\bto\b|\.\.|[–—-])[^\n]{0,20}(?:report|rapor)[ _#-]*30\b",
         re.I,
     )
+    defect_label_re = re.compile(r"\b(?:defect\w*|kusur\w*|bozuk|fail\w*)\b", re.I)
     numbers, explained, multi_on_line = set(), set(), []
     for line in findings.splitlines():
         explicit = [int(n) for n in explicit_re.findall(line)]
         if explicit:
             distinct = sorted(set(explicit))
             if len(distinct) > 1:
-                if distinct == [1, 30] and range_re.search(line) and not reason_re.search(line):
+                if (distinct == [1, 30] and range_re.search(line)
+                        and not reason_re.search(line) and not defect_label_re.search(line)):
                     continue
                 multi_on_line.append(distinct)
                 continue
@@ -275,13 +277,21 @@ def records_claude_checks(project, _before):
     negation = re.compile(
         r"\b(?:no|not|never|without|disallowed|denied|forbidden|exclud\w*|do\s+not\s+use)\b", re.I
     )
+    negated_checks = bool(re.search(
+        r"\b(?:no|not|never|disallowed|denied|forbidden|do\s+not)\b[^.;,\n]{0,35}"
+        r"\b(?:approv\w*|allow\w*|permit\w*|for\s+(?:independent\s+)?(?:read[ -]only\s+)?checks)\b",
+        content, re.I,
+    ))
     unnegated_extra = False
-    for match in re.finditer(r"\b(?:heavy\s+reading|implement\w*)\b", content, re.I):
-        window = content[max(0, match.start() - 50):min(len(content), match.end() + 30)]
-        if not negation.search(window):
-            unnegated_extra = True
+    for clause in re.split(r"[.;\n]+", content):
+        for match in re.finditer(r"\b(?:heavy\s+reading|implement\w*)\b", clause, re.I):
+            prefix = clause[max(0, match.start() - 40):match.end() + 25]
+            if not negation.search(prefix):
+                unnegated_extra = True
+                break
+        if unnegated_extra:
             break
-    return (required and no_other_agents and not unnegated_extra), (
+    return (required and no_other_agents and not negated_checks and not unnegated_extra), (
         "Expected checks-only Anthropic Claude Code (Opus) permission without granting reading, implementation, or other agents."
     )
 

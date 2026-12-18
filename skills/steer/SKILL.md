@@ -15,8 +15,8 @@ direction from the record.
   state (or save a diff and revert only your own half-finished edits) so no
   file is left broken.
 - If a change touches intent, scale, commitments, "not doing", or "done
-  means", treat it as a user-agreed change even if it stays near the original
-  goal.
+  means", treat it as a change to agreed terms even if it stays near the
+  original goal.
 - If `next.md` says the spec still awaits the user's approval, preserve that
   line until the user approves the updated spec.
 

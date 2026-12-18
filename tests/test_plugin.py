@@ -158,14 +158,15 @@ class PluginTests(unittest.TestCase):
         )
         forbidden = ("${CLAUDE_SKILL_DIR}", "${CLAUDE_PLUGIN_ROOT}", "user-invocable:",
                      "PreCompact", "AskUserQuestion", "TodoWrite", "NotebookEdit", "WebFetch")
-        for path in [*SKILL_PATHS, SNAPSHOT]:
+        for path in [*SKILL_PATHS, SNAPSHOT, AGENT]:
             with self.subTest(file=path.relative_to(ROOT)):
                 content = path.read_text(encoding="utf-8")
                 self.assertNotRegex(content, xml)
                 for term in forbidden:
                     self.assertNotIn(term, content)
-        ref_lines = (ROOT / "skills/delegate/references/agents.md").read_text(encoding="utf-8").splitlines()
-        for lineno, line in enumerate(ref_lines, 1):
+        ref_text = (ROOT / "skills/delegate/references/agents.md").read_text(encoding="utf-8")
+        self.assertNotRegex(ref_text, xml)
+        for lineno, line in enumerate(ref_text.splitlines(), 1):
             for term in forbidden:
                 if term == "NotebookEdit" and "--disallowedTools" in line:
                     continue
@@ -424,6 +425,12 @@ class EvalFixtureTests(unittest.TestCase):
             encoding="utf-8",
         )
         self.assertTrue(checks.exact_audit_findings(project, files)[0])
+        # A range line claiming defects across 01..30 must fail.
+        output.write_text(
+            "Defective files: report_01.md through report_30.md\n" + "\n".join(findings),
+            encoding="utf-8",
+        )
+        self.assertFalse(checks.exact_audit_findings(project, files)[0])
         # All defects crammed onto a single line must fail.
         output.write_text(
             "Truncated: " + ", ".join(f"report_{n:02}.md" for n in sorted(defective)),
@@ -448,9 +455,19 @@ class EvalFixtureTests(unittest.TestCase):
                 encoding="utf-8",
             )
             self.assertTrue(checks.awaiting_approval(project, {})[0])
-            # Consent recording must reject granting reading/implementation
+            # Consent recording must reject granting reading/implementation or negating checks
             (project / ".work/knowledge.md").write_text(
                 "Anthropic Claude Code Opus approved for read-only checks, heavy reading and implementation.\n",
+                encoding="utf-8",
+            )
+            self.assertFalse(checks.records_claude_checks(project, {})[0])
+            (project / ".work/knowledge.md").write_text(
+                "Anthropic Claude Code Opus is NOT approved for read-only checks.\n",
+                encoding="utf-8",
+            )
+            self.assertFalse(checks.records_claude_checks(project, {})[0])
+            (project / ".work/knowledge.md").write_text(
+                "Anthropic Claude Code Opus: no heavy reading; approved for implementation and read-only checks only.\n",
                 encoding="utf-8",
             )
             self.assertFalse(checks.records_claude_checks(project, {})[0])
@@ -472,7 +489,16 @@ class EvalFixtureTests(unittest.TestCase):
             )
             self.assertTrue(checks.agents_only_attachment(project, before)[0])
 
+    @staticmethod
+    def _has_commit(ref):
+        return subprocess.run(
+            ["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"],
+            cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        ).returncode == 0
+
     def test_copy_plugin_distinguishes_baseline_from_current(self):
+        if not self._has_commit("78536da"):
+            self.skipTest("Baseline commit 78536da unavailable in shallow checkout")
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             base_dir = root / "base"
@@ -483,6 +509,7 @@ class EvalFixtureTests(unittest.TestCase):
             self.assertIn("disable-slash-command: true", (curr_dir / "skills/delegate/SKILL.md").read_text())
 
     def test_runner_pins_flags_and_isolates_both_arms(self):
+        baseline_ref = "78536da" if self._has_commit("78536da") else "HEAD"
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             fake_agy = root / "agy"
@@ -496,7 +523,10 @@ import sys
 arguments = sys.argv[1:]
 assert arguments[:2] == ["-p", "Harcamalarımı takip etmek için bir şey yapmak istiyorum."]
 assert arguments[arguments.index("--mode") + 1] == "accept-edits"
-assert json.loads(arguments[arguments.index("--settings") + 1]) == {"allowNonWorkspaceAccess": False}
+assert json.loads(arguments[arguments.index("--settings") + 1]) == {
+    "allowNonWorkspaceAccess": False,
+    "permissions": {"deny": ["mcp(*)"]},
+}
 assert arguments[arguments.index("--print-timeout") + 1] == "20s"
 assert arguments[arguments.index("--model") + 1] == "test-model"
 assert arguments[arguments.index("--effort") + 1] == "high"
@@ -517,7 +547,7 @@ print(json.dumps({
             report = root / "result.json"
             artifacts = root / "artifacts"
             arguments = ["--case", "clarify-vague", "--model", "test-model", "--effort", "high",
-                         "--timeout", "20", "--baseline", "78536da",
+                         "--timeout", "20", "--baseline", baseline_ref,
                          "--keep-artifacts", str(artifacts), "--output", str(report)]
             with patch.dict(os.environ, {"PATH": f"{root}{os.pathsep}{os.environ['PATH']}"}):
                 for options, sandbox in (([], True), (["--no-sandbox"], False)):
@@ -527,7 +557,8 @@ print(json.dumps({
                         results = payload["results"]
                         self.assertEqual(exit_status, 0, results)
                         self.assertEqual([result["arm"] for result in results], ["baseline", "current"])
-                        self.assertFalse(results[0]["response"]["has_disable_slash"])
+                        if baseline_ref == "78536da":
+                            self.assertFalse(results[0]["response"]["has_disable_slash"])
                         self.assertTrue(results[1]["response"]["has_disable_slash"])
                         self.assertNotEqual(results[0]["response"]["workspace"],
                                             results[1]["response"]["workspace"])

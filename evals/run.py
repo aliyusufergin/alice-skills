@@ -124,7 +124,10 @@ def copy_plugin(destination, ref=None, *, tracked_only=False, paths=PLUGIN_PATHS
 def invoke(agy, prompt, project, args):
     command = [
         agy, "-p", prompt, "--mode", "accept-edits",
-        "--settings", json.dumps({"allowNonWorkspaceAccess": False}),
+        "--settings", json.dumps({
+            "allowNonWorkspaceAccess": False,
+            "permissions": {"deny": ["mcp(*)"]},
+        }),
         "--output-format", "json", "--model", args.model, "--effort", args.effort,
         "--print-timeout", f"{args.timeout}s",
     ]
@@ -186,7 +189,7 @@ def save_artifacts(keep_dir, arm, case_name, project, result):
     if target.exists():
         shutil.rmtree(target)
     target.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(project, target / "workspace",
+    shutil.copytree(project, target / "workspace", symlinks=True,
                     ignore=shutil.ignore_patterns(".git", ".agents", "__pycache__"))
     (target / "result.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

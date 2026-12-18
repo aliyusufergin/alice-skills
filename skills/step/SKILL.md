@@ -50,7 +50,8 @@ unless `.work/` is gitignored or kept elsewhere.
 Keep reusable project facts (domain terms, check methods, traps, and lasting
 facts about the user) in `.work/knowledge.md`. Keep each fact in one place.
 
-When creating `.work/knowledge.md`, attach `@[knowledge](.work/knowledge.md)`
+When creating `.work/knowledge.md` — or noticing an existing one not yet
+imported by `AGENTS.md` or `GEMINI.md` — attach `@[knowledge](.work/knowledge.md)`
 so every session loads it:
 
 - Add it to `AGENTS.md` when `AGENTS.md` exists (even if `GEMINI.md` also

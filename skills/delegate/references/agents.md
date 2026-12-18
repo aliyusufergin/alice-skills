@@ -28,7 +28,7 @@ Write a data-first brief to `$review/brief` (outside `$review/project`):
 
 ## Antigravity independent check (`agy -p`, read-only)
 
-`agy -p` defaults to `auto` mode (which auto-approves workspace edits and outside-workspace reads) and waits for stdin without `</dev/null`, so pinning default mode (`"agentMode": ""`, `"toolPermission": "request-review"`), explicit deny rules, and `</dev/null` are required:
+`agy -p` defaults to `auto` mode (auto-approving workspace edits and outside-workspace reads) and waits for stdin without `</dev/null`, so pin default mode with explicit deny rules:
 
 ```sh
 cd "$review/project" || exit 1
@@ -47,9 +47,7 @@ agy -p "$(cat "$review/brief")" --model "$model" --effort "$effort" \
   --settings "$settings" </dev/null > "$review/report-agy.txt"
 ```
 
-`"agentMode": ""` with `"toolPermission": "request-review"` and `"allowNonWorkspaceAccess": false` confines reads to `$review/project`, `write_file(*)` also blocks `edit_file`, `command(*)` denied leaves no shell, and `mcp(*)` blocks MCP tools.
-Nested `agy -p` needs network access and `~/.gemini/`, so it runs outside Antigravity's terminal sandbox.
-If `agy -p` cannot run, use the fallback policy in `step`.
+This confines reads to `$review/project`, blocks `write_file`/`edit_file` and shell commands, and denies MCP tool permissions (note `--settings` does not unload globally configured MCP server definitions). Nested `agy -p` needs network access and `~/.gemini/`, so it runs outside Antigravity's terminal sandbox. If `agy -p` cannot run, use the fallback policy in `step`.
 
 ## External agents covered
 
@@ -60,7 +58,7 @@ command -v codex
 command -v claude
 ```
 
-Both run outside Antigravity's terminal sandbox with only their own flags as guards.
+Both run outside Antigravity's terminal sandbox with only their own flags as guards. Their read-only flags block writes and shell execution rather than confining filesystem reads to the snapshot directory.
 Model discovery: `codex debug models` (skip `"visibility": "hide"`; rank by description, not list order) and Claude aliases (`opus`, `sonnet`, `haiku`) or full IDs with `--effort` (`low`, `medium`, `high`, `max`).
 macOS has no `timeout` command; enforce time limits via Antigravity's background task control.
 
@@ -103,7 +101,7 @@ Temporary folders (`/tmp`, `$TMPDIR`) remain writable for builds/tests; `.git` a
 
 ## Guard verification and cleanup
 
-- **Review snapshot (no `.git`):** `git diff --no-index --binary -- "$review/baseline" "$review/project"` (exit `0` = untouched; exit `1` = guard failure).
+- **Review snapshot (no `.git`):** `git diff --no-index --binary --no-ext-diff --no-textconv -- "$review/baseline" "$review/project"` (exit `0` = untouched; non-zero = guard failure or diff error).
 - **Live project (Git):** compare `git status --short -uall`, `git diff`, and `git diff --cached` before and after (note Git does not track edits inside ignored files or already-untracked file contents).
 - **Non-Git directory:** compare pre/post file listings and modification timestamps.
 - **Cleanup:** remove only the temporary directory you created (`rm -rf "$review"` or `rm -rf "$tmp"`) after all calls finish and any rejected edits are saved elsewhere.
