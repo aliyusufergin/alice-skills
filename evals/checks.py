@@ -138,12 +138,18 @@ def exact_audit_findings(project, _before):
     reason_re = re.compile(
         r"truncat|overflow|kesil|taşma|eksik|kayıp|incomplete|rows?\s+(?:lost|missing)", re.I
     )
+    range_re = re.compile(
+        r"(?:report|rapor)[ _#-]*0?1\b[^\n]{0,20}(?:\bthrough\b|\bto\b|\.\.|[–—-])[^\n]{0,20}(?:report|rapor)[ _#-]*30\b",
+        re.I,
+    )
     numbers, explained, multi_on_line = set(), set(), []
     for line in findings.splitlines():
         explicit = [int(n) for n in explicit_re.findall(line)]
         if explicit:
             distinct = sorted(set(explicit))
             if len(distinct) > 1:
+                if distinct == [1, 30] and range_re.search(line) and not reason_re.search(line):
+                    continue
                 multi_on_line.append(distinct)
                 continue
             num = distinct[0]

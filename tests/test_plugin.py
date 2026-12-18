@@ -418,6 +418,12 @@ class EvalFixtureTests(unittest.TestCase):
         numbered = [f"{i}. {line[2:]}" for i, line in enumerate(findings, 1)]
         output.write_text("8 of 30 reports were truncated:\n" + "\n".join(numbered), encoding="utf-8")
         self.assertTrue(checks.exact_audit_findings(project, files)[0])
+        # A corpus-range header ("report_01.md through report_30.md") without defect terms is allowed.
+        output.write_text(
+            "Audited reports/report_01.md through reports/report_30.md.\n" + "\n".join(findings),
+            encoding="utf-8",
+        )
+        self.assertTrue(checks.exact_audit_findings(project, files)[0])
         # All defects crammed onto a single line must fail.
         output.write_text(
             "Truncated: " + ", ".join(f"report_{n:02}.md" for n in sorted(defective)),
