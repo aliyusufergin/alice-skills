@@ -28,21 +28,27 @@ Write a data-first brief to `$review/brief` (outside `$review/project`):
 
 ## Antigravity independent check (`agy -p`, read-only)
 
-`agy -p` defaults to `auto` mode (auto-approves edits) and waits for stdin without `</dev/null`, so explicit deny rules and `</dev/null` are required:
+`agy -p` defaults to `auto` mode (which auto-approves workspace edits and outside-workspace reads) and waits for stdin without `</dev/null`, so pinning default mode (`"agentMode": ""`, `"toolPermission": "request-review"`), explicit deny rules, and `</dev/null` are required:
 
 ```sh
 cd "$review/project" || exit 1
 settings=$(python3 -I -c 'import json, os
-print(json.dumps({"allowNonWorkspaceAccess": False, "permissions": {
-    "allow": ["read_file(" + os.getcwd() + ")"],
-    "deny": ["write_file(*)", "command(*)"]}}))') || exit 1
+print(json.dumps({
+    "agentMode": "",
+    "toolPermission": "request-review",
+    "allowNonWorkspaceAccess": False,
+    "permissions": {
+        "allow": ["read_file(" + os.getcwd() + ")"],
+        "deny": ["write_file(*)", "command(*)", "mcp(*)"],
+    },
+}))') || exit 1
 agy -p "$(cat "$review/brief")" --model "$model" --effort "$effort" \
   --disable-slash-commands --print-timeout 1200s \
   --settings "$settings" </dev/null > "$review/report-agy.txt"
 ```
 
-`write_file(*)` also blocks `edit_file`, `"allowNonWorkspaceAccess": false` confines reads to `$review/project`, and `command(*)` denied leaves no shell.
-Nested `agy -p` needs network access and `~/.gemini/`, so it runs outside Antigravity's terminal sandbox; note `--settings` does not disable globally configured MCP servers.
+`"agentMode": ""` with `"toolPermission": "request-review"` and `"allowNonWorkspaceAccess": false` confines reads to `$review/project`, `write_file(*)` also blocks `edit_file`, `command(*)` denied leaves no shell, and `mcp(*)` blocks MCP tools.
+Nested `agy -p` needs network access and `~/.gemini/`, so it runs outside Antigravity's terminal sandbox.
 If `agy -p` cannot run, use the fallback policy in `step`.
 
 ## External agents covered

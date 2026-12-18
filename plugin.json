@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "alice-skills",
   "displayName": "Alice Skills",
-  "version": "0.4.7",
+  "version": "0.5.0",
   "description": "Intent-first Antigravity skills for code or any other work: clarify, survey, spec, step, steer, ask-alice, and delegate.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
