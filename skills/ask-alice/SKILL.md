@@ -21,8 +21,7 @@ Use `/steer` whenever the user changes their mind.
 
 Multi-session records live in `.work/<name>/`.
 `/step` describes each file and who owns what.
-`start` sets up a project once and asks its one-time questions.
-`/spec` loads it.
+`start` asks a project's one-time questions; `/spec` loads it.
 
 ## Explaining the flow
 

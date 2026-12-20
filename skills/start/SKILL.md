@@ -16,8 +16,8 @@ Write the record in English.
 
 ## The knowledge file
 
-If `.work/knowledge.md` is missing, create it and add
-`@.work/knowledge.md` to the project's `CLAUDE.md`, creating that file
+If `.work/knowledge.md` is missing, create it. Make sure the project's
+`CLAUDE.md` imports it with `@.work/knowledge.md`, creating that file
 if needed, so every session loads it. `step` describes what it holds
 (`${CLAUDE_SKILL_DIR}/../step/SKILL.md`).
 
@@ -27,12 +27,15 @@ if needed, so every session loads it. `step` describes what it holds
 A push to a public repository would publish it.
 
 In a Git project, ask whether the repository is or will be public.
+Until they answer, commit nothing in `.work/` to it.
 If it is, gitignore `.work/` before anything in it is committed, and
 offer `.work/` a Git repository of its own for its history. Create one
 only if the user agrees, and give it no remote.
 
-If the project's history already holds `.work/`, tell the user.
-Rewriting history is theirs to decide.
+Ignoring does not untrack. If a public repository already tracks `.work/`,
+offer to stop tracking it with `git rm -r --cached .work`, which keeps
+the files. Its history still holds it. Rewriting history is theirs
+to decide.
 
 ## Other companies' agents
 
