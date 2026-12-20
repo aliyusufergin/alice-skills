@@ -61,9 +61,10 @@ Each with your recommendation.
 ```
 
 Put facts other work in this project needs, such as domain terms,
-checks and traps, in `.work/knowledge.md` instead. Follow "The record"
-in `step` (`${CLAUDE_SKILL_DIR}/../step/SKILL.md`) to create and maintain it,
-including the `CLAUDE.md` import.
+checks and traps, in `.work/knowledge.md` instead. If it is missing,
+load `start` (`${CLAUDE_SKILL_DIR}/../start/SKILL.md`) to set it up.
+"Project knowledge" in `step` (`${CLAUDE_SKILL_DIR}/../step/SKILL.md`)
+says how to keep it.
 
 Tell the user the bottom line and the open decisions.
 

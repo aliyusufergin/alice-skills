@@ -31,37 +31,17 @@ A recorded yes is the user's go-ahead for exactly the agents and uses
 it names.
 Permission for checks alone covers only checks.
 
-### When to ask
-
-Before looking for agents, read all of "Other agents" in the plugin README
-(`${CLAUDE_SKILL_DIR}/../../README.md`). Only agents it covers have
-tested commands.
-
-Ask once if a covered agent is installed, the work has a record in `.work/`
-and the knowledge file has no answer. Ask before the first hand-off the
-agent could join so the answer can apply to it.
-
-- Name the company that would receive the code.
-- Explain what the agent would do, including checks, reading and
-  implementing steps by writing project files.
-- Propose one model per agent for checks so the user can choose another.
-
-### What to record
-
-Record the answer, yes or no, so later sessions needn't ask again.
-Write the record in English.
-Include only agents you asked about and the uses and models agreed on.
-The user can change their answer anytime.
-
-If the knowledge file is missing, follow "The record" in `step`
-(`${CLAUDE_SKILL_DIR}/../step/SKILL.md`) to create it and add
-its `CLAUDE.md` import.
+If the work has a record in `.work/` and the knowledge file says nothing
+about other companies' agents, load `start`
+(`${CLAUDE_SKILL_DIR}/../start/SKILL.md`) before the first hand-off,
+so the answer can apply to it.
 
 ## Running external agents
 
-Use the README commands. These agents run outside Claude Code's sandbox
-with only their own limits. Some write unless the command forbids it.
-A request in the brief cannot enforce that.
+Use the commands in "Other agents" in the plugin README
+(`${CLAUDE_SKILL_DIR}/../../README.md`). These agents run outside
+Claude Code's sandbox with only their own limits. Some write unless
+the command forbids it. A request in the brief cannot enforce that.
 
 Run each call in the background with a time limit.
 Write nothing yourself while it runs.

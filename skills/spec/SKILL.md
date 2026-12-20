@@ -11,6 +11,9 @@ to the agents doing the work, who will know more by then.
 
 ## Before writing
 
+Load `start` (`${CLAUDE_SKILL_DIR}/../start/SKILL.md`) first.
+It does only the project's setup still missing.
+
 Use the conversation, any `survey.md` and `.work/knowledge.md`.
 Settle open decisions. Ask only questions that pass the test in
 `clarify` (`${CLAUDE_SKILL_DIR}/../clarify/SKILL.md`).
