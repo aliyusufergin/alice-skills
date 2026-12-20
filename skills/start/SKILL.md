@@ -62,7 +62,8 @@ Record each answer, yes or no, in the knowledge file so later sessions
 needn't ask again. For agents, include only those you asked about and
 the uses and models agreed on. The user can change any answer anytime.
 
-Then go on with the work that brought you here.
+Wait for the answers before going on with the work that brought you here.
+Its first hand-off may be one they decide.
 
 Speak to the user in their language throughout, including brief notes
 between tool calls.
