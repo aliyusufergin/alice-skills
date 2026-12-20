@@ -40,9 +40,6 @@ to decide.
 
 ## Other companies' agents
 
-Using another company's coding agent sends project code to that company,
-so it needs the user's informed approval.
-
 Read "Other agents" in the plugin README
 (`${CLAUDE_SKILL_DIR}/../../README.md`). Only agents it covers have
 tested commands. Ask about each one installed here (its command is on
