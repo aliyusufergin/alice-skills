@@ -63,7 +63,7 @@ with the date, so later skills know the question was considered.
 Ask everything in one message, recommending an answer where you have one.
 
 Record each answer, yes or no, in the knowledge file so later sessions
-needn't ask again. For agents, include only those you asked about and
+needn't ask again. A new answer replaces the old one. For agents, include only those you asked about and
 the uses and models agreed on. The user can change any answer anytime.
 
 Wait for the answers before going on with the work that brought you here.
