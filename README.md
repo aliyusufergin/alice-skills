@@ -19,7 +19,7 @@ Every skill is optional. Small, clear work needs none of them.
 | `spec` | Write the smallest spec a fresh agent can work from safely; started only by you |
 | `step` | Continue the work in verified steps, keeping the next one ready |
 | `steer` | Fold a new idea or change of mind into work underway |
-| `start` | Set up a project once, with its one-time questions in one round; loaded by `spec`, and by other skills when it is missing |
+| `start` | Set up a project once, with its one-time questions in one round; loaded by `spec` and `survey`, and by `step` and `delegate` when its answers are missing |
 | `ask-alice` | Map of the flow and how to explain it to the user |
 | `delegate` | Hands work to subagents, and to other companies' agents where a project allows it; loaded by the other skills, not typed |
 

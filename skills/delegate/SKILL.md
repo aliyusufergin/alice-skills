@@ -31,8 +31,8 @@ A recorded yes is the user's go-ahead for exactly the agents and uses
 it names.
 Permission for checks alone covers only checks.
 
-If the work has a record in `.work/` and the knowledge file says nothing
-about other companies' agents, load `start`
+If the work has a record in `.work/` and the knowledge file is missing
+or says nothing about other companies' agents, load `start`
 (`${CLAUDE_SKILL_DIR}/../start/SKILL.md`) before the first hand-off,
 so the answer can apply to it.
 

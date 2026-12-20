@@ -26,11 +26,11 @@ if needed, so every session loads it. `step` describes what it holds
 `.work/` holds what the work learns, including facts about the user.
 A push to a public repository would publish it.
 
-In a Git project, ask whether the repository is or will be public.
-Until they answer, commit nothing in `.work/` to it.
-If it is, gitignore `.work/` before anything in it is committed, and
-offer `.work/` a Git repository of its own for its history. Create one
-only if the user agrees, and give it no remote.
+In a Git project, ask whether the repository is or will be public,
+and if so, whether `.work/` should get a Git repository of its own for
+its history. Until they answer, commit nothing in `.work/` to it.
+If it is public, gitignore `.work/` before anything in it is committed.
+Create the separate repository only if the user agrees, with no remote.
 
 Ignoring does not untrack. If a public repository already tracks `.work/`,
 offer to stop tracking it with `git rm -r --cached .work`, which keeps
