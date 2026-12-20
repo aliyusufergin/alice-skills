@@ -31,6 +31,7 @@ and if so, whether `.work/` should get a Git repository of its own for
 its history. Until they answer, commit nothing in `.work/` to it.
 If it is public, gitignore `.work/` before anything in it is committed.
 Create the separate repository only if the user agrees, with no remote.
+Outside Git, record that there is no repository to ask about.
 
 Ignoring does not untrack. If a public repository already tracks `.work/`,
 offer to stop tracking it with `git rm -r --cached .work`, which keeps
