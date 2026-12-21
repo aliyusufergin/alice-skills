@@ -62,8 +62,8 @@ Move finished items to `done.md` and findings to the journal or knowledge file.
 
 ## Check the spec
 
-Load `delegate`, then give the plugin's `checker` agent only the spec's path.
-Have it look for contradictions and for places where two agents
+Save the spec at `.work/<name>/spec.md`. Load `delegate`, then have the
+plugin's `checker` agent read it, given only its path. Ask for contradictions and for places where two agents
 could produce results the user would see as different.
 
 Resolve those gaps briefly. Ask the user about decisions they own.
@@ -71,8 +71,7 @@ Leave differences they wouldn't care about open.
 
 ## The record
 
-Write the record in English. Save the spec at `.work/<name>/spec.md`.
-Write the first `next.md` beside it in the `/step` handover format.
+Write the record in English. Write the first `next.md` beside the spec in the `/step` handover format.
 Propose the first goal there. Until the user approves the spec, say under
 Facts that it awaits their approval, so a later session asks before starting.
 

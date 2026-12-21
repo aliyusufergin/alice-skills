@@ -3,8 +3,8 @@ name: start
 description: Sets up a project once for multi-session work, in one round of
   questions - the knowledge file, keeping the record out of a public
   repository's history, and the user's answer on other companies' coding
-  agents. Use when multi-session work begins, when another skill finds that
-  setup missing, and when the user gives or changes such an answer.
+  agents. Use when another skill finds that setup missing, and when the user
+  gives or changes such an answer.
 ---
 
 Settle a project's one-time setup when multi-session work begins, so its

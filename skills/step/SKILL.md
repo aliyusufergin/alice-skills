@@ -17,6 +17,7 @@ repository unless the project keeps it elsewhere. Record where secrets
 are kept, never the secrets themselves.
 
 If Git ignores `.work/`, commit it only in its own repository, if it has one.
+Never force it into the project repository.
 
 ### Work files in `.work/<name>/`
 
@@ -85,7 +86,8 @@ on belongs to this step.
 Before asking the user to do, check or decide something, try it yourself
 with the tools and access you have.
 
-Remove anything you set up that the work no longer uses.
+Remove anything you set up that the work no longer uses, unless other work
+may depend on it.
 
 ### 4. Hand over
 
@@ -154,18 +156,18 @@ and before any action that's hard to reverse or reaches other people.
 Load `delegate` first. It says who else joins the check.
 
 The checker starts without the project's instructions and knowledge file,
-since those can fill gaps in the spec and hide them. Don't put them back
-through the brief. Give it only:
+since what they say about the work can fill gaps in the spec and hide them.
+Don't put that back through the brief. Give it only:
 
 - the path of the spec, the changes since the last check
   and what the user was told exists;
-- how to run the work and its tests, and anything live it must not touch;
+- how to run the work and its tests, and which live systems it may use, if any;
 - these three questions.
   - Where does the work fall short of the spec or what the user was told exists?
   - How could it realistically lose or corrupt what the user entrusts to it?
   - Where has it grown beyond the spec's scale?
 
-If the `checker` agent isn't available, use another subagent and tell
+If `checker` isn't available or fails twice, use another subagent and tell
 the user it also saw the knowledge file.
 
 Fix problems in these three areas. Prefer fixes that shrink the work.

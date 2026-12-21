@@ -1,12 +1,15 @@
 ---
 name: clarify
 description: Turns a rough idea into a shared understanding of what the user
-  wants, including what they meant but did not say. Use when starting something
-  whose intent is still vague or only partly stated.
+  wants, including what they meant but did not say, and says what comes next.
+  Use when starting something whose intent is still vague or only partly
+  stated, or when the user asks how to begin or what the next step is.
 ---
 
 Find out what the user wants to be true when the work is done.
 A list of decisions alone won't tell you their intent.
+
+If the intent is already clear, go straight to "Next step".
 
 ## Restate the intent
 

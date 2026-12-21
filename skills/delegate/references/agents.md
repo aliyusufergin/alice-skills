@@ -18,7 +18,7 @@ The descriptions say which is most capable; the order does not.
 
 ```sh
 codex exec -s read-only -c approval_policy=never --ephemeral --skip-git-repo-check \
-  -m <model> -c model_reasoning_effort=high -o <report-file> "<brief>" </dev/null
+  -m <model> -c model_reasoning_effort=<effort> -o <report-file> "<brief>" </dev/null
 ```
 
 - `-s read-only` alone is not enough. With automatic review in

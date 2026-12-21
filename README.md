@@ -14,7 +14,7 @@ Every skill is optional. Small, clear work needs none of them.
 
 | Skill | Purpose |
 |---|---|
-| `clarify` | Understand and widen the intent, asking only what matters |
+| `clarify` | Understand and widen the intent, asking only what matters, and say what comes next |
 | `survey` | Research the approach: current guidance, good practice and pitfalls |
 | `spec` | Write the smallest spec a fresh agent can work from safely; started only by you |
 | `step` | Continue the work in verified steps, keeping the next one ready |
@@ -70,11 +70,11 @@ The plugin runs a small shell script (`hooks/compact.sh`) around each compaction
 
 ## Independent checks
 
-Before a spec is shown to you, at milestones and at the end, the plugin's own `checker` agent looks at the work with fresh eyes. It starts without your `CLAUDE.md` and the knowledge file (`omitClaudeMd`), since what they say could fill a gap in the spec and hide it, and it gets only the spec, the changes and what you were told. It can run the tests and reproduce a fault. It has no edit tools and is told to leave the project as it found it, but it does have a shell, so Claude compares `git status` before and after. It can still open any file in the project; the brief, not a barrier, keeps it to the spec. It needs Claude Code 2.1.271 or later; before that it also sees the knowledge file.
+Before a spec is shown to you, at milestones and at the end, the plugin's own `checker` agent looks at the work with fresh eyes. It starts without your `CLAUDE.md` or `AGENTS.md` and the knowledge file (`omitClaudeMd`), since what they say could fill a gap in the spec and hide it, and it gets only the spec, the changes, what you were told and how to run the work. It can run the tests and reproduce a fault. It has no edit tools and is told to leave the project as it found it, but it does have a shell, so Claude compares the project's Git state before and after. It can still open any file in the project; its instructions, not a barrier, keep it out of the rest of `.work/`. It needs Claude Code 2.1.271 or later; before that it also sees the knowledge file.
 
 ## Other agents
 
-If Codex CLI (OpenAI) or Antigravity CLI (Google) is installed, Claude can also ask it for the same checks, since a different model misses different things, and for heavy reading that would use your Claude quota. This sends the project's code to that company. `start` asks you about each agent and records your answer in `.work/knowledge.md`; without a yes, none is used. They only read: Claude does the implementing. The commands, their limits and the versions they were tested with are in [`agents.md`](skills/delegate/references/agents.md).
+If Codex CLI (OpenAI) or Antigravity CLI (Google) is installed, Claude can also ask it to check the same work, since a different model misses different things, and for heavy reading that would use your Claude quota. This sends the project's code to that company. `start` asks you about each agent and records your answer in `.work/knowledge.md`; without a yes, none is used. They only read: Claude does the implementing. They load the project's own instruction files, so unlike `checker` they may see the knowledge file, and Antigravity cannot run anything. The commands, their limits and the versions they were tested with are in [`agents.md`](skills/delegate/references/agents.md).
 
 ## Recommended setting
 

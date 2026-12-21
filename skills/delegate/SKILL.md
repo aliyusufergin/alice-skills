@@ -44,23 +44,32 @@ are the only guard. A request in the brief cannot replace them.
 
 Run each call in the background with a time limit.
 
+## While an agent with a shell runs
+
+This covers `checker` and every other company's agent, for checks and
+reading alike. Their limits can fail or change between releases.
+
+Write nothing yourself while it runs. Compare `git status -uall` and
+`git diff` before and after. This misses changes to ignored files, and
+without Git compare a file listing instead.
+
+If the project changed, stop the agent, tell the user what changed and build
+on nothing it wrote. The user may have edited files meanwhile, so save
+a copy of what you undo, undo only those paths, and never use a command
+that also removes ignored files.
+
 ## Independent checks
 
 Run every installed, approved agent alongside the `checker` agent,
 even one used earlier this step. Each catches different faults.
 
-Give all the same brief. Tell the other agents to open nothing in `.work/`
-but the spec, as `checker` already knows.
+Give all the same questions and facts. Tell the other agents also to open
+nothing in `.work/` but the spec, as `checker` already knows.
 
 Use high effort. If the user named a model in the knowledge file, use it.
 Otherwise choose the strongest model currently installed.
 Rank models by the agent's descriptions, ignoring list order.
 If descriptions are missing, use the names and tell the user you're guessing.
-
-Write nothing yourself while a check runs, and compare `git status -uall`
-and `git diff` before and after. `checker` has a shell and other agents'
-limits change between releases. If the project changed, tell the user what
-changed, and settle it before building on it.
 
 ## Heavy reading
 
@@ -81,7 +90,8 @@ Reviewers can be confidently wrong. Keep only the findings that hold.
 
 A missing approved agent, an empty result, an error or a timeout means
 the call failed. Never count a failure as a clean report.
-Stop the agent if it's still running, finish without it and tell the user.
+Stop the agent if it's still running and tell the user. Finish without
+another company's agent, but not without the Claude check.
 
 Speak to the user in their language throughout, including brief notes
 between tool calls.
