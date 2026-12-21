@@ -20,12 +20,11 @@ Every skill is optional. Small, clear work needs none of them.
 | `step` | Continue the work in verified steps, keeping the next one ready |
 | `steer` | Fold a new idea or change of mind into work underway |
 | `start` | Set up a project once, with its one-time questions in one round; loaded by `spec` and `survey`, and by `step` and `delegate` when the knowledge file lacks its answers |
-| `ask-alice` | Map of the flow and how to explain it to the user |
-| `delegate` | Hands work to subagents, and to other companies' agents where a project allows it; loaded by the other skills, not typed |
+| `delegate` | Hands work to subagents, and checks and reading to other companies' agents where a project allows it; loaded by the other skills, not typed |
 
 The skills hold no domain knowledge. What the work learns about its domain, including how work there is checked, goes to `.work/knowledge.md`.
 
-Work that spans sessions keeps its record in `.work/<name>/`. When it begins, `start` sets up the project in one round: `.work/knowledge.md`, imported by the project's `CLAUDE.md` so every session loads it; whether the repository is public, since `.work/` holds facts about you (this plugin's repository keeps it ignored, with a repository of its own); and other companies' agents installed here (see below). The skills then commit the work and its record together at each checkpoint (the record only in its own repository when the project ignores `.work/`), keep the knowledge file short (past 400 words, it keeps a one-line pointer to detail only some work needs and moves that detail to its own file in `.work/`), and list in `.work/setup.md` whatever the work installs or changes outside the project, with how to undo it.
+Work that spans sessions keeps its record in `.work/<name>/`. When it begins, `start` sets up the project in one round: `.work/knowledge.md`, imported by the project's `CLAUDE.md` (or its `AGENTS.md`, if that is the file it uses) so every session loads it; whether the repository is public, since `.work/` holds facts about you (this plugin's repository keeps it ignored, with a repository of its own); and other companies' agents installed here (see below). The skills then commit the work and its record together at each checkpoint (the record only in its own repository when the project ignores `.work/`), keep the knowledge file short (past 400 words, it keeps a one-line pointer to detail only some work needs and moves that detail to its own file in `.work/`), and list in `.work/setup.md` whatever the work installs or changes outside the project, with how to undo it.
 
 Plans are rewritten as the work teaches something. The user owns intent, commitments, "not doing" and "done means". Agents own the route.
 
@@ -71,77 +70,11 @@ The plugin runs a small shell script (`hooks/compact.sh`) around each compaction
 
 ## Independent checks
 
-At milestones and at the end, `step` has a fresh Claude look for where the work falls short of its spec. A subagent started from your session carries the project's instructions and through them the knowledge file, which could fill a gap the spec leaves and hide it. So the check runs as a separate `claude -p` in a temporary copy of the project: the files git does not ignore, uncommitted changes included, and of `.work/` only the spec. The brief it gets is built from the spec, the change and what you were told, not from the knowledge file. The check uses your Claude subscription like a subagent would. Tested on macOS with Claude Code 2.1.348 and git 2.54, and the copy steps on Linux with git 2.53 (2026-12-16), from the project directory; the block stops at the first failed step and then removes what it made:
-
-```sh
-w=$(mktemp -d "${TMPDIR:-/tmp}/check.XXXXXX") && mkdir "$w/objects" &&
-o=$(cd "$(git rev-parse --git-path objects)" && pwd) &&
-( export GIT_INDEX_FILE="$w/index" GIT_OBJECT_DIRECTORY="$w/objects" GIT_ALTERNATE_OBJECT_DIRECTORIES="$o" &&
-  { ! git rev-parse -q --verify HEAD >/dev/null || git read-tree HEAD; } &&
-  git add -A . && git rm -r -q --cached --ignore-unmatch -- .work &&
-  git checkout-index -a --prefix="$w/copy/" ) &&
-c="$w/copy/$(git rev-parse --show-prefix)" &&
-mkdir -p "$c/.work/<name>" && cp .work/<name>/spec.md "$c/.work/<name>/" &&
-{ printf '%s\n\n' "<brief>" && git status --short -- . ':(exclude).work' &&
-  git diff <since-last-check> -- . ':(exclude).work'; } > "$w/brief" &&
-(cd "$c" && find . | sort) > "$w/files" &&
-echo "$c" || { [ -n "$w" ] && rm -rf "$w"; false; }
-```
-
-The separate index (`$w/index`, started from the last commit so that tracked files later gitignored stay in) leaves the project's staging untouched, and the separate object folder (`$w/objects`) keeps the contents of uncommitted and untracked files out of the project's `.git`. The copy has no ignored files (dependencies, build output, local data, and an ignored `CLAUDE.md`), no submodule contents and no `.git`; the brief, with the status and diff, sits beside it in the private folder `$w`. Then, in the background, with the report file outside `$w`:
-
-```sh
-cd <copy> && claude -p --model <model> --effort <effort> --strict-mcp-config \
-  --disallowedTools "Bash,PowerShell,Edit,Write,NotebookEdit,Agent" < <folder>/brief > <report-file>
-```
-
-`--disallowedTools` keeps the checker read-only even where your settings allow those tools, and `--strict-mcp-config` leaves out MCP servers, which may offer tools that write. Inside Claude Code's sandbox the nested `claude` needs `api.anthropic.com` allowed, so expect a permission prompt. Other agents that take part in the check run in the same copy with the same brief (see below). The copy has no `.git` for the before-and-after comparison `delegate` makes around other agents, so once a checker finishes, `find <copy> -type f -newer <folder>/brief` lists files it changed or added there and `(cd <copy> && find . | sort) | diff <folder>/files -` shows files it added or removed. Once every checker has finished, `rm -rf <folder>`. The copy keeps the knowledge file out of what a checker loads; it does not stop one from opening your project by its full path, nor the project's own hooks from running, as they do in any session there. Without git, copy the project leaving out `.work/` except the spec. Where the check cannot run this way, it falls back to a subagent and Claude tells you the check also saw the knowledge file.
+Before a spec is shown to you, at milestones and at the end, the plugin's own `checker` agent looks at the work with fresh eyes. It starts without your `CLAUDE.md` and the knowledge file (`omitClaudeMd`), since what they say could fill a gap in the spec and hide it, and it gets only the spec, the changes and what you were told. It can run the tests and reproduce a fault. It has no edit tools and is told to leave the project as it found it, but it does have a shell, so Claude compares `git status` before and after. It can still open any file in the project; the brief, not a barrier, keeps it to the spec. It needs Claude Code 2.1.271 or later; before that it also sees the knowledge file.
 
 ## Other agents
 
-Agents covered: Codex CLI from OpenAI (command `codex`) and Antigravity CLI from Google (command `agy`); `command -v codex agy` shows which are installed.
-
-Where a project allows it, work also goes to another company's coding agent installed on the machine: independent checks, beside the Claude check and in its copy of the project (start Codex there, give Antigravity's `read_file` the copy rather than the project, and pass the brief as `"$(cat <folder>/brief)"`), since a different model misses different things; and, off your Claude quota, investigation and heavy reading that return a summary, and implementing a step the spec defines, from a clean git tree, which returns a diff Claude reviews. Claude asks once per project, through `start`, since the code goes to that company, and records the answer in `.work/knowledge.md`; it then picks the model from those installed and judges what the other agent returns itself. The commands below were tested on macOS and Linux (read-only from 2026-12-11 to 2026-12-12 with Codex CLI 0.170 to 0.177, the `approval_policy=never` form on 0.177, and Antigravity CLI 1.5.28 to 1.5.30; write on 2026-12-12 and 2026-12-13 with Codex CLI 0.177 and Antigravity CLI 1.5.30). Both need Claude Code's sandbox off for the call (they write to their own folders in your home directory and reach their own servers), so their own limits are the only guard.
-
-List the installed models with `codex debug models` (skip those with `"visibility": "hide"`; the order is not strength, the descriptions say which is most capable) or `agy models` (no descriptions; the effort is part of the model id). Claude names the model it would use when it asks, so you can name another.
-
-macOS has no `timeout` command: Antigravity takes `--print-timeout`, and a Codex run in the background that goes past its time limit is stopped by Claude.
-
-Codex, read-only:
-
-```sh
-codex exec -s read-only -c approval_policy=never --ephemeral --skip-git-repo-check -m <model> -c model_reasoning_effort=high -o <report-file> "<brief>" </dev/null
-```
-
-`-s read-only` alone is not enough: since Codex CLI 0.174, `exec` follows the approval settings in `~/.codex/config.toml`, and with automatic review there (`approvals_reviewer = "auto_review"`) it approved its own escalation and wrote files on 0.177.3; `approval_policy=never` turns escalation off. Without `</dev/null` it waits for input. In `codex exec`, `-p` selects a profile, not the prompt.
-
-Antigravity, read-only:
-
-```sh
-agy -p "<brief>" --model <model> --print-timeout 1200s \
-  --settings '{"permissions":{"allow":["read_file(<project-dir>)"],"deny":["write_file(*)","command(*)"]}}' </dev/null
-```
-
-Without the deny rules it may edit files: an allow rule alone does not stop it. With `command(*)` denied it has no shell, so put anything it would have run (the date, `git log`, a diff) in the brief.
-
-Codex, writing the project's files but not `.work/` or `.git/`:
-
-```sh
-codex exec -C <project-dir> -c approval_policy=never -c 'default_permissions="impl"' \
-  -c 'permissions.impl={extends=":workspace",filesystem={":workspace_roots"={"."="write",".work"="read",".git"="read"}}}' \
-  --ephemeral -m <model> -c model_reasoning_effort=<effort> -o <report-file> "<brief>" </dev/null
-```
-
-It can still write the temporary folders (`/tmp`, `$TMPDIR`), which builds and tests need. Without the `.git` entry it can commit, which hides its changes from `git status`.
-
-Antigravity, writing the project's files but not `.work/` or `.git/` (run it in the project directory, which it takes as its workspace):
-
-```sh
-agy -p "<brief>" --mode accept-edits --model <model> --print-timeout 1200s \
-  --settings '{"allowNonWorkspaceAccess":false,"permissions":{"allow":["read_file(<project-dir>)"],"deny":["write_file(<project-dir>/.work)","write_file(<project-dir>/.git)","command(*)"]}}' </dev/null
-```
-
-Both `--mode accept-edits` and `"allowNonWorkspaceAccess":false` are needed: with either alone it wrote outside the project. It has no shell here, so Claude runs the tests.
+If Codex CLI (OpenAI) or Antigravity CLI (Google) is installed, Claude can also ask it for the same checks, since a different model misses different things, and for heavy reading that would use your Claude quota. This sends the project's code to that company. `start` asks you about each agent and records your answer in `.work/knowledge.md`; without a yes, none is used. They only read: Claude does the implementing. The commands, their limits and the versions they were tested with are in [`agents.md`](skills/delegate/references/agents.md).
 
 ## Recommended setting
 
@@ -161,7 +94,7 @@ It shows the agent how many tokens are left in the context window. The setting i
 claude plugin eval . --scaffold --allow-tools Bash Write Edit
 ```
 
-Compaction is not covered there; it is checked by hand with `/compact` in real sessions.
+Where the eval's sandbox leaves the agent without a working shell, as on some Linux machines, the `step` cases say nothing about the plugin; compare those with headless runs in a real project folder. Compaction is not covered there; it is checked by hand with `/compact` in real sessions.
 
 ## License
 

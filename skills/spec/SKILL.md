@@ -62,10 +62,9 @@ Move finished items to `done.md` and findings to the journal or knowledge file.
 
 ## Check the spec
 
-Load `delegate` before the hand-off. Give a fresh subagent only the spec
-and have it check for contradictions and for places where two agents
-could produce results the user would see as different. It may also load
-the project's instructions, as the agents doing the work will.
+Load `delegate`, then give the plugin's `checker` agent only the spec's path.
+Have it look for contradictions and for places where two agents
+could produce results the user would see as different.
 
 Resolve those gaps briefly. Ask the user about decisions they own.
 Leave differences they wouldn't care about open.

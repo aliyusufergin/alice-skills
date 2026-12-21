@@ -8,8 +8,7 @@ Advance the spec's intent one verified step at a time.
 Leave enough on disk for a fresh agent to continue.
 
 Without a spec, small tasks can go ahead directly.
-Larger work starts with `/spec`.
-Load `ask-alice` if unsure what comes next or how to explain the flow.
+Larger work starts with `/spec`, which only the user can start.
 
 ## The record
 
@@ -17,8 +16,7 @@ Write the record in English. Commit it at each checkpoint in the project
 repository unless the project keeps it elsewhere. Record where secrets
 are kept, never the secrets themselves.
 
-If Git ignores `.work/`, commit it only in its own repository if it has one.
-Never force it into the project repository.
+If Git ignores `.work/`, commit it only in its own repository, if it has one.
 
 ### Work files in `.work/<name>/`
 
@@ -31,24 +29,20 @@ Never force it into the project repository.
 
 Keep facts that other work in this project needs in `.work/knowledge.md`.
 These include domain terms, checks, traps and lasting facts about the user.
-Keep each fact in one place.
 
-Once `knowledge.md` exceeds 400 words (`wc -w`), move details needed only
-for some tasks into separate files under `.work/`.
+Every session loads this file. Once it exceeds 400 words (`wc -w`), move
+details needed only for some tasks into separate files under `.work/`.
 
-- Give each file one line in `knowledge.md` with its name and when to read it.
-  Don't import these files with `@`. That would load them in every session.
+- Give each file one line in `knowledge.md` with its name and when to read it,
+  not an `@` import, which would load it in every session.
 - Keep check methods and user facts, including permissions, in `knowledge.md`.
   Skills look for them there.
 
 ### Setup
 
-In `.work/setup.md`, track changes outside project files on any machine,
-including packages, services, containers, images, keys and settings.
-
-When you make a change, add a line saying where it is and how to undo it.
-Remove the line when the change is gone. Even with undo instructions,
-reversing a change can disrupt other work that depends on it.
+In `.work/setup.md`, keep one line for each change outside the project files
+on any machine, such as packages, services, containers, keys and settings.
+Say where it is and how to undo it. Remove the line when the change is gone.
 
 ## Authority
 
@@ -59,8 +53,8 @@ The user owns intent, commitments, "not doing" and "done means".
 Handle their changes through `/steer`. Stop and ask if work conflicts
 with any of these. A looser reading counts as a change.
 
-Otherwise only the route and assumptions change in the spec.
-Keep plans, findings and status in the journal, `next.md` or the work.
+Keep plans, findings and status in the journal, `next.md` or the work,
+not in the spec.
 
 ## A step
 
@@ -84,15 +78,12 @@ Journal why if you depart from the proposal.
 
 ### 3. Do and verify
 
-If `.work/knowledge.md` allows another company's agent, load `delegate`
-first. It may handle implementation.
-
 Work at the spec's scale. Follow the checks in "done means" and try
 the result as its user would. Any defect in the work or what it rests
 on belongs to this step.
 
-Tell the user what you can't verify here. Before asking them to do,
-check or decide something, try it yourself with the tools and access you have.
+Before asking the user to do, check or decide something, try it yourself
+with the tools and access you have.
 
 Remove anything you set up that the work no longer uses.
 
@@ -129,11 +120,16 @@ Continue without asking unless one of these applies.
 - Work outgrows the spec's scale.
 - A step needs the user's answer or action.
 
+### When you stop
+
+The user should not have to ask what is left. End the report with
+what is done, what remains before the work is finished, and what you
+need from them, or that you need nothing. Say what you couldn't verify.
+
 ### Session continuity
 
-Stay in this session while the work continues. The route's next step
-is the same work.
-Suggest a fresh session only when the user turns to work needing its own spec.
+The route's next step is the same work, so stay in this session.
+Suggest a fresh one only when the user turns to work needing its own spec.
 
 After compaction, reread the record. Take anything newer from the summary.
 
@@ -145,59 +141,45 @@ hand the work to a subagent. Load `delegate` before any hand-off.
 If the session shows how many tokens remain, compare that count with
 the count at session start or the last compaction. If it has dropped by
 more than 150,000, suggest `/compact` at step end, at most once per step.
+Afterwards the user can just say to continue.
 
-Without a visible count, never suggest it. The count only determines
-when to make the suggestion. It never changes the size of a step.
+Without a visible count, never suggest it. The count never changes
+the size of a step.
 
 ## Independent check
 
-At each milestone, at the end and at any step you judge risky, hand
-the check to a fresh reviewer as `delegate` describes.
+At each milestone, at the end and at any step you judge risky, have
+the work checked by the plugin's `checker` agent. Do it before handover
+and before any action that's hard to reverse or reaches other people.
+Load `delegate` first. It says who else joins the check.
 
-Run the check before handover and before any action that's hard to reverse
-or reaches other people.
+The checker starts without the project's instructions and knowledge file,
+since those can fill gaps in the spec and hide them. Don't put them back
+through the brief. Give it only:
 
-Give the checker only the spec, the changes since the last check
-and what the user was told exists.
-Ask it to answer three questions.
+- the path of the spec, the changes since the last check
+  and what the user was told exists;
+- how to run the work and its tests, and anything live it must not touch;
+- these three questions.
+  - Where does the work fall short of the spec or what the user was told exists?
+  - How could it realistically lose or corrupt what the user entrusts to it?
+  - Where has it grown beyond the spec's scale?
 
-- Where does the work fall short of the spec or what the user was told exists?
-- How could it realistically lose or corrupt what the user entrusts to it?
-- Where has it grown beyond the spec's scale?
+If the `checker` agent isn't available, use another subagent and tell
+the user it also saw the knowledge file.
 
-### Isolate the checker
-
-A subagent inherits project instructions, including the knowledge file.
-That file can fill gaps in the spec and hide them from the checker.
-
-Run a separate read-only `claude -p` using the commands under
-"Independent checks" in `${CLAUDE_SKILL_DIR}/../../README.md`.
-
-- Use a temporary project copy that includes uncommitted changes.
-  From `.work/`, include only the spec.
-- Build the brief from the spec, the changes and what the user was told,
-  not from the knowledge file.
-- Delete the copy once all checkers finish.
-
-If that check can't run, use a subagent and tell the user it also saw
-the knowledge file.
-
-### Act on the findings
-
-Fix problems in the three areas above. Prefer fixes that shrink the work.
+Fix problems in these three areas. Prefer fixes that shrink the work.
 Report other findings and leave them unfixed.
 Repeat the check only after substantial fixes.
 
 ## Finish
 
-Verify every "done means" item and act on the final check's findings
-as above.
-A known way to lose or corrupt what the user entrusts to the work
+Verify every "done means" item. A known way to lose or corrupt what the user entrusts to the work
 keeps the work open.
 
 Once done, remove `next.md` and ask which items in `.work/setup.md` to keep.
-Report the result. Mention anything you couldn't verify and any ideas
-in `.work/parked.md`.
+Undoing one can disrupt other work that depends on it.
+Mention any ideas in `.work/parked.md`.
 
 Speak to the user in their language throughout, including brief notes
 between tool calls.

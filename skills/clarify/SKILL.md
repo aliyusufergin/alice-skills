@@ -38,7 +38,10 @@ recommend a path and let them choose.
 - If the work fits in one session, it can go straight ahead.
   Check it as its user would and save a checkpoint. Suggest `/spec`
   if it grows or is about to reach other people.
-- If the work spans sessions, recommend `/spec`. The user starts it.
+- If the work spans sessions, recommend `/spec`. It writes down what they
+  want and how they'll know it's done, so they won't have to explain it
+  again. Only the user can start it, so say that and give the command
+  as this session lists it, for example `/alice-skills:spec`.
 
 In either case, start with `/survey` if the approach is open or
 the territory unfamiliar.
