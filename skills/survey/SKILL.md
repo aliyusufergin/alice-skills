@@ -9,6 +9,10 @@ description: Surveys how others have solved this problem and its neighbours
 Before committing to a plan, find out what could change it.
 Find out whether anything needs making at all.
 
+If the work spans sessions, it will have a record, so load `start`
+(`${CLAUDE_SKILL_DIR}/../start/SKILL.md`) before reading. Its answers
+decide who may do the reading.
+
 ## Frame the questions
 
 Before reading, identify the decisions the plan depends on, what is most
@@ -61,9 +65,9 @@ Each with your recommendation.
 ```
 
 Put facts other work in this project needs, such as domain terms,
-checks and traps, in `.work/knowledge.md` instead. Follow "The record"
-in `step` (`${CLAUDE_SKILL_DIR}/../step/SKILL.md`) to create and maintain it,
-including the `CLAUDE.md` import.
+checks and traps, in `.work/knowledge.md` instead. If it is missing,
+load `start` to create it. "Project knowledge" in `step`
+(`${CLAUDE_SKILL_DIR}/../step/SKILL.md`) says how to keep it.
 
 Tell the user the bottom line and the open decisions.
 

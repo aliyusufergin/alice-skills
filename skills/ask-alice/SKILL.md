@@ -21,6 +21,7 @@ Use `/steer` whenever the user changes their mind.
 
 Multi-session records live in `.work/<name>/`.
 `/step` describes each file and who owns what.
+`start` asks a project's one-time questions; `/spec` loads it.
 
 ## Explaining the flow
 
@@ -40,7 +41,7 @@ Explain the benefit in the user's own words, not by skill name.
 When asked how the skills work, also explain that Claude may ask to hand
 checks, reading or implementation to another company's locally installed
 coding agent. This sends the project's code to that company.
-`delegate` covers when and how.
+`start` asks once per project. `delegate` covers how the agents are used.
 
 Speak to the user in their language throughout, including brief notes
 between tool calls.

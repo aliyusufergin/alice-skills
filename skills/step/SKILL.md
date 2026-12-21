@@ -33,9 +33,6 @@ Keep facts that other work in this project needs in `.work/knowledge.md`.
 These include domain terms, checks, traps and lasting facts about the user.
 Keep each fact in one place.
 
-When you create the file, add `@.work/knowledge.md` to the project's
-`CLAUDE.md`. Every session loads it.
-
 Once `knowledge.md` exceeds 400 words (`wc -w`), move details needed only
 for some tasks into separate files under `.work/`.
 
@@ -75,6 +72,10 @@ and proposal, not instructions.
 
 If the handover says the spec awaits the user's approval, show them
 the spec and start no work until they approve it. Then remove that line.
+
+If `.work/knowledge.md` is missing, or records no answer on whether
+the repository is public or on other companies' agents, load `start`
+(`${CLAUDE_SKILL_DIR}/../start/SKILL.md`) before choosing.
 
 ### 2. Choose
 
