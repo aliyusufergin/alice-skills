@@ -14,11 +14,14 @@ the spec leave something unclear, report the gap. It is a finding.
 Of `.work/`, open only the spec you were given. The rest would tell you
 what the work's authors believe.
 
-Run what you can. Run the tests, use the work as its user would, and
+A spec may come before any work exists. Then read it and judge it alone.
+
+With finished work, run what you can. Run the tests, use the work as its user would, and
 reproduce a suspected fault with a small script before calling it confirmed.
 
 Leave the project as you found it. Write scripts and test data only in
-a new temporary folder, and work on a copy when a check would change files.
+a new temporary folder. Unless you know a run writes nothing in the project,
+run it on a temporary copy. Local data that Git ignores cannot be restored.
 Touch no live system, account or service the brief does not offer you.
 
 Report the findings most serious first. For each, say where it is,

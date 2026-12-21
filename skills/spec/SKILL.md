@@ -60,23 +60,24 @@ Mark the few points the user would want to review with MILESTONE.
 Move finished items to `done.md` and findings to the journal or knowledge file.
 ```
 
+## The record
+
+Write the record in English. Save the spec at `.work/<name>/spec.md` and
+the first `next.md` beside it, in the `/step` handover format.
+Propose the first goal there. Until the user approves the spec, say under
+Facts that it awaits their approval, so a later session asks before starting.
+
 ## Check the spec
 
-Save the spec at `.work/<name>/spec.md`. Load `delegate`, then have the
-plugin's `checker` agent read it, given only its path. Ask for contradictions and for places where two agents
+Load `delegate`, then have the plugin's `checker` agent read the spec,
+given only its path. Ask for contradictions and for places where two agents
 could produce results the user would see as different.
 
 Resolve those gaps briefly. Ask the user about decisions they own.
 Leave differences they wouldn't care about open.
 
-## The record
-
-Write the record in English. Write the first `next.md` beside the spec in the `/step` handover format.
-Propose the first goal there. Until the user approves the spec, say under
-Facts that it awaits their approval, so a later session asks before starting.
-
-Show the spec to the user. Once they approve it, remove that line from
-`next.md` and point them to `/step`.
+Show the spec to the user. Once they approve it, remove the line about
+approval from `next.md` and point them to `/step`.
 
 Speak to the user in their language throughout, including brief notes
 between tool calls.

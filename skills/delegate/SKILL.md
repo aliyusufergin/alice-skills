@@ -46,22 +46,27 @@ Run each call in the background with a time limit.
 
 ## While an agent with a shell runs
 
-This covers `checker` and every other company's agent, for checks and
+This covers any reviewer and every other company's agent, for checks and
 reading alike. Their limits can fail or change between releases.
 
 Write nothing yourself while it runs. Compare `git status -uall` and
 `git diff` before and after. This misses changes to ignored files, and
 without Git compare a file listing instead.
 
-If the project changed, stop the agent, tell the user what changed and build
-on nothing it wrote. The user may have edited files meanwhile, so save
-a copy of what you undo, undo only those paths, and never use a command
-that also removes ignored files.
+If the project changed, find out who changed it, since the user may have
+been editing. Leave the user's edits alone. If it was the agent, stop it,
+tell the user and build on nothing it wrote. Before undoing its changes,
+save them, new and binary files included, to a temporary folder and say where.
+Undo only those paths, never with a command that also removes ignored files.
 
 ## Independent checks
 
 Run every installed, approved agent alongside the `checker` agent,
 even one used earlier this step. Each catches different faults.
+
+If `checker` isn't available or fails twice, use another subagent. Give it
+the limits in `${CLAUDE_SKILL_DIR}/../../agents/checker.md` and tell the user
+it also saw the knowledge file.
 
 Give all the same questions and facts. Tell the other agents also to open
 nothing in `.work/` but the spec, as `checker` already knows.

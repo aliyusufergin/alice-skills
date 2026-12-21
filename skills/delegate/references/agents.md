@@ -5,11 +5,15 @@ Covered: Codex CLI from OpenAI (`codex`) and Antigravity CLI from Google
 
 Both need Claude Code's sandbox off for the call, since they write to their
 own folders in the home directory and reach their own servers.
-Run them in the project directory. If a command refuses a flag, tell the user
+Start each in a new, empty temporary folder and give the project's full path
+in the brief. Started inside the project they load its instruction files, and
+through them possibly the knowledge file with its facts about the user.
+If a command refuses a flag, tell the user
 and leave that agent out. A guess could drop the guard.
 
-Tested on macOS and Linux, 2026-12-11 to 2026-12-12, with Codex CLI 0.170
-to 0.177 and Antigravity CLI 1.5.28 to 1.5.30.
+Read-only limits tested on macOS and Linux with Codex CLI 0.170 to 0.177 and
+Antigravity CLI 1.5.28 to 1.5.30 (2026-12-12). Starting in an empty folder
+tested on Linux with 0.179 and 1.6.1 (2026-12-22).
 
 ## Codex
 
@@ -25,6 +29,7 @@ codex exec -s read-only -c approval_policy=never --ephemeral --skip-git-repo-che
   `~/.codex/config.toml`, Codex approved its own escalation and wrote files.
   `approval_policy=never` turns escalation off.
 - Without `</dev/null` it waits for input.
+- It can run read-only commands on the project, such as `git -C <project-dir> diff`.
 - Give `-o` an absolute path without `..`, or it exits 0 with no report.
 - It has no time limit of its own. macOS has no `timeout` command, so there
   stop a run that goes past its limit.

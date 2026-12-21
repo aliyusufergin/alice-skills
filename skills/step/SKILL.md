@@ -167,9 +167,6 @@ Don't put that back through the brief. Give it only:
   - How could it realistically lose or corrupt what the user entrusts to it?
   - Where has it grown beyond the spec's scale?
 
-If `checker` isn't available or fails twice, use another subagent and tell
-the user it also saw the knowledge file.
-
 Fix problems in these three areas. Prefer fixes that shrink the work.
 Report other findings and leave them unfixed.
 Repeat the check only after substantial fixes.

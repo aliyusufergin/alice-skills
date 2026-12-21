@@ -9,6 +9,7 @@ description: Turns a rough idea into a shared understanding of what the user
 Find out what the user wants to be true when the work is done.
 A list of decisions alone won't tell you their intent.
 
+If the work already has a spec in `.work/`, `/step` continues it.
 If the intent is already clear, go straight to "Next step".
 
 ## Restate the intent

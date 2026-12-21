@@ -20,10 +20,9 @@ If `.work/knowledge.md` is missing, create it. `step` describes what it holds
 (`${CLAUDE_SKILL_DIR}/../step/SKILL.md`).
 
 Every session should load it, so import it with `@.work/knowledge.md` in
-the project's `CLAUDE.md`. If the project has an `AGENTS.md` and no
-`CLAUDE.md`, put the import there instead. Claude Code reads `AGENTS.md`
-only while there is no `CLAUDE.md`, so adding one would silence it.
-With neither, create `CLAUDE.md`.
+the instruction file this session loaded, `CLAUDE.md` or `AGENTS.md`.
+Claude Code reads `AGENTS.md` only while there is no `CLAUDE.md`, so adding
+one beside it would silence it. If the project has neither, create `CLAUDE.md`.
 
 ## A public repository
 
