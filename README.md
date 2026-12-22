@@ -70,15 +70,17 @@ The plugin runs a small shell script (`hooks/compact.sh`) around each compaction
 
 ## Independent checks
 
-Before a spec is shown to you, at milestones, at risky steps, before anything hard to undo and at the end, the plugin's own `checker` agent looks at the work with fresh eyes. It starts without your `CLAUDE.md` or `AGENTS.md` and the knowledge file (`omitClaudeMd`), since what they say could fill a gap in the spec and hide it, and it gets only the spec, the changes, what you were told and how to run the work. It can run the tests and reproduce a fault. It has no edit tools and is told to leave the project as it found it, but it does have a shell, so Claude compares the project's Git state before and after. It can still open any file in the project; its instructions, not a barrier, keep it out of the rest of `.work/`. It needs Claude Code 2.1.271 or later; before that it also sees the knowledge file, as does the ordinary subagent Claude falls back to, and tells you about, when `checker` fails.
+The plugin's own `checker` agent looks at a spec before it is shown to you, and at the work when much will rest on a step, at milestones, before anything hard to undo and at the end. It starts without your `CLAUDE.md` or `AGENTS.md` and the knowledge file (`omitClaudeMd`), since what they say could fill a gap in the spec and hide it. It gets the spec, the changes, what you were told and how to run the work, and it can run the tests and reproduce a fault.
+
+It works on a temporary copy of a commit, so Claude can carry on meanwhile. It has a shell, so its instructions, not a barrier, keep it to that copy and out of the rest of `.work/`. It needs Claude Code 2.1.271 or later; before that it also sees the knowledge file, as does the ordinary subagent Claude falls back to, and tells you about, when `checker` fails.
 
 ## Other agents
 
-If Codex CLI (OpenAI) or Antigravity CLI (Google) is installed, Claude can also have it check the same work, since a different model misses different things, and for heavy reading that would use your Claude quota. This sends the project's code to that company. `start` asks you about each agent and records your answer in `.work/knowledge.md`; without a yes, none is used, and with one, it joins every check. They only read: Claude does the implementing. They start outside the project, so its instruction files and the knowledge file don't load by themselves. Antigravity cannot run anything. The commands, their limits and the versions they were tested with are in [`agents.md`](skills/delegate/references/agents.md).
+If Codex CLI (OpenAI) or Antigravity CLI (Google) is installed, Claude can also have it check the work at milestones, before anything hard to undo and at the end, since a different model misses different things, and do heavy reading that would use your Claude quota. This sends the project's code to that company. `start` asks you about each agent and records your answer in `.work/knowledge.md`; without a yes, none is used. They only read: Claude does the implementing. They start outside the project, so its instruction files and the knowledge file don't load by themselves. Antigravity cannot run anything. The commands, their limits and the versions they were tested with are in [`agents.md`](skills/delegate/references/agents.md).
 
 ## Recommended setting
 
-Add this to `~/.claude/settings.json` so that `step` can suggest compacting at the end of a step, once a session has used more than 150,000 tokens of context since it began or was last compacted:
+Add this to `~/.claude/settings.json` so that `step` can suggest compacting at a pause in the work, once a session has used more than 150,000 tokens of context since it began or was last compacted:
 
 ```json
 "totalTokensReminder": "countdown"

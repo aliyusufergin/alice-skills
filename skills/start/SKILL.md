@@ -8,65 +8,45 @@ description: Sets up a project once for multi-session work, in one round of
 ---
 
 Settle a project's one-time setup when multi-session work begins, so its
-questions don't interrupt the work later, where they are easily skipped.
-Work that fits one session needs none of it.
-
-Do only what is missing. Answers already recorded stand.
-Write the record in English.
+questions don't interrupt the work later. Do only what is missing.
+Answers already recorded stand until the user gives a new one.
 
 ## The knowledge file
 
-If `.work/knowledge.md` is missing, create it. `step` describes what it holds
-(`${CLAUDE_SKILL_DIR}/../step/SKILL.md`).
+If `.work/knowledge.md` is missing, create it in English. "The record" in
+`step` says what it holds (`${CLAUDE_SKILL_DIR}/../step/SKILL.md`).
 
-Every session should load it, so import it with `@.work/knowledge.md` in
-the instruction file this session loaded, `CLAUDE.md` or `AGENTS.md`.
-Claude Code reads `AGENTS.md` only while there is no `CLAUDE.md`, so adding
-one beside it would silence it. If the project has neither, create `CLAUDE.md`.
+Import it with `@.work/knowledge.md` in the instruction file this session
+loaded, `CLAUDE.md` or `AGENTS.md`, so every session has it. If there is
+neither, create `CLAUDE.md`. Don't add one beside an `AGENTS.md`: Claude Code
+would stop reading the `AGENTS.md`.
 
 ## A public repository
 
-`.work/` holds what the work learns, including facts about the user.
-A push to a public repository would publish it.
+`.work/` holds facts about the user and what the work learns, and a push to
+a public repository would publish it.
 
-In a Git project, ask whether the repository is or will be public,
-and if so, whether `.work/` should get a Git repository of its own for
-its history. Until they answer, commit nothing in `.work/` to it.
-If it is public, gitignore `.work/` before anything in it is committed.
-Create the separate repository only if the user agrees, with no remote.
+In a Git project, ask whether the repository is or will be public, and if so,
+whether `.work/` should get its own Git repository, without a remote, for its
+history. Commit nothing in `.work/` until they answer. If it is public,
+gitignore `.work/`. If `.work/` is already tracked there, offer
+`git rm -r --cached .work` and say that the history still holds it.
+
 Outside Git, record that there is no repository to ask about.
-
-If a public repository already tracks `.work/`, ignoring it is not enough.
-Offer to stop tracking it with `git rm -r --cached .work`, which keeps
-the files. Its history still holds it. Rewriting history is theirs
-to decide.
 
 ## Other companies' agents
 
 `${CLAUDE_SKILL_DIR}/../delegate/references/agents.md` lists the agents
-with tested commands. Ask about each one installed here (its command is on
-PATH) that has no recorded answer.
+with tested commands. For each one installed here without a recorded answer,
+ask whether it may check the work and read for Claude, without changing files.
+Name the company that would receive the code and propose a model.
 
-- Name the company that would receive the code.
-- Say what the agent would do: check the work and read for Claude,
-  without changing project files.
-- Propose one model per agent for checks, ranked as "Independent checks"
-  in `delegate` describes (`${CLAUDE_SKILL_DIR}/../delegate/SKILL.md`),
-  so the user can choose another.
-
-If none is installed, don't raise the subject. Record that none was,
-with the date, so later skills know the question was considered.
+If none is installed, record that with the date and don't raise the subject.
 
 ## One round
 
-Ask everything in one message, recommending an answer where you have one.
+Ask everything in one message, with a recommended answer to each, and wait
+before going on, since the work's first hand-off may depend on it.
 
-Record each answer, yes or no, in the knowledge file so later sessions
-needn't ask again. A new answer replaces the old one. For agents, include
-only those you asked about and the uses and models agreed on.
-
-Wait for the answers before going on with the work that brought you here.
-Its first hand-off may be one they decide.
-
-Speak to the user in their language throughout, including brief notes
-between tool calls.
+Record each yes or no in the knowledge file, for agents with the uses
+and models agreed. Record nothing about an agent you didn't ask about.

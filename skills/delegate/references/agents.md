@@ -5,8 +5,8 @@ Covered: Codex CLI from OpenAI (`codex`) and Antigravity CLI from Google
 
 Both need Claude Code's sandbox off for the call, since they write to their
 own folders in the home directory and reach their own servers.
-Start each in a new, empty temporary folder and give the project's full path
-in the brief. Started inside the project they load its instruction files, and
+Start each in a new, empty temporary folder and give the full path of the project,
+or of the copy to check, in the brief. `<project-dir>` below is that path. Started inside the project they load its instruction files, and
 through them possibly the knowledge file with its facts about the user.
 If a command refuses a flag, tell the user
 and leave that agent out. A guess could drop the guard.

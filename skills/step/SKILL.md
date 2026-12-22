@@ -4,185 +4,111 @@ description: Advances multi-session work through verified steps, keeping the
   next one ready. Use when continuing work that has a spec.
 ---
 
-Advance the spec's intent one verified step at a time.
-Leave enough on disk for a fresh agent to continue.
+Advance the spec's intent one verified step at a time, leaving enough on disk
+for a fresh agent to continue without this conversation.
 
-Without a spec, small tasks can go ahead directly.
-Larger work starts with `/spec`, which only the user can start.
+Without a spec, small tasks go ahead directly. Larger work starts with
+`/spec`, which only the user can start.
+
+## Who decides
+
+The user owns intent, commitments, "not doing" and "done means".
+When work conflicts with one of these, ask. A looser reading is a change too.
+Their changes of mind go through `/steer`.
+
+The rest is yours: route, assumptions, design and method. When one of them
+gets in the way of the intent, follow the intent and say so.
+Build small ideas that serve it and suggest large ones.
 
 ## The record
 
-Write the record in English. Commit it at each checkpoint in the project
-repository unless the project keeps it elsewhere. Record where secrets
-are kept, never the secrets themselves.
+In `.work/<name>/`, written in English:
 
-If Git ignores `.work/`, commit it only in its own repository, if it has one.
-Never force it into the project repository.
-
-### Work files in `.work/<name>/`
-
-- `spec.md`     What the user wants and what done means.
+- `spec.md`     What the user wants and what done means. No plans or status.
 - `next.md`     Handover, replaced every step.
-- `journal.md`  Current decisions and departures from the route, 1-2 lines each.
-- `done.md`     Finished route items at a glance, one line each.
+- `journal.md`  Decisions still in force and why, 1-2 lines each.
+- `done.md`     Finished route items, one line each.
 
-### Project knowledge
+Shared by all work in the project:
 
-Keep facts that other work in this project needs in `.work/knowledge.md`.
-These include domain terms, checks, traps and lasting facts about the user.
+- `.work/knowledge.md`  What other work here needs: domain terms, how to check
+  the work, traps, lasting facts about the user, permissions. Every session
+  loads it. Past 400 words (`wc -w`), move detail only some tasks need to files
+  under `.work/`, each with one line here saying when to read it. Checks, user
+  facts and permissions stay, since skills look for them here.
+- `.work/setup.md`      One line for each change outside the project files, such
+  as packages, services and settings, with how to undo it.
 
-Every session loads this file. Once it exceeds 400 words (`wc -w`), move
-details needed only for some tasks into separate files under `.work/`.
-
-- Give each file one line in `knowledge.md` with its name and when to read it,
-  not an `@` import, which would load it in every session.
-- Keep check methods and user facts, including permissions, in `knowledge.md`.
-  Skills look for them there.
-
-### Setup
-
-In `.work/setup.md`, keep one line for each change outside the project files
-on any machine, such as packages, services, containers, keys and settings.
-Say where it is and how to undo it. Remove the line when the change is gone.
-
-## Authority
-
-You own the route, assumptions and `next.md`. Revise them as you learn
-and report your decisions.
-
-The user owns intent, commitments, "not doing" and "done means".
-Handle their changes through `/steer`. Stop and ask if work conflicts
-with any of these. A looser reading counts as a change.
-
-Keep plans, findings and status in the journal, `next.md` or the work,
-not in the spec.
+Say where secrets are kept, never the secrets. If Git ignores `.work/`, commit
+it only to its own repository, if it has one.
 
 ## A step
 
-### 1. Orient
+1. **Orient.** Read the record and check the state it claims before building
+   on it. If the handover says the spec awaits approval, show the user the spec
+   and wait for their yes. If `knowledge.md` is missing, or has no answer on
+   whether the repository is public or on other companies' agents,
+   load `start` (`${CLAUDE_SKILL_DIR}/../start/SKILL.md`).
+2. **Choose** the smallest coherent step you can verify.
+3. **Do and verify.** Try the result as its user would. Before asking the user
+   to do or check something, try it with the access you have.
+   Remove what you set up and no longer need.
+4. **Hand over.** Move finished route items to `done.md`. Bring the record
+   up to the present state and overwrite `next.md`:
 
-Read the record and recent history. Check the current state in proportion
-to how much depends on it. Treat the handover as one agent's claims
-and proposal, not instructions.
+   ```markdown
+   ## Facts
+   What exists, its size against the spec's scale, how to verify it, what you
+   learned that the work doesn't show, and what you promised the user.
 
-If the handover says the spec awaits the user's approval, show them
-the spec and start no work until they approve it. Then remove that line.
+   ## Proposal
+   The next goal and why. Leave the how open.
+   ```
 
-If the work has a spec and `.work/knowledge.md` is missing, or records no answer on whether
-the repository is public or on other companies' agents, load `start`
-(`${CLAUDE_SKILL_DIR}/../start/SKILL.md`) before choosing.
+   Commit work and record together.
 
-### 2. Choose
+Then go on to the next step in this session, unless one of these applies.
 
-Choose the smallest coherent step you can verify.
-Journal why if you depart from the proposal.
+- An action is hard to reverse or reaches others. Each needs its own go-ahead.
+  Approval covers the version the user saw, not later ones. A standing
+  go-ahead in `knowledge.md` covers what it names.
+- A milestone in the spec is complete.
+- The work outgrows the spec's scale.
+- You need the user's answer or action.
 
-### 3. Do and verify
-
-Work at the spec's scale. Follow the checks in "done means" and try
-the result as its user would. Any defect you find in the work or what
-it rests on belongs to this step. "Independent check" says which of
-a reviewer's findings do.
-
-Before asking the user to do, check or decide something, try it yourself
-with the tools and access you have.
-
-Remove anything you set up that the work no longer uses, unless other work
-may depend on it.
-
-### 4. Hand over
-
-Move finished route items from the spec to `done.md`.
-Keep the journal, assumptions, knowledge file and files it points to
-current. Describe the present state. Only the journal says what changed and why.
-
-Overwrite `next.md` with this handover.
-
-```markdown
-## Facts
-Describe what exists, how its size compares with the spec's scale
-and how to verify it. Include what you learned that the work doesn't
-show and anything you told the user you would do.
-
-## Proposal
-The next goal and why. Leave the how open.
-```
-
-Then commit work and record together as a checkpoint you can return to.
-
-## Continue or stop
-
-Continue without asking unless one of these applies.
-
-- Work conflicts with intent or a commitment.
-- An action is hard to reverse or reaches others. Each needs its own
-  go-ahead. Approval covers only what the user saw, excluding later
-  versions and deferred runs. A standing go-ahead the user recorded
-  in `.work/knowledge.md` covers what it names.
-- A milestone named in the spec is complete.
-- Work outgrows the spec's scale.
-- A step needs the user's answer or action.
-
-### When you stop
-
-The user should not have to ask what is left. End the report with
-what is done, what remains before the work is finished, and what you
-need from them, or that you need nothing. Say what you couldn't verify.
-
-### Session continuity
-
-The route's next step is the same work, so stay in this session.
-Suggest a fresh one only when the user turns to work needing its own spec.
-
-After compaction, reread the record. Take anything newer from the summary.
-
-When you need only conclusions from material that would fill the session,
-hand the work to a subagent. Load `delegate` before any hand-off.
-
-### When to suggest `/compact`
-
-If the session shows how many tokens remain, compare that count with
-the count at session start or the last compaction. If it has dropped by
-more than 150,000, suggest `/compact` at step end, at most once per step.
-Afterwards the user can just say to continue.
-
-Without a visible count, never suggest it. The count never changes
-the size of a step.
+When you stop, say what is done, what remains before the work is finished,
+what you couldn't verify, and what you need from the user, if anything.
 
 ## Independent check
 
-At each milestone, at the end and at any step you judge risky, have
-the work checked by the plugin's `checker` agent. Do it before handover
-and before any action that's hard to reverse or reaches other people.
-Load `delegate` first. It says who else joins the check.
+Load `delegate`, which says how to run one.
 
-The checker starts without the project's instructions and knowledge file,
-since what they say about the work can fill gaps in the spec and hide them.
-Don't put that back through the brief. Give it only:
+- **Full check**, by everyone approved: at milestones, at the end, and before
+  an action that is hard to reverse or reaches others.
+- **Single check**, by `checker` alone: when much will rest on a step.
 
-- the path of the spec, the changes since the last check
-  and what the user was told exists;
-- how to run the work and its tests, and which live systems it may use, if any;
-- these three questions.
-  - Where does the work fall short of the spec or what the user was told exists?
-  - How could it realistically lose or corrupt what the user entrusts to it?
-  - Where has it grown beyond the spec's scale?
+Ask where the work falls short of the spec or of what the user was told,
+how it could realistically lose or corrupt what the user entrusts to it,
+and where it has outgrown the spec's scale.
 
-Fix problems in these three areas. Prefer fixes that shrink the work.
-Report other findings and leave them unfixed.
-Repeat the check only after substantial fixes.
+Fix now what the step's goal or the next step rests on, and prove each fix by
+replaying the finding. Other findings that hold go on the route.
+Check again only if the fixes changed the design the work rests on.
+Note in the journal which commit was checked, so the next check starts there.
 
-Once a check has returned its report, note in the journal which commit was
-current when it started. The next check covers everything after that commit.
+## `/compact`
+
+If the session shows how many tokens remain and more than 150,000 went since
+the start or the last compaction, bring the record up to date at the next pause,
+such as a step's end or a wait for a check, and suggest `/compact`.
+Afterwards the user can just say to continue.
+
+After a compaction, reread the record and take what is newer from the summary.
 
 ## Finish
 
-Verify every "done means" item. A known way to lose or corrupt what the user entrusts to the work
-keeps the work open.
+Verify every "done means" item. A known way to lose or corrupt what the user
+entrusts to the work keeps it open.
 
-Once done, remove `next.md`, commit that, and ask which items in
-`.work/setup.md` to keep. Undoing one can disrupt other work that depends on it.
-Mention any ideas in `.work/parked.md`.
-
-Speak to the user in their language throughout, including brief notes
-between tool calls.
+Then remove `next.md`, commit, ask which items in `.work/setup.md` to keep,
+and mention any ideas in `.work/parked.md`.
