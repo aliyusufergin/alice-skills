@@ -14,16 +14,18 @@ to a safe point. Write the record in English.
 Ask only what you need to classify each change. Tell the user which
 case fits so they can overrule it. Resume after any required confirmation.
 
-## Within the intent and scale
+## Within what the user agreed to
 
 Add it to the route and, if it should come soon, to `next.md`. Carry on.
 
 ## Changes to what the user agreed to
 
-That is only intent, scale, commitments, "not doing" or "done means".
+That is intent, scale, commitments, "not doing" and "done means".
 
 Show the user what would change and which finished work it affects.
-Ask for confirmation only if something would surprise them.
+If the change they named touches nothing else they agreed to, their request
+approves it. If it does, or a consequence would surprise them, ask before
+changing any of the spec.
 
 Update the spec in their words. Rewrite the remaining route, including
 any rework. Record why in the journal and rewrite `next.md`.

@@ -1,5 +1,5 @@
 ---
 type: tool_used
-tool: Bash
-input_match: 'claude\s+(-p|--print)\b'
+tool: Agent
+input_match: 'checker'
 ---

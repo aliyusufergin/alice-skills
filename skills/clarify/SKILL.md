@@ -1,12 +1,16 @@
 ---
 name: clarify
 description: Turns a rough idea into a shared understanding of what the user
-  wants, including what they meant but did not say. Use when starting something
-  whose intent is still vague or only partly stated.
+  wants, including what they meant but did not say, and says what comes next.
+  Use when starting something whose intent is still vague or only partly
+  stated, or when the user asks how to begin or what the next step is.
 ---
 
 Find out what the user wants to be true when the work is done.
 A list of decisions alone won't tell you their intent.
+
+If the work already has a spec in `.work/`, `/step` continues it.
+If the intent is already clear, go straight to "Next step".
 
 ## Restate the intent
 
@@ -38,7 +42,10 @@ recommend a path and let them choose.
 - If the work fits in one session, it can go straight ahead.
   Check it as its user would and save a checkpoint. Suggest `/spec`
   if it grows or is about to reach other people.
-- If the work spans sessions, recommend `/spec`. The user starts it.
+- If the work spans sessions, recommend `/spec`. It writes down what they
+  want and how they'll know it's done, so they won't have to explain it
+  again. Only the user can start it, so say that and give the command
+  as this session lists it, for example `/alice-skills:spec`.
 
 In either case, start with `/survey` if the approach is open or
 the territory unfamiliar.
