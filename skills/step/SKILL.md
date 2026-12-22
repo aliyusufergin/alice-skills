@@ -172,13 +172,16 @@ Fix problems in these three areas. Prefer fixes that shrink the work.
 Report other findings and leave them unfixed.
 Repeat the check only after substantial fixes.
 
+Note in the journal which commit was current when the check started, so the
+next check can cover everything after it, committed or not.
+
 ## Finish
 
 Verify every "done means" item. A known way to lose or corrupt what the user entrusts to the work
 keeps the work open.
 
-Once done, remove `next.md` and ask which items in `.work/setup.md` to keep.
-Undoing one can disrupt other work that depends on it.
+Once done, remove `next.md`, commit that, and ask which items in
+`.work/setup.md` to keep. Undoing one can disrupt other work that depends on it.
 Mention any ideas in `.work/parked.md`.
 
 Speak to the user in their language throughout, including brief notes

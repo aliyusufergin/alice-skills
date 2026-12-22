@@ -78,7 +78,7 @@ If Codex CLI (OpenAI) or Antigravity CLI (Google) is installed, Claude can also 
 
 ## Recommended setting
 
-Add this to `~/.claude/settings.json` so that `step` can suggest compacting at the end of a step, once a session has used 150,000 tokens of context since it began or was last compacted:
+Add this to `~/.claude/settings.json` so that `step` can suggest compacting at the end of a step, once a session has used more than 150,000 tokens of context since it began or was last compacted:
 
 ```json
 "totalTokensReminder": "countdown"
