@@ -57,7 +57,6 @@ Guesses an agent might get wrong without noticing. Revise with evidence.
 ## Route
 A broad outline of remaining work in rough order, with unknowns explicit.
 Mark the few points the user would want to review with MILESTONE.
-Move finished items to `done.md` and findings to the journal or knowledge file.
 ```
 
 ## The record
