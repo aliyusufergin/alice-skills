@@ -23,8 +23,9 @@ Add it to the route and, if it should come soon, to `next.md`. Carry on.
 That is intent, scale, commitments, "not doing" and "done means".
 
 Show the user what would change and which finished work it affects.
-Their request approves the change they named. Ask before changing anything
-else they agreed to, or if a consequence would surprise them.
+If the change they named touches nothing else they agreed to, their request
+approves it. If it does, or a consequence would surprise them, ask before
+changing any of the spec.
 
 Update the spec in their words. Rewrite the remaining route, including
 any rework. Record why in the journal and rewrite `next.md`.
