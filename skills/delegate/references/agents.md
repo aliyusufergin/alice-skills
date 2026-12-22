@@ -11,9 +11,13 @@ through them possibly the knowledge file with its facts about the user.
 If a command refuses a flag, tell the user
 and leave that agent out. A guess could drop the guard.
 
+Write the brief to a file in that folder and pass it as shown. Typed between
+double quotes, backticks and `$(...)` in a diff would run as commands,
+outside the sandbox.
+
 Read-only limits tested on macOS and Linux with Codex CLI 0.170 to 0.177 and
-Antigravity CLI 1.5.28 to 1.5.30 (2026-12-12). Starting in an empty folder
-tested on Linux with 0.179 and 1.6.1 (2026-12-22).
+Antigravity CLI 1.5.28 to 1.5.30 (2026-12-12), and on Linux, started in
+an empty folder, with 0.179 and 1.6.1 (2026-12-22).
 
 ## Codex
 
@@ -22,7 +26,7 @@ The descriptions say which is most capable; the order does not.
 
 ```sh
 codex exec -s read-only -c approval_policy=never --ephemeral --skip-git-repo-check \
-  -m <model> -c model_reasoning_effort=<effort> -o <report-file> "<brief>" </dev/null
+  -m <model> -c model_reasoning_effort=<effort> -o <report-file> "$(cat <brief-file>)" </dev/null
 ```
 
 - `-s read-only` alone is not enough. With automatic review in
@@ -39,7 +43,7 @@ codex exec -s read-only -c approval_policy=never --ephemeral --skip-git-repo-che
 Models: `agy models`. It gives no descriptions; the effort is part of the id.
 
 ```sh
-agy -p "<brief>" --model <model> --print-timeout 1200s \
+agy -p "$(cat <brief-file>)" --model <model> --print-timeout 1200s \
   --settings '{"permissions":{"allow":["read_file(<project-dir>)"],"deny":["write_file(*)","command(*)"]}}' </dev/null
 ```
 

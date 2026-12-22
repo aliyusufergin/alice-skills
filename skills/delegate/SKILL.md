@@ -49,9 +49,10 @@ Run each call in the background with a time limit.
 This covers any reviewer and every other company's agent, for checks and
 reading alike. Their limits can fail or change between releases.
 
-Write nothing yourself while it runs. Compare `git status -uall` and
-`git diff` before and after. This misses changes to ignored files, and
-without Git compare a file listing instead.
+Write nothing yourself while it runs. Before and after, compare
+`git status -uall`, `git diff HEAD` and checksums of the untracked files,
+which Git lists only by name. This misses changes to ignored files.
+Without Git, compare checksums of the project's files.
 
 If the project changed, find out who changed it, since the user may have
 been editing. Leave the user's edits alone. If it was the agent, stop it,
@@ -71,8 +72,9 @@ it also saw the knowledge file.
 Give all the same questions and facts. Tell the other agents also to open
 nothing in `.work/` but the spec, as `checker` already knows.
 
-Use high effort. If the user named a model in the knowledge file, use it.
-Otherwise choose the strongest model currently installed.
+Use high effort. `checker` runs on this session's model. For another
+company's agent, use the model the user named in the knowledge file,
+or else the strongest one currently installed.
 Rank models by the agent's descriptions, ignoring list order.
 If descriptions are missing, use the names and tell the user you're guessing.
 

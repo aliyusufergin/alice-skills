@@ -68,7 +68,7 @@ and proposal, not instructions.
 If the handover says the spec awaits the user's approval, show them
 the spec and start no work until they approve it. Then remove that line.
 
-If `.work/knowledge.md` is missing, or records no answer on whether
+If the work has a spec and `.work/knowledge.md` is missing, or records no answer on whether
 the repository is public or on other companies' agents, load `start`
 (`${CLAUDE_SKILL_DIR}/../start/SKILL.md`) before choosing.
 
@@ -80,8 +80,9 @@ Journal why if you depart from the proposal.
 ### 3. Do and verify
 
 Work at the spec's scale. Follow the checks in "done means" and try
-the result as its user would. Any defect in the work or what it rests
-on belongs to this step.
+the result as its user would. Any defect you find in the work or what
+it rests on belongs to this step. "Independent check" says which of
+a reviewer's findings do.
 
 Before asking the user to do, check or decide something, try it yourself
 with the tools and access you have.
@@ -93,7 +94,7 @@ may depend on it.
 
 Move finished route items from the spec to `done.md`.
 Keep the journal, assumptions, knowledge file and files it points to
-current. Describe the present state without chronicling changes.
+current. Describe the present state. Only the journal says what changed and why.
 
 Overwrite `next.md` with this handover.
 
