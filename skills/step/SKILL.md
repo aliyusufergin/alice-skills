@@ -172,8 +172,8 @@ Fix problems in these three areas. Prefer fixes that shrink the work.
 Report other findings and leave them unfixed.
 Repeat the check only after substantial fixes.
 
-Note in the journal which commit was current when the check started, so the
-next check can cover everything after it, committed or not.
+Once a check has returned its report, note in the journal which commit was
+current when it started. The next check covers everything after that commit.
 
 ## Finish
 
