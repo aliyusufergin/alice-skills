@@ -45,7 +45,8 @@ it only to its own repository, if it has one.
 ## A step
 
 1. **Orient.** Read the record and check the state it claims before building
-   on it. If the handover says the spec awaits approval, show the user the spec
+   on it. After a compaction, reread it and take what is newer from the summary.
+   If the handover says the spec awaits approval, show the user the spec
    and wait for their yes. If `knowledge.md` is missing, or has no answer on
    whether the repository is public or on other companies' agents,
    load `start` (`${CLAUDE_SKILL_DIR}/../start/SKILL.md`).
@@ -95,14 +96,6 @@ Fix now what the step's goal or the next step rests on, and prove each fix by
 replaying the finding. Other findings that hold go on the route.
 Check again only if the fixes changed the design the work rests on.
 Note in the journal which commit was checked, so the next check starts there.
-
-## `/compact`
-
-If the session shows how many tokens remain and more than 150,000 went since
-the start or the last compaction, bring the record up to date at the next pause,
-such as a step's end or a wait for a check, and suggest `/compact`.
-
-After a compaction, reread the record and take what is newer from the summary.
 
 ## Finish
 
