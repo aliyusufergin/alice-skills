@@ -52,8 +52,8 @@ A design idea is an assumption unless the user insists on it.
 If a commitment depends on a word like "certain" or "safe", say what it covers.
 
 Write the first `next.md` beside it, in the `/step` handover format, proposing
-the first goal. Say under Facts that the spec awaits its check and the user's approval,
-so a later session asks before starting.
+the first goal. Say under Facts that the spec awaits its check and the user's
+approval, so a later session asks before starting.
 
 ## Check and approval
 
@@ -64,5 +64,4 @@ hands without serving the intent. Resolve what matters and ask the user
 about decisions they own.
 
 Show the user the whole spec in their language, since they approve every line
-of it. Once they do, remove that line from `next.md`
-and point them to `/step`.
+of it. Once they do, remove that line from `next.md` and point them to `/step`.
