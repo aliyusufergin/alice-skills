@@ -6,77 +6,62 @@ description: Writes the smallest spec that lets a fresh agent do the intended
   no spec yet.
 ---
 
-Capture what must stay true and what done means. Leave the approach
-to the agents doing the work, who will know more by then.
-
-## Before writing
+Capture what the user wants, why, and how they will know it is done.
+The agents doing the work will know more by then, so leave the approach to
+them, and room for better ideas than today's.
 
 Load `start` (`${CLAUDE_SKILL_DIR}/../start/SKILL.md`) first.
-It does only the project's setup still missing.
 
-Use the conversation, any `survey.md` and `.work/knowledge.md`.
-Settle open decisions. Ask only questions that pass the test in
-`clarify` (`${CLAUDE_SKILL_DIR}/../clarify/SKILL.md`).
+Work from the conversation, any `survey.md` and `.work/knowledge.md`.
+Ask only what passes the test in `clarify`
+(`${CLAUDE_SKILL_DIR}/../clarify/SKILL.md`).
 
-Keep commitments few. Make a commitment only when the user insists
-or a mistake would be costly to undo. Other decisions are assumptions
-that later work may overturn.
+## The spec
 
-If a commitment depends on a word like "certain" or "safe", show
-the user what you understand it to cover.
-
-Describe outcomes. Name parts of the work only when something outside
-it depends on them. Leave other details to the agents doing the work.
-
-Cut a line if removing it would neither mislead a fresh agent
-nor cost the user something they care about.
-
-## Spec template
+Write it in English at `.work/<name>/spec.md`. Cut a line if removing it would
+neither mislead a fresh agent nor cost the user something they care about.
 
 ```markdown
 # <Name of the work>
 
 ## Intent
 Outcome, audience, purpose and scale, close to how the user put it.
+This leads: where an assumption or the route gets in its way, follow it.
 
 ## Commitments
-What must stay true. Changes require user approval.
+What the user insists on, or what would be costly to undo. Few. Say what
+is wanted and why rather than what is forbidden, so an agent can judge
+the cases the line doesn't name. Changes require the user's approval.
 
 ## Not doing
+What the user wants later, apart from what they don't want at all.
 
 ## Done means
-List a few checks the user would make. Go beyond checking what the work
-produced and verify that it serves its purpose.
-
-For each check, say how to perform it and what to observe, not judge.
-Use the method in the knowledge file when it gives one.
+A few checks the user would make that show the intent was met, each with
+how to do it and what to observe.
 
 ## Assumptions
 Guesses an agent might get wrong without noticing. Revise with evidence.
 
 ## Route
-A broad outline of remaining work in rough order, with unknowns explicit.
+Remaining work in rough order, with unknowns explicit.
 Mark the few points the user would want to review with MILESTONE.
 ```
 
-## The record
+A design idea is an assumption unless the user insists on it.
+If a commitment depends on a word like "certain" or "safe", say what it covers.
 
-Write the record in English. Save the spec at `.work/<name>/spec.md` and
-the first `next.md` beside it, in the `/step` handover format.
-Propose the first goal there. Until the user approves the spec, say under
-Facts that it awaits their approval, so a later session asks before starting.
+Write the first `next.md` beside it, in the `/step` handover format, proposing
+the first goal. Say under Facts that the spec awaits its check and the user's
+approval, so a later session asks before starting.
 
-## Check the spec
+## Check and approval
 
-Load `delegate`, then have the plugin's `checker` agent read the spec,
-given only its path. Ask for contradictions and for places where two agents
-could produce results the user would see as different.
+Load `delegate`, then have the `checker` agent read the spec, given only its
+path. Ask for contradictions, for places where two agents could produce
+results the user would see as different, and for lines that tie an agent's
+hands without serving the intent. Resolve what matters and ask the user
+about decisions they own.
 
-Resolve those gaps briefly. Ask the user about decisions they own.
-Leave differences they wouldn't care about open.
-
-Show the spec to the user. Once they approve it, remove the line about
-approval from `next.md` and point them to `/step`.
-
-Speak to the user in their language throughout, including brief notes
-between tool calls.
+Show the user the whole spec in their language, since they approve every line
+of it. Once they do, remove that line from `next.md` and point them to `/step`.
