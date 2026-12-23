@@ -78,16 +78,6 @@ It works on a temporary copy of a commit, so Claude can carry on meanwhile. It h
 
 If Codex CLI (OpenAI) or Antigravity CLI (Google) is installed, Claude can also have it check the work at milestones, before anything hard to undo or that reaches others, and at the end, since a different model misses different things, and do heavy reading that would use your Claude quota. This sends the project's code to that company. `start` asks you about each agent and records your answer in `.work/knowledge.md`; without a yes, none is used. They only read: Claude does the implementing. They start outside the project, so its instruction files and the knowledge file don't load by themselves. Antigravity cannot run anything. The commands, their limits and the versions they were tested with are in [`agents.md`](skills/delegate/references/agents.md).
 
-## Recommended setting
-
-Add this to `~/.claude/settings.json` so that `step` can suggest compacting at a pause in the work, once a session has used more than 150,000 tokens of context since it began or was last compacted:
-
-```json
-"totalTokensReminder": "countdown"
-```
-
-It shows the agent how many tokens are left in the context window. The setting is undocumented and may change; without it, `step` simply never suggests compacting.
-
 ## Evals
 
 `evals/` holds scenarios for `claude plugin eval`, each run with and without the plugin:
