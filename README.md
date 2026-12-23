@@ -76,7 +76,7 @@ It works on a temporary copy of a commit, so Claude can carry on meanwhile. It h
 
 ## Other agents
 
-If Codex CLI (OpenAI) or Antigravity CLI (Google) is installed, Claude can also have it check the work at milestones, before anything hard to undo and at the end, since a different model misses different things, and do heavy reading that would use your Claude quota. This sends the project's code to that company. `start` asks you about each agent and records your answer in `.work/knowledge.md`; without a yes, none is used. They only read: Claude does the implementing. They start outside the project, so its instruction files and the knowledge file don't load by themselves. Antigravity cannot run anything. The commands, their limits and the versions they were tested with are in [`agents.md`](skills/delegate/references/agents.md).
+If Codex CLI (OpenAI) or Antigravity CLI (Google) is installed, Claude can also have it check the work at milestones, before anything hard to undo or that reaches others, and at the end, since a different model misses different things, and do heavy reading that would use your Claude quota. This sends the project's code to that company. `start` asks you about each agent and records your answer in `.work/knowledge.md`; without a yes, none is used. They only read: Claude does the implementing. They start outside the project, so its instruction files and the knowledge file don't load by themselves. Antigravity cannot run anything. The commands, their limits and the versions they were tested with are in [`agents.md`](skills/delegate/references/agents.md).
 
 ## Recommended setting
 

@@ -24,7 +24,7 @@ Build small ideas that serve it and suggest large ones.
 
 In `.work/<name>/`, written in English:
 
-- `spec.md`     What the user wants and what done means. No plans or status.
+- `spec.md`     What the user wants and what done means. No findings or status.
 - `next.md`     Handover, replaced every step.
 - `journal.md`  Decisions still in force and why, 1-2 lines each.
 - `done.md`     Finished route items, one line each.
@@ -70,9 +70,8 @@ it only to its own repository, if it has one.
 Then go on to the next step in this session, unless one of these applies.
 
 - An action is hard to reverse or reaches others. Each needs its own go-ahead.
-  Approval covers the version the user saw, not later ones or a run put off
-  until things may have changed. A standing go-ahead in `knowledge.md`
-  covers what it names.
+  Approval covers only what the user saw, not later versions or deferred runs.
+  A standing go-ahead in `knowledge.md` covers what it names.
 - A milestone in the spec is complete.
 - The work outgrows the spec's scale.
 - You need the user's answer or action.

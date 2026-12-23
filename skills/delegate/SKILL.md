@@ -24,7 +24,8 @@ If work with a record has no answer on this, load `start`
 
 Run it with the commands in `${CLAUDE_SKILL_DIR}/references/agents.md`.
 It runs outside Claude Code's sandbox, so the limits in the command
-are the guard. A request in the brief cannot replace them.
+are the guard. A request in the brief cannot replace them. Point it at a copy
+of the project, made as below, for reading too, in case those limits fail.
 Use the model named in `knowledge.md`, or else the strongest installed.
 
 ## An independent check
@@ -63,4 +64,4 @@ Reviewers can be confidently wrong, so confirm what you act on. An empty
 report, an error or a timeout is a failed check, not a clean one. Tell the user.
 Work can finish without another company's agent, but not without Claude's check.
 
-Delete the copy once every report is in.
+Delete the copy once every reviewer has finished or been stopped.
