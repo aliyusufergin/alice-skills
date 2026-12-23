@@ -52,7 +52,7 @@ it only to its own repository, if it has one.
 2. **Choose** the smallest coherent step you can verify.
 3. **Do and verify.** Try the result as its user would. Before asking the user
    to do or check something, try it with the access you have.
-   Remove what you set up and no longer need.
+   Remove what you set up and no longer need, unless other work may use it.
 4. **Hand over.** Move finished route items to `done.md`. Bring the record
    up to the present state and overwrite `next.md`:
 
@@ -70,8 +70,9 @@ it only to its own repository, if it has one.
 Then go on to the next step in this session, unless one of these applies.
 
 - An action is hard to reverse or reaches others. Each needs its own go-ahead.
-  Approval covers the version the user saw, not later ones. A standing
-  go-ahead in `knowledge.md` covers what it names.
+  Approval covers the version the user saw, not later ones or a run put off
+  until things may have changed. A standing go-ahead in `knowledge.md`
+  covers what it names.
 - A milestone in the spec is complete.
 - The work outgrows the spec's scale.
 - You need the user's answer or action.
@@ -101,7 +102,6 @@ Note in the journal which commit was checked, so the next check starts there.
 If the session shows how many tokens remain and more than 150,000 went since
 the start or the last compaction, bring the record up to date at the next pause,
 such as a step's end or a wait for a check, and suggest `/compact`.
-Afterwards the user can just say to continue.
 
 After a compaction, reread the record and take what is newer from the summary.
 

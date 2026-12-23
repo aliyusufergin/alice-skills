@@ -10,8 +10,7 @@ Capture what the user wants, why, and how they will know it is done.
 The agents doing the work will know more by then, so leave the approach to
 them, and room for better ideas than today's.
 
-Load `start` (`${CLAUDE_SKILL_DIR}/../start/SKILL.md`) first. It does only
-the project's setup still missing.
+Load `start` (`${CLAUDE_SKILL_DIR}/../start/SKILL.md`) first.
 
 Work from the conversation, any `survey.md` and `.work/knowledge.md`.
 Ask only what passes the test in `clarify`
