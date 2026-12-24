@@ -32,7 +32,10 @@ history. Commit nothing in `.work/` until they answer. If it is public,
 gitignore `.work/`. If `.work/` is already tracked there, offer
 `git rm -r --cached .work` and say that the history still holds it.
 
-Outside Git, record that there is no repository to ask about.
+Outside Git, if the work will produce code, offer a local repository, since
+without history a bad change can't be undone, and ask the question above with
+it. Otherwise, or if they decline, record that there is no repository to ask
+about.
 
 ## Other companies' agents
 

@@ -50,7 +50,8 @@ at, what the user was told exists and has decided, how to run the work and its
 tests, which live systems they may touch, if any, and the questions.
 Leave your own view of the work out.
 
-Run every reviewer at high effort. Claude's is the plugin's `checker` agent.
+Run every reviewer at high effort. Claude's is the plugin's `checker` agent,
+which is already set to it.
 If it fails twice, use another subagent with the limits in
 `${CLAUDE_SKILL_DIR}/../../agents/checker.md` and tell the user it also saw
 the knowledge file.

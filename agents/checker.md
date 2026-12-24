@@ -4,6 +4,7 @@ description: Checks a spec or finished work with fresh eyes, without the
   project's instructions or knowledge file. Use when `step` or `spec` asks for
   an independent check, with a brief that stands on its own.
 tools: Read, Grep, Glob, Bash
+effort: high
 omitClaudeMd: true
 ---
 

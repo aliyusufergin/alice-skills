@@ -21,6 +21,10 @@ Then ask what a domain expert would add.
 
 ## Weigh the evidence
 
+Look for finished products that already do what the user wants, recent ones
+included, and for people who tried to build it and how it went for them, even
+when the tools at hand seem to cover it.
+
 Look beyond exact matches: existing tools, solutions that carry over from
 related problems, known failures, the makers' current guidance, and how skilled
 practitioners structure similar work.
