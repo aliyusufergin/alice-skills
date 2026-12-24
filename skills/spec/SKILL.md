@@ -64,4 +64,6 @@ hands without serving the intent. Resolve what matters and ask the user
 about decisions they own.
 
 Show the user the whole spec in their language, since they approve every line
-of it. Once they do, remove that line from `next.md` and point them to `/step`.
+of it. Where a commitment adds much work or complexity, say what it costs and
+what would happen without it. Once they approve, remove the line about
+awaiting approval from `next.md` and point them to `/step`.
