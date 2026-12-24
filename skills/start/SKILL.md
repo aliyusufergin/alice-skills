@@ -34,8 +34,8 @@ gitignore `.work/`. If `.work/` is already tracked there, offer
 
 Outside Git, if the work will produce code, offer a local repository, since
 without history a bad change can't be undone, and ask the question above with
-it. Otherwise, or if they decline, record that there is no repository to ask
-about.
+it. If they decline, record that. If no code is planned, record that there is
+no repository yet, to be offered once there is code.
 
 ## Other companies' agents
 
