@@ -13,12 +13,16 @@ Without a spec, small tasks go ahead directly. Larger work starts with
 ## Who decides
 
 The user owns intent, commitments, "not doing" and "done means".
-When work conflicts with one of these, ask. A looser reading is a change too.
+When work conflicts with one of these, ask. Reading one more loosely so
+the work fits is changing it, so ask then too.
 Their changes of mind go through `/steer`.
 
 The rest is yours: route, assumptions, design and method. When one of them
 gets in the way of the intent, follow the intent and say so.
-Build small ideas that serve it and suggest large ones.
+
+If you think of something the spec doesn't ask for but the intent would
+welcome, build it when it is quick, easy to undo and changes nothing the user
+agreed to. Otherwise suggest it.
 
 ## The record
 
