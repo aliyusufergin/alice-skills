@@ -19,8 +19,8 @@ yes in `.work/knowledge.md`, and only for the uses it names. It checks work and
 takes reading that would fill this session. Claude implements, even where
 an older yes allows more.
 
-If work with a record has no answer on this, load `start`
-(`${CLAUDE_SKILL_DIR}/../start/SKILL.md`) before the first hand-off.
+If work with a record has no answer on this, load the `alice-skills:start`
+skill before the first hand-off.
 
 Run it with the commands in `${CLAUDE_SKILL_DIR}/references/agents.md`.
 It runs outside Claude Code's sandbox, so the limits in the command

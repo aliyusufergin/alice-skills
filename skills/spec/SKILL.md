@@ -10,7 +10,7 @@ Capture what the user wants, why, and how they will know it is done.
 The agents doing the work will know more by then, so leave the approach to
 them, and room for better ideas than today's.
 
-Load `start` (`${CLAUDE_SKILL_DIR}/../start/SKILL.md`) first.
+Load the `alice-skills:start` skill first.
 
 Work from the conversation, any `survey.md` and `.work/knowledge.md`.
 Ask only what passes the test in `clarify`
@@ -57,11 +57,11 @@ approval, so a later session asks before starting.
 
 ## Check and approval
 
-Load `delegate`, then have the `checker` agent read the spec, given only its
-path. Ask for contradictions, for places where two agents could produce
-results the user would see as different, and for lines that tie an agent's
-hands without serving the intent. Resolve what matters and ask the user
-about decisions they own.
+Load the `alice-skills:delegate` skill, then have the `checker` agent read
+the spec, given only its path. Ask for contradictions, for places where two
+agents could produce results the user would see as different, and for lines
+that tie an agent's hands without serving the intent. Resolve what matters
+and ask the user about decisions they own.
 
 Show the user the whole spec in their language, since they approve every line
 of it. Where a commitment adds much work or complexity, say what it costs and
