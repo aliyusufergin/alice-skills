@@ -30,34 +30,35 @@ Use the model named in `knowledge.md`, or else the strongest installed.
 
 ## An independent check
 
-Commit the work, then give the reviewers a copy of that commit, so you can
-keep working while they read and run it:
+Reviewers get a copy of a commit, so you can keep working while they read
+and run it. To check a spec before any work exists, its path is enough.
 
-```sh
-git clone -q <project> <copy> && git -C <copy> remote remove origin
-```
+1. **Make the copy.** Commit the work, then clone it into a new folder on
+   disk. Without Git, copy the project's files.
 
-Put the copy in a new folder on disk. Without Git, copy the project's files.
-Of `.work/`, the copy holds only the spec: delete the rest, or copy the spec in
-if Git ignores `.work/`. The rest tells what the authors believe, which would
-hide the gaps the check is for, and holds facts about the user. A clone's
-history may still have it, so point reviewers at diffs that leave it out
-(`-- . ':!.work'`) and tell them not to open it there.
-To check a spec before any work exists, its path is enough.
+   ```sh
+   git clone -q <project> <copy> && git -C <copy> remote remove origin
+   ```
 
-Brief all reviewers alike: the copy, the spec's path in it, the changes to look
-at, what the user was told exists and has decided, how to run the work and its
-tests, which live systems they may touch, if any, and the questions.
-Leave your own view of the work out.
-
-Run every reviewer at high effort. Claude's is the plugin's `checker` agent,
-which is already set to it.
-If it fails twice, use another subagent with the limits in
-`${CLAUDE_SKILL_DIR}/../../agents/checker.md` and tell the user it also saw
-the knowledge file.
-
-Run them in the background with a time limit. Meanwhile do work that does not
-rest on the result, and nothing that is hard to reverse.
+2. **Keep only the spec in its `.work/`.** The rest tells what the authors
+   believe, which would hide the gaps the check is for, and holds facts about
+   the user. Delete the rest, or copy the spec in if Git ignores `.work/`.
+   A clone's history may still have it, so point reviewers at diffs that leave
+   it out (`-- . ':!.work'`) and tell them not to open it there.
+3. **Brief all reviewers alike,** and leave your own view of the work out.
+   Give them:
+   - the copy, the spec's path in it and the changes to look at
+   - what the user was told exists and has decided
+   - how to run the work and its tests
+   - which live systems they may touch, if any
+   - the questions
+4. **Run them** at high effort, in the background, with a time limit.
+   Claude's reviewer is the plugin's `checker` agent, already set to high.
+   If it fails twice, use another subagent with the limits in
+   `${CLAUDE_SKILL_DIR}/../../agents/checker.md` and tell the user it also
+   saw the knowledge file.
+5. **Meanwhile,** do work that does not rest on the result, and nothing that
+   is hard to reverse.
 
 ## Results
 
