@@ -13,7 +13,7 @@ them, and room for better ideas than today's.
 Load the `alice-skills:start` skill first.
 
 Work from the conversation, any `survey.md` and `.work/knowledge.md`.
-Ask only what passes the test in `clarify`
+Ask only what passes the test under "Ask only what matters" in `clarify`
 (`${CLAUDE_SKILL_DIR}/../clarify/SKILL.md`).
 
 ## The spec
