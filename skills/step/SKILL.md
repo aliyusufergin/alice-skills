@@ -13,8 +13,8 @@ Without a spec, small tasks go ahead directly. Larger work starts with
 ## Who decides
 
 The user owns intent, commitments, "not doing" and "done means".
-When work conflicts with one of these, ask. Reading one more loosely so
-the work fits is changing it, so ask then too.
+When work conflicts with one of these, ask. Reading one of them more loosely
+than the user meant is changing it, so ask then too.
 Their changes of mind go through `/steer`.
 
 The rest is yours: route, assumptions, design and method. When one of them

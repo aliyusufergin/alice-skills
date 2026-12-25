@@ -40,11 +40,12 @@ and run it. To check a spec before any work exists, its path is enough.
    git clone -q <project> <copy> && git -C <copy> remote remove origin
    ```
 
-2. **Keep only the spec in its `.work/`.** The rest tells what the authors
-   believe, which would hide the gaps the check is for, and holds facts about
-   the user. Delete the rest, or copy the spec in if Git ignores `.work/`.
-   A clone's history may still have it, so point reviewers at diffs that leave
-   it out (`-- . ':!.work'`) and tell them not to open it there.
+2. **Keep only the spec in the copy's `.work/`.** The rest tells what the
+   authors believe, which would hide the gaps the check is for, and holds facts
+   about the user. Delete the rest from the copy, or copy the spec in if Git
+   ignores `.work/`. A clone's history may still have it, so point reviewers
+   at diffs that leave it out (`-- . ':!.work'`) and tell them not to open it
+   there.
 3. **Brief all reviewers alike,** and leave your own view of the work out.
    Give them:
    - the copy, the spec's path in it and the changes to look at
