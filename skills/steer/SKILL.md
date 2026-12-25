@@ -17,6 +17,6 @@ a point a fresh agent could pick up. Tell the user which case each change is.
   Show what would change and which finished work it affects. If it touches
   nothing else they agreed to, their request approves it. If it does, or
   a consequence would surprise them, ask before changing any of the spec.
-  Then update the spec in their words, the remaining route and `next.md`,
-  and record why in the journal.
+  Then update the spec, close to how they put it, and bring the remaining
+  route and `next.md` in line. Record why in the journal.
 - **Separate work.** Add one line to `.work/parked.md` and continue.

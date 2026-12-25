@@ -9,9 +9,8 @@ description: Surveys how others have solved this problem and its neighbours
 Find out what could change the plan, starting with whether anything needs
 making at all.
 
-If the work spans sessions, load `start`
-(`${CLAUDE_SKILL_DIR}/../start/SKILL.md`) before reading. Its answers decide
-who may do the reading.
+If the work spans sessions, load the `alice-skills:start` skill before reading.
+Its answers decide who may do the reading.
 
 ## Frame the questions
 
@@ -33,7 +32,8 @@ Prefer current primary sources and note their dates. Verify what you remember,
 and separate what sources show from what you infer.
 
 If the reading would fill this session, hand it out with the questions
-it should answer. Load `delegate` first. Check the claims you'll rely on.
+it should answer. Load the `alice-skills:delegate` skill first.
+Check the claims you'll rely on.
 
 Stop when more reading would no longer change your recommendation.
 

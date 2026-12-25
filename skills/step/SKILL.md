@@ -13,12 +13,16 @@ Without a spec, small tasks go ahead directly. Larger work starts with
 ## Who decides
 
 The user owns intent, commitments, "not doing" and "done means".
-When work conflicts with one of these, ask. A looser reading is a change too.
+When work conflicts with one of these, ask. Reading one of them more loosely
+than the user meant is changing it, so ask then too.
 Their changes of mind go through `/steer`.
 
 The rest is yours: route, assumptions, design and method. When one of them
 gets in the way of the intent, follow the intent and say so.
-Build small ideas that serve it and suggest large ones.
+
+If you think of something the spec doesn't ask for but the intent would
+welcome, build it when it is quick, easy to undo and changes nothing the user
+agreed to. Otherwise suggest it.
 
 ## The record
 
@@ -49,7 +53,7 @@ it only to its own repository, if it has one.
    If the handover says the spec awaits approval, show the user the spec
    and wait for their yes. If `knowledge.md` is missing, or has no answer on
    whether the repository is public or on other companies' agents,
-   load `start` (`${CLAUDE_SKILL_DIR}/../start/SKILL.md`).
+   load the `alice-skills:start` skill.
 2. **Choose** the smallest coherent step you can verify.
 3. **Do and verify.** Try the result as its user would. Before asking the user
    to do or check something, try it with the access you have.
@@ -82,7 +86,7 @@ what you couldn't verify, and what you need from the user, if anything.
 
 ## Independent check
 
-Load `delegate`, which says how to run one.
+Load the `alice-skills:delegate` skill, which says how to run one.
 
 - **Full check**, by everyone approved: at milestones, at the end, and before
   an action that is hard to reverse or reaches others.

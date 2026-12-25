@@ -23,8 +23,12 @@ than an open question is to answer.
 ## Ask only what matters
 
 Ask only if the answer changes what gets made and you can neither discover it
-nor cheaply reverse the decision later. Ask everything in one round,
-with a recommended answer to each. Decide the rest and state your assumptions.
+nor cheaply reverse the decision later. Decide the rest and state your
+assumptions.
+
+Ask in one round, with a recommended answer to each. Hold back a question that
+depends on another's answer. Ask again only for those, or if a reply raises
+a new question that passes the same test.
 
 ## Next step
 
