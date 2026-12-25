@@ -16,9 +16,9 @@ Answers already recorded stand until the user gives a new one.
 If `.work/knowledge.md` is missing, create it in English. "The record" in
 `step` says what it holds (`${CLAUDE_SKILL_DIR}/../step/SKILL.md`).
 
-Import it with `@.work/knowledge.md` in the instruction file this session
-loaded, `CLAUDE.md` or `AGENTS.md`, so every session has it. If there is
-neither, create `CLAUDE.md`. Don't add one beside an `AGENTS.md`: Claude Code
+Import it with `@.work/knowledge.md` in the project's instruction file this
+session loaded, `CLAUDE.md` or `AGENTS.md`, so every session has it. If there
+is neither, create `CLAUDE.md`. Don't add one beside an `AGENTS.md`: Claude Code
 would stop reading the `AGENTS.md`.
 
 ## A public repository
@@ -32,10 +32,9 @@ history. Commit nothing in `.work/` until they answer. If it is public,
 gitignore `.work/`. If `.work/` is already tracked there, offer
 `git rm -r --cached .work` and say that the history still holds it.
 
-Outside Git, if the work will produce code, offer a local repository, since
-without history a bad change can't be undone, and ask the question above with
-it. If they decline, record that. If no code is planned, record that there is
-no repository yet, to be offered once there is code.
+Outside Git, offer a local repository, since without history a bad change
+can't be undone, and ask the question above with it. If they decline, record
+that.
 
 ## Other companies' agents
 
