@@ -39,8 +39,7 @@ Shared by all work in the project:
   the work, traps, lasting facts about the user, permissions. Every session
   loads it. Past 400 words (`wc -w`), move detail only some tasks need to files
   under `.work/`, each with one line here saying when to read it. Checks, user
-  facts, permissions and the answer on the repository stay, since skills look
-  for them here.
+  facts and permissions stay, since skills look for them here.
 - `.work/setup.md`      One line for each change outside the project files, such
   as packages, services and settings, with how to undo it.
 
@@ -65,7 +64,8 @@ it only to its own repository, if it has one.
    ```markdown
    ## Facts
    What exists, its size against the spec's scale, how to verify it, what you
-   learned that the work doesn't show, and what you promised the user.
+   learned that the work doesn't show, what you promised the user, and what
+   you asked them that is still open.
 
    ## Proposal
    The next goal and why. Leave the how open.
@@ -75,13 +75,15 @@ it only to its own repository, if it has one.
 
 Then go on to the next step in this session, unless one of these applies.
 
-- An action is hard to reverse or reaches others. Each needs its own go-ahead.
-  Approval covers only what the user saw, not later versions or deferred runs.
-  A standing go-ahead in `knowledge.md` covers what it names.
 - A milestone in the spec is complete.
 - The work outgrows the spec's scale.
-- Everything left waits for the user's answer or action. Until then, ask,
-  and go on with work that doesn't rest on it.
+- Everything left before the next milestone waits for the user's answer,
+  go-ahead or action. Until then, ask, and go on with work that doesn't rest
+  on it.
+
+An action that is hard to reverse or reaches others needs its own go-ahead
+each time. Approval covers only what the user saw, not later versions or
+deferred runs. A standing go-ahead in `knowledge.md` covers what it names.
 
 When you stop, say what is done, what you couldn't verify, and what remains
 before the work is finished: what you can go on with, and what waits for the

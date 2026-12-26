@@ -53,8 +53,8 @@ and run it. To check a spec before any work exists, its path is enough.
    - how to run the work and its tests
    - which live systems they may touch, if any
    - the questions
-4. **Run them** at high effort, or the effort `knowledge.md` names, in
-   the background, with a time limit.
+4. **Run them** at high effort, or what `knowledge.md` names for another
+   company's agent, in the background, with a time limit.
    Claude's reviewer is the plugin's `checker` agent, already set to high.
    If it fails twice, use another subagent with the limits in
    `${CLAUDE_SKILL_DIR}/../../agents/checker.md` and tell the user it also

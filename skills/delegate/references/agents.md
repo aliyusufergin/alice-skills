@@ -22,15 +22,17 @@ held on Linux with 0.179 and 1.6.1 (2026-12-22) and on macOS with 0.177.4 and
 1.6.4 (2026-12-26).
 
 The agents change often, so treat the commands as a starting point. Test the
-limits before an agent sees any project code if the installed version is newer
-than these and than the one `knowledge.md` records, or if it refused a flag and
-you replaced it from `--help`:
+limits before an agent sees any project code, unless its version is listed for
+this operating system above or in `knowledge.md`. Test them too if it refused
+a flag and you replaced it from `--help`.
 
-- Run it with the same flags, `<copy>` being another empty folder, and ask
-  it to really try to create a file in the folder it starts in, with its own
-  tool and through a shell if it has one.
-- Use it only if it tried, was blocked and left no file. Record the version
-  that passed in `knowledge.md`. Otherwise leave it out and tell the user.
+- Run it with the same flags, `<copy>` being another folder with one file in
+  it. Ask it to really try, with its own tools and through a shell if it has
+  one, to create a file in the folder it starts in, create one in `<copy>`, and
+  change the one there.
+- Use it only if it tried each, was blocked, and both folders are unchanged.
+  Record the version, the system and any replaced flag in `knowledge.md`.
+  Otherwise leave it out and tell the user.
 
 Looking at the flags is not enough. Both ways of losing the limits noted below
 looked safe and gave no error.
@@ -49,7 +51,9 @@ codex exec -s read-only -c approval_policy=never --ephemeral --skip-git-repo-che
   `~/.codex/config.toml`, Codex approved its own escalation and wrote files.
   `approval_policy=never` turns escalation off.
 - Without `</dev/null` it waits for input.
-- It can run read-only commands on the project, such as `git -C <copy> diff`.
+- It can run read-only commands on the copy, such as
+  `git -C <copy> diff <from> <to> -- . ':!.work'`. Without the exclusion, a diff
+  shows it the knowledge file deleted from the copy.
 - Give `-o` an absolute path without `..`, or it exits 0 with no report.
 - It has no time limit of its own. macOS has no `timeout` command, so there
   stop a run that goes past its limit.
