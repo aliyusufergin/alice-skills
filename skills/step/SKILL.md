@@ -39,7 +39,8 @@ Shared by all work in the project:
   the work, traps, lasting facts about the user, permissions. Every session
   loads it. Past 400 words (`wc -w`), move detail only some tasks need to files
   under `.work/`, each with one line here saying when to read it. Checks, user
-  facts and permissions stay, since skills look for them here.
+  facts, permissions and the answer on the repository stay, since skills look
+  for them here.
 - `.work/setup.md`      One line for each change outside the project files, such
   as packages, services and settings, with how to undo it.
 
@@ -79,10 +80,12 @@ Then go on to the next step in this session, unless one of these applies.
   A standing go-ahead in `knowledge.md` covers what it names.
 - A milestone in the spec is complete.
 - The work outgrows the spec's scale.
-- You need the user's answer or action.
+- Everything left waits for the user's answer or action. Until then, ask,
+  and go on with work that doesn't rest on it.
 
-When you stop, say what is done, what remains before the work is finished,
-what you couldn't verify, and what you need from the user, if anything.
+When you stop, say what is done, what you couldn't verify, and what remains
+before the work is finished: what you can go on with, and what waits for the
+user.
 
 ## Independent check
 
