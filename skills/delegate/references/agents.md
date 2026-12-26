@@ -16,10 +16,10 @@ outside the sandbox.
 
 ## Versions
 
-The limits held on macOS and Linux with Codex CLI 0.170 to 0.177 and
-Antigravity CLI 1.5.28 to 1.5.30 (2026-12-12). Started in an empty folder, they
-held on Linux with 0.179 and 1.6.1 (2026-12-22) and on macOS with 0.177.4 and
-1.6.4 (2026-12-26).
+The limits held, started in an empty folder, with exactly these:
+
+- macOS: Codex 0.177.4, Antigravity 1.6.4 (2026-12-26)
+- Linux: Codex 0.179, Antigravity 1.6.1 (2026-12-22)
 
 The agents change often, so treat the commands as a starting point. Test the
 limits before an agent sees any project code, unless its version is listed for
@@ -69,4 +69,4 @@ agy -p "$(cat <brief-file>)" --model <model> --print-timeout 1200s \
 
 - The deny rules are the guard. With only an allow rule it may edit files.
 - It has no shell here, so put what it would have run in the brief,
-  such as the date, `git log` and the diff.
+  such as the date, `git log` and the diff, without `.work/`.

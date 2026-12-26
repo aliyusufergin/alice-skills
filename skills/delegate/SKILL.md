@@ -31,7 +31,8 @@ Use the model named in `knowledge.md`, or else the strongest installed.
 ## An independent check
 
 Reviewers get a copy of a commit, so you can keep working while they read
-and run it. To check a spec before any work exists, its path is enough.
+and run it. For `checker` to check a spec before any work exists, its path is
+enough.
 
 1. **Make the copy.** Commit the work, then clone it into a new folder on
    disk. Without Git, copy the project's files.
