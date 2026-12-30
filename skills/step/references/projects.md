@@ -5,27 +5,28 @@ in a container that can vanish with whatever was not pushed. The threads share
 `/mnt/project-files/`, so the record lives there: read `.work/` in the skills as
 `/mnt/project-files/work/`.
 
-A thread without that folder, such as one on the user's own computer, keeps
-`.work/` in the repository. It can't see the project's record, so if the work
-began in the project, tell the user instead of starting a second record.
-
 ## Setup
 
 - The repository holds no record, so don't ask whether it is public. Record in
-  `knowledge.md` where the record is; `step` takes that as the answer. Import
-  nothing into the repository's instruction file: an import would not reach the
-  folder.
-- If the folder has no `work/` and the clone or an unmerged branch has a
-  `.work/`, copy the newest there, correct what it says about its own place, and
-  tell the user which copy now counts. Offer to remove the old one and its import
-  from the repository, unless they also work there outside the project. Until
-  then ignore what that import loads.
-- Add one line to the project's memory (`MEMORY.md`), which every cloud thread
-  and the project conversation read: where the record is, that `knowledge.md`
-  there comes before any work, and that one thread at a time carries a work.
-- Keep each fact in one place. What the skills look for and what the work learned
-  go to `knowledge.md`; what project memory already says, leave there. Where the
-  two disagree, the user's latest words decide; correct the other.
+  `knowledge.md` where the record is; `step` takes that as the answer.
+- Instead of an import, put one line in the repository's instruction file: the
+  work's record is in the Claude project's shared folder, and a session without
+  `/mnt/project-files/` tells the user so instead of starting another.
+- An older record may exist. If the clone or an unmerged branch has works in
+  `.work/` that the folder lacks, copy the newest of each there and correct what
+  they say about their own place. `git ls-remote --heads origin` lists the
+  branches; the clone may show only the default one. If Git ignores `.work/`
+  and the clone has none, it may be on the user's computer: ask before starting
+  a new one. An uploaded folder loses its hidden folders, so they need to give
+  it another name.
+- Tell the user which copy now counts, and offer to remove the old one, saying
+  that the history still holds it. If they also work there outside the project,
+  let them choose one place for each work.
+- Add one line to the project's memory (`MEMORY.md`): where the record is, that
+  a session continuing a work reads `knowledge.md` there first while a subagent
+  reads only what its brief names, and that one thread at a time carries a work.
+- Don't repeat in `knowledge.md` what project memory already says. Where the two
+  disagree, the user's latest words decide; correct the other.
 
 ## Each step
 
@@ -34,30 +35,38 @@ began in the project, tell the user instead of starting a second record.
    work would erase each other's record. If `next.md` starts with another
    thread's hold, find out whether that thread still works on it, with the
    project's list of threads if you have a tool for that. If it does, or you
-   can't tell, change nothing and ask the user; take the work over if they say
-   so. Otherwise copy
-   `work/<name>/` to `work/.history/<name>-<UTC time>/`, since the folder has no
-   history, and put your own hold at the top of `next.md`:
+   can't tell, leave the work alone and ask the user; take it over if they say so.
+
+   Otherwise copy `work/<name>/` and the files beside it to
+   `work/.history/<name>-<UTC time>/`, since the folder has no history, and put
+   your hold at the top of `next.md`:
 
    ```markdown
-   Held by <$CLAUDE_CODE_REMOTE_SESSION_ID> since <UTC time>: <the step>.
-   Started by the user with: <their first words, so they can tell which thread>
+   Held by <$CLAUDE_CODE_REMOTE_SESSION_ID> on branch <branch> since <UTC time>:
+   <the step>. Thread: <its title, or what it was started for>
    ```
 
    Read it back after ten seconds, as writes take a moment to show. If another
-   thread's hold is there, that thread has the work. `knowledge.md` and
-   `setup.md` have no hold, since every work writes there: read them again right
-   before a change and keep it small.
+   thread's hold is there, that thread has the work. The files beside the works,
+   such as `knowledge.md`, have no hold: read them again right before a change
+   and keep it small.
 3. **Start from the work so far.** Your clone has the default branch. If
    `next.md` names a branch that is not merged yet, fetch it by name and build on
-   it.
+   it. Ask its pull request whether it was merged, since a shallow clone or
+   a squash merge hides that.
 4. **Push, then record,** instead of committing both together. The record must
    not name work that a lost container took with it. Under Facts, name the
    branch, commit and pull request.
 
-Your handover replaces the hold, if it is still yours. If you go on to another
-step, put the hold back above it. Leave none behind when you stop, also when you
-stop to wait for the user.
+If you go on to another step, put the hold back above the handover.
 
-At the end, ask the user to merge the work and keep `next.md` until it is.
-Without it, the next thread would not know that the work is on a branch.
+Before you stop, also to wait for the user, push what you have and write the
+handover without a hold. When they answer, hold the work again and reread the
+record, since another thread may have moved it on. If the hold is no longer
+yours, write nothing to the record and tell the user what you have and where.
+
+List in `setup.md` only what outlives the container. How to prepare a new one
+goes to `knowledge.md`.
+
+At the end, ask the user to merge the work, and remove `next.md` only once it is
+merged. Without it, the next thread would not know that the work is on a branch.

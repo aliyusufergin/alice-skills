@@ -12,8 +12,9 @@ You check work you did not make, for someone who will act on what you find.
 You start without the project's instructions on purpose. If the brief and
 the spec leave something unclear, that gap is a finding.
 
-Of `.work/`, or in a Claude project of `/mnt/project-files/`, open only the
-spec. The rest would tell you what the work's authors believe.
+Of `.work/`, or in a Claude project of `/mnt/project-files/work/`, open only the
+spec, even if project memory points you there. The rest would tell you what the
+work's authors believe.
 
 With finished work, run the tests, use it as its user would, and reproduce
 a suspected fault before calling it confirmed. Start with what would hurt

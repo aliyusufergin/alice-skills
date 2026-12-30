@@ -46,7 +46,7 @@ Run these commands in Claude Code.
 Threads that Claude starts in the cloud load the plugins of your claude.ai account, not the ones installed on your computer. This version is on the `claude-projects` branch, and the documented ways to add a marketplace on claude.ai take a repository but no branch, so add it as a file:
 
 1. Download the branch as a zip: on GitHub, choose the `claude-projects` branch, then **Code > Download ZIP**.
-2. On [claude.ai/customize/plugins](https://claude.ai/customize/plugins), turn off the `alice-skills` you already have. Both have the same name, and with two enabled it is not documented which one loads.
+2. On [claude.ai/customize/plugins](https://claude.ai/customize/plugins), turn off or remove the `alice-skills` you already have. Both have the same name, and with two enabled it is not documented which one loads.
 3. Choose **Add > Upload plugin** and pick the zip.
 4. Start a new thread. Running threads keep the plugin they started with.
 
@@ -77,13 +77,13 @@ You can reuse your existing `.work/` records. See the [Antigravity guide](https:
 
 ## In a Claude project
 
-Each cloud thread of a [project](https://code.claude.com/docs/en/claude-projects) starts from a fresh clone, so a record in the repository is lost if Git ignores it and stays on an unmerged branch if it doesn't. Where `/mnt/project-files/` exists, the skills therefore keep the record in `/mnt/project-files/work/`, which all the project's cloud threads share. What else changes is in [`projects.md`](skills/step/references/projects.md); outside a project nothing does.
+Each cloud thread of a [project](https://code.claude.com/docs/en/claude-projects) starts from a fresh clone, so a record in the repository is lost if Git ignores it and stays on an unmerged branch if it doesn't. Where `/mnt/project-files/` exists, the skills therefore keep the record in `/mnt/project-files/work/`, which all the project's cloud threads share. What else changes is in [`projects.md`](skills/step/references/projects.md); outside a project the record works as before.
 
-- **Starting:** `/alice-skills:spec` must be a message of its own. Written after other text, it did not run.
+- **Starting:** put `/alice-skills:spec` at the start of a message in a thread. After other text it did not run when tried.
 - **Memory:** the project's memory holds one line that points to the record. `knowledge.md` stays the only place for what the skills look up.
 - **One thread per work:** a thread marks the work as held in `next.md`, and another one asks you instead of overwriting it. This is an instruction, not a lock: the folder keeps the last write, so two threads started in the same moment can still collide.
-- **Going on elsewhere:** a thread on your own computer (Remote Control) or a plain Claude Code session does not see the folder, so continue the work in the project's cloud threads.
-- **Compaction:** the hook looks in the shared folder first.
+- **Going on elsewhere:** a thread on your own computer (Remote Control) uses the plugin installed there and does not see the folder, and neither does a plain Claude Code session, so continue the work in the project's cloud threads.
+- **Compaction:** the hook looks in the shared folder first. In a project's thread it was seen to load, not yet to run at a real compaction.
 
 ## Hooks
 
@@ -91,7 +91,7 @@ The plugin runs a small shell script (`hooks/compact.sh`) around each compaction
 
 ## Independent checks
 
-The plugin's own `checker` agent looks at a spec before it is shown to you, and at the work when much will rest on a step, at milestones, before anything hard to undo and at the end. It starts without your `CLAUDE.md` or `AGENTS.md` and the knowledge file (`omitClaudeMd`), since what they say could fill a gap in the spec and hide it. It gets the spec, the changes, what you were told and how to run the work, and it can run the tests and reproduce a fault.
+The plugin's own `checker` agent looks at a spec before it is shown to you, and at the work when much will rest on a step, at milestones, before anything hard to undo and at the end. It starts without your `CLAUDE.md` or `AGENTS.md` and the knowledge file (`omitClaudeMd`), since what they say could fill a gap in the spec and hide it. It gets the spec, the changes, what you were told and how to run the work, and it can run the tests and reproduce a fault. In a Claude project it still sees the project's memory, which is one more reason to keep only a pointer there.
 
 It works on a temporary copy of a commit, so Claude can carry on meanwhile. It has a shell, so its instructions, not a barrier, keep it to that copy and out of the rest of `.work/`. It needs Claude Code 2.1.271 or later; before that it also sees the knowledge file, as does the ordinary subagent Claude falls back to, and tells you about, when `checker` fails.
 

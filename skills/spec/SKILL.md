@@ -10,11 +10,8 @@ Capture what the user wants, why, and how they will know it is done.
 The agents doing the work will know more by then, so leave the approach to
 them, and room for better ideas than today's.
 
-Load the `alice-skills:start` skill first.
-
-In a Claude project (`/mnt/project-files/` exists), first read
-`${CLAUDE_SKILL_DIR}/../step/references/projects.md`: `.work/` is
-`/mnt/project-files/work/` there.
+Load the `alice-skills:start` skill first. In a Claude project it moves `.work/`
+to the project's shared folder.
 
 Work from the conversation, any `survey.md` and `.work/knowledge.md`.
 Ask only what passes the test under "Ask only what matters" in `clarify`

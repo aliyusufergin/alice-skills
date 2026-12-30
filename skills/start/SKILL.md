@@ -12,7 +12,7 @@ questions don't interrupt the work later. Do only what is missing.
 Answers already recorded stand until the user gives a new one.
 
 In a Claude project (`/mnt/project-files/` exists), first read
-`${CLAUDE_SKILL_DIR}/../step/references/projects.md`. It replaces the import and
+`${CLAUDE_SKILL_DIR}/../step/references/projects.md`. Its "Setup" replaces the import and
 the questions about the repository below.
 
 ## The knowledge file

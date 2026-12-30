@@ -40,8 +40,8 @@ Once the user agrees with the intent, recommend a path and let them choose.
 - For work that spans sessions, recommend `/spec`. It writes down what they
   want and how they'll know it's done, so they won't have to explain it again.
   Only the user can start it, so give the command as this session lists it,
-  for example `/alice-skills:spec`, to send as a message of its own: after other
-  text it does not run.
+  for example `/alice-skills:spec`, to put at the start of a message: after other
+  text it may not run.
 
 In either case, start with `/survey` if the approach is open or
 the territory unfamiliar.

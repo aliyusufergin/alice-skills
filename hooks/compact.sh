@@ -8,7 +8,7 @@
 printf '%s' "$input" | grep -q '"agent_id"[[:space:]]*:' && exit 0
 # ALICE_PROJECT_FILES exists for tests/hook.sh only.
 record="${ALICE_PROJECT_FILES:-/mnt/project-files}/work"
-[ -d "$record" ] || record="${CLAUDE_PROJECT_DIR:-$PWD}/.work"
+[ -f "$record/knowledge.md" ] || record="${CLAUDE_PROJECT_DIR:-$PWD}/.work"
 work=""
 for f in "$record"/*/next.md; do
   [ -f "$f" ] && work="$work $(basename "$(dirname "$f")")"
