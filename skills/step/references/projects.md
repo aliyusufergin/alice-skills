@@ -42,14 +42,14 @@ in a container that can vanish with whatever was not pushed. The threads share
    stopped, or you can't tell, leave the work alone and ask the user. If it has,
    or the user says so, take the work over.
 
-   Before you hold a work, new or taken over, make a backup, since the folder has
+   Before you hold a work, free or taken over, make a backup, since the folder has
    no history. Only a work that doesn't exist yet needs none: its hold comes
    first, as a `next.md` with nothing else in it.
 
    ```sh
    cd /mnt/project-files/work &&
    backup="history/<name>-$(date -u +%Y%m%dT%H%M%SZ)" &&
-   mkdir -p "$backup" && cp -r "<name>" knowledge.md "$backup"/
+   mkdir -p "$backup" && cp -r "<name>" *.md "$backup"/
    ```
 
    Then look at `next.md` once more and, in the same command, if nobody has taken
@@ -75,8 +75,9 @@ in a container that can vanish with whatever was not pushed. The threads share
    not name work that a lost container took with it. Under Facts, name the
    branch, commit and pull request.
 
-   Right before you write the record, look at the hold. If it is no longer yours,
-   write nothing there and tell the user what you have and where.
+   Right before you write the record, or files of work without Git, look at the
+   hold. If it is no longer yours, write nothing there and tell the user what you
+   have and where, so they can pass it on to the thread that holds the work.
 
 If you go on to another step, write the handover with your hold already on top.
 
@@ -86,9 +87,10 @@ thread may have moved the work on, maybe to another branch.
 
 Work without a Git repository lives in a folder of its own in
 `/mnt/project-files/`, outside `work/`, or it is lost with the container. Name
-that folder wherever a branch is asked for, and copy the files you are about to
-change to `files/` in the backup. An independent check gets a copy of that
-folder and the spec, nothing else.
+that folder wherever a branch is asked for. Before each step that changes files
+there, make a new backup and copy those files to `files/` in it, with their
+subfolders. An independent check gets a copy of that folder and the spec, nothing
+else.
 
 List in `setup.md` only what outlives the container. How to prepare a new one
 goes to `knowledge.md`.

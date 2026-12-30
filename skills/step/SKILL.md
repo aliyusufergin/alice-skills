@@ -53,8 +53,9 @@ it only to its own repository, if it has one.
 
 ## A step
 
-1. **Orient.** Read the record and check the state it claims before building
-   on it. After a compaction, reread it and take what is newer from the summary.
+1. **Orient.** Read the record (in a Claude project, hold the work first) and
+   check the state it claims before building on it. After a compaction, reread
+   it and take what is newer from the summary.
    If the handover says the spec awaits approval, show the user the spec
    and wait for their yes. If `knowledge.md` is missing, or has no answer on
    whether the repository is public or on other companies' agents,
