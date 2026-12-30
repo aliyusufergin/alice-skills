@@ -81,7 +81,8 @@ Each cloud thread of a [project](https://code.claude.com/docs/en/claude-projects
 
 - **Starting:** put `/alice-skills:spec` at the start of a message in a thread. After other text it did not run when tried.
 - **Memory:** the project's memory holds one line that points to the record. `knowledge.md` stays the only place for what the skills look up.
-- **One thread per work:** a thread marks the work as held in `next.md`, and another one asks you instead of overwriting it. This is an instruction, not a lock: the folder keeps the last write, so two threads started in the same moment can still collide.
+- **One thread per work:** a thread marks the work as held in `next.md`, and another one asks you instead of overwriting it. This is an instruction, not a lock: the folder keeps the last write and shows it with a delay, so two threads can in rare cases still collide.
+- **Backups:** each time a thread takes a work, it copies the record to `work/history/`. Nothing removes those copies, so delete old ones when you like.
 - **Going on elsewhere:** a thread on your own computer (Remote Control) uses the plugin installed there and does not see the folder, and neither does a plain Claude Code session, so continue the work in the project's cloud threads.
 - **Compaction:** the hook looks in the shared folder first. In a project's thread it was seen to load, not yet to run at a real compaction.
 

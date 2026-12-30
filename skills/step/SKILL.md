@@ -40,8 +40,8 @@ In `.work/<name>/`, written in English:
 Shared by all work in the project:
 
 - `.work/knowledge.md`  What other work here needs: domain terms, how to check
-  the work, traps, lasting facts about the user, permissions. Every session
-  loads it. Past 400 words (`wc -w`), move detail only some tasks need to files
+  the work, traps, lasting facts about the user, permissions. Outside a Claude
+  project every session loads it. Past 400 words (`wc -w`), move detail only some tasks need to files
   under `.work/`, each with one line here saying when to read it. Checks, user
   facts and permissions stay, since skills look for them here.
 - `.work/setup.md`      One line for each change outside the project files, such
