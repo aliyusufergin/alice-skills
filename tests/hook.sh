@@ -19,8 +19,8 @@ expect "unrelated folder called work: repository's record" "$tmp/repo/.work (loc
 expect "nothing in progress in the folder: silent, the repository's copy is old" "" "$(run pre '{}')"
 mkdir -p "$tmp/files/work/shared" "$tmp/files/work/history/shared-1/shared" && : > "$tmp/files/work/shared/next.md" && : > "$tmp/files/work/history/shared-1/shared/next.md"
 expect "project folder wins, history left out" "$tmp/files/work (shared)" "$(run post '{}')"
-expect "post names knowledge.md" "knowledge.md" "$(run post '{}')"
-rules=$(run post '{}' | sed -n 's/.* Read \(.*projects.md\) again too.*/\1/p')
+expect "post names knowledge.md" "$tmp/files/work/knowledge.md" "$(run post '{}')"
+rules=$(run post '{}' | sed -n 's/.*knowledge.md and \(.*projects.md\) again too.*/\1/p')
 expect "post points to rules that exist" "yes" "$([ -f "$rules" ] && echo yes || echo "no: $rules")"
 expect "pre names it too" "$tmp/files/work (shared)" "$(run pre '{}')"
 expect "subagent: silent" "" "$(run post '{"agent_id": "a1"}')"

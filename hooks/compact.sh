@@ -8,7 +8,7 @@
 printf '%s' "$input" | grep -q '"agent_id"[[:space:]]*:' && exit 0
 # ALICE_PROJECT_FILES exists for tests/hook.sh only.
 record="${ALICE_PROJECT_FILES:-/mnt/project-files}/work"
-rules=" Read $(cd "$(dirname "$0")/.." && pwd)/skills/step/references/projects.md again too: it says how the record is kept in this Claude project."
+rules=" Read $record/knowledge.md and $(cd "$(dirname "$0")/.." && pwd)/skills/step/references/projects.md again too: nothing else loads them in this Claude project."
 [ -f "$record/knowledge.md" ] || { record="${CLAUDE_PROJECT_DIR:-$PWD}/.work"; rules=""; }
 work=""
 for f in "$record"/*/next.md; do
@@ -17,5 +17,5 @@ done
 [ -z "$work" ] && exit 0
 case "$1" in
   pre) echo "Work in progress is recorded in $record (${work# }), which the agent will re-read after this. If this session was on one of these, name it, and leave out what that record or the project's files already hold. Keep what exists only in this conversation: what the user asked, said or decided; progress made since the record was last updated; and anything still running in the background." ;;
-  post) echo "This session was just compacted. Work in progress is recorded in $record (${work# }). If the summary names one of these as this session's work, then before continuing it re-read its spec.md, next.md, journal.md and done.md, and knowledge.md beside it, then take from the summary what came after the record was last updated: progress and the user's words.$rules" ;;
+  post) echo "This session was just compacted. Work in progress is recorded in $record (${work# }). If the summary names one of these as this session's work, then before continuing it re-read its spec.md, next.md, journal.md and done.md, then take from the summary what came after the record was last updated: progress and the user's words.$rules" ;;
 esac

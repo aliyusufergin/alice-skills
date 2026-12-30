@@ -30,7 +30,8 @@ in a container that can vanish with whatever was not pushed. The threads share
 
 ## Each step
 
-1. Read `knowledge.md` first, since nothing loads it for you.
+1. Read `knowledge.md` in the shared folder first, since nothing loads it for
+   you. If the repository still imports an older copy, ignore that one.
 2. **Hold the work** before you read the rest of the record or change anything.
    The folder keeps only the last write, so two threads on one work would erase
    each other's record.
@@ -38,20 +39,22 @@ in a container that can vanish with whatever was not pushed. The threads share
    If `next.md` starts with another thread's hold, look that thread up in the
    project's list of threads. `status_bucket` tells whether it has stopped
    (`completed` or `failed`); `status` stays active after that. If it has not
-   stopped, or you can't tell, leave the work alone and ask the user. Take it
-   over if they say so.
+   stopped, or you can't tell, leave the work alone and ask the user. If it has,
+   or the user says so, take the work over.
 
-   Otherwise make a backup, since the folder has no history:
+   Before you hold a work, new or taken over, make a backup, since the folder has
+   no history. Only a work that doesn't exist yet needs none: its hold comes
+   first, as a `next.md` with nothing else in it.
 
    ```sh
-   cd /mnt/project-files/work
-   backup=history/<name>-$(date -u +%Y%m%dT%H%M%SZ)
-   mkdir -p "$backup" && cp -r <name> *.md "$backup"/
+   cd /mnt/project-files/work &&
+   backup="history/<name>-$(date -u +%Y%m%dT%H%M%SZ)" &&
+   mkdir -p "$backup" && cp -r "<name>" knowledge.md "$backup"/
    ```
 
-   Then read `next.md` once more, and if it is still free, put your hold at its
-   top at once, with your `$CLAUDE_CODE_REMOTE_SESSION_ID` and the step that the
-   handover proposes:
+   Then look at `next.md` once more and, in the same command, if nobody has taken
+   it since you first looked, put your hold at its top in place of any old one.
+   Use your `$CLAUDE_CODE_REMOTE_SESSION_ID` and the step the handover proposes:
 
    ```markdown
    Held by cse_01AbCdEf on branch claude/report-tests since 2026-12-30T09:43:54Z:
@@ -59,34 +62,37 @@ in a container that can vanish with whatever was not pushed. The threads share
    ```
 
    Read it back after ten seconds, as writes take a moment to show. If another
-   thread's hold is there, that thread has the work. A new work gets its hold
-   first too, as a `next.md` with nothing else in it.
+   thread's hold is there, that thread has the work. When you take a work over,
+   keep the old hold's branch under Facts until yours is pushed.
 
    The files beside the works, such as `knowledge.md`, have no hold: read them
    again right before a change and keep it small.
-3. **Start from the work so far.** Your clone has the default branch. If
-   `next.md` names a branch that is not merged yet, fetch it by name and build on
-   it. Ask its pull request whether it was merged, since a shallow clone or
-   a squash merge hides that.
+3. **Start from the work so far.** Your clone has the default branch, perhaps
+   without its older commits, so fetch what you need by name. If `next.md` names
+   a branch that is not merged yet, build on it. Its pull request, if it has one,
+   says whether it was merged; a shallow clone or a squash merge hides that.
 4. **Push, then record,** instead of committing both together. The record must
    not name work that a lost container took with it. Under Facts, name the
    branch, commit and pull request.
 
-Work without a Git repository lives in the shared folder too, or it is lost with
-the container. Name its folder wherever a branch is asked for, and copy the files
-you are about to change into the backup.
+   Right before you write the record, look at the hold. If it is no longer yours,
+   write nothing there and tell the user what you have and where.
 
-If you go on to another step, put the hold back above the handover.
+If you go on to another step, write the handover with your hold already on top.
 
 Before you stop, also to wait for the user, push what you have and write the
 handover without a hold. When they answer, start again from 1, since another
-thread may have moved the work on, maybe to another branch. If the hold is no
-longer yours, write nothing to the record and tell the user what you have and
-where.
+thread may have moved the work on, maybe to another branch.
+
+Work without a Git repository lives in a folder of its own in
+`/mnt/project-files/`, outside `work/`, or it is lost with the container. Name
+that folder wherever a branch is asked for, and copy the files you are about to
+change to `files/` in the backup. An independent check gets a copy of that
+folder and the spec, nothing else.
 
 List in `setup.md` only what outlives the container. How to prepare a new one
 goes to `knowledge.md`.
 
-At the end, ask the user to merge the branch, and remove `next.md` only once it
-is merged. Without it, the next thread would not know that the work is on
-a branch.
+At the end, if the work is on a branch, ask the user to merge it, and remove
+`next.md` only once it is merged. Without it, the next thread would not know
+that the work is on a branch.
