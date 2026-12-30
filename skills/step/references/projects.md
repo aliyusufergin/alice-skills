@@ -19,9 +19,9 @@ in a container that can vanish with whatever was not pushed. The threads share
   and the clone has none, it may be on the user's computer: ask before starting
   a new one. An uploaded folder loses its hidden folders, so they need to give
   it another name.
-- Tell the user which copy now counts, and offer to remove the old one, saying
-  that the history still holds it. If they also work there outside the project,
-  let them choose one place for each work.
+- Tell the user which copy now counts, and offer to remove the old one and its
+  import, saying that the history still holds it. If they also work there outside
+  the project, let them choose one place for each work.
 - Add one line to the project's memory (`MEMORY.md`): where the record is, that
   a session continuing a work reads `knowledge.md` there first while a subagent
   reads only what its brief names, and that one thread at a time carries a work.
@@ -61,8 +61,8 @@ in a container that can vanish with whatever was not pushed. The threads share
 If you go on to another step, put the hold back above the handover.
 
 Before you stop, also to wait for the user, push what you have and write the
-handover without a hold. When they answer, hold the work again and reread the
-record, since another thread may have moved it on. If the hold is no longer
+handover without a hold. When they answer, reread the record and hold the work
+again, since another thread may have moved it on, maybe to another branch. If the hold is no longer
 yours, write nothing to the record and tell the user what you have and where.
 
 List in `setup.md` only what outlives the container. How to prepare a new one
