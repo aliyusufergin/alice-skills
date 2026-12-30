@@ -1,0 +1,21 @@
+#!/bin/sh
+# Checks where hooks/compact.sh looks for the record. Run: sh tests/hook.sh
+hook="$(cd "$(dirname "$0")/.." && pwd)/hooks/compact.sh"
+tmp=$(mktemp -d) && trap 'rm -rf "$tmp"' EXIT
+fail=0
+run() { printf '%s' "$2" | ALICE_PROJECT_FILES="$tmp/files" CLAUDE_PROJECT_DIR="$tmp/repo" sh "$hook" "$1"; }
+expect() { # name, wanted text ("" = silence), actual
+  if { [ -z "$2" ] && [ -z "$3" ]; } || { [ -n "$2" ] && printf '%s' "$3" | grep -qF -- "$2"; }; then echo "ok   $1"
+  else echo "FAIL $1: $3"; fail=1; fi
+}
+mkdir -p "$tmp/repo"
+expect "no record: silent" "" "$(run post '{}')"
+mkdir -p "$tmp/repo/.work/local" && : > "$tmp/repo/.work/local/next.md"
+expect "no project folder: repository's record" "$tmp/repo/.work (local)" "$(run post '{}')"
+mkdir -p "$tmp/files/work/done"
+expect "nothing in progress in the folder: silent, the repository's copy is old" "" "$(run pre '{}')"
+mkdir -p "$tmp/files/work/shared" "$tmp/files/work/.history/old-1" && : > "$tmp/files/work/shared/next.md" && : > "$tmp/files/work/.history/old-1/next.md"
+expect "project folder wins, history left out" "$tmp/files/work (shared)" "$(run post '{}')"
+expect "pre names it too" "$tmp/files/work (shared)" "$(run pre '{}')"
+expect "subagent: silent" "" "$(run post '{"agent_id": "a1"}')"
+exit $fail

@@ -8,6 +8,10 @@ description: Absorbs a new idea or change of mind into work already underway
 Fold the change into the work so a fresh agent can follow the new direction
 from the record. Keep the record in English.
 
+In a Claude project (`/mnt/project-files/` exists), first read
+`${CLAUDE_SKILL_DIR}/../step/references/projects.md`: `.work/` is
+`/mnt/project-files/work/` there, and another thread may hold the work.
+
 Read the spec and record if they exist, and bring any step in progress to
 a point a fresh agent could pick up. Tell the user which case each change is.
 

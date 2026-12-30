@@ -1,6 +1,6 @@
 # alice-skills
 
-[Install for Claude Code](#claude-code) · [Install for Codex](#codex) · [Install for Antigravity](#antigravity)
+[Install for Claude Code](#claude-code) · [Install for Claude Projects](#claude-projects) · [Install for Codex](#codex) · [Install for Antigravity](#antigravity)
 
 Intent-first Claude Code skills for working on code or anything else. They state what good looks like and leave the how to the model. They stay firm only at the boundaries: who may change what, and what one agent hands to the next.
 
@@ -41,6 +41,17 @@ Run these commands in Claude Code.
 /plugin install alice-skills@alice-skills
 ```
 
+### Claude Projects
+
+Threads that Claude starts in the cloud load the plugins of your claude.ai account, not the ones installed on your computer. This version is on the `claude-projects` branch, and the documented ways to add a marketplace on claude.ai take a repository but no branch, so add it as a file:
+
+1. Download the branch as a zip: on GitHub, choose the `claude-projects` branch, then **Code > Download ZIP**.
+2. On [claude.ai/customize/plugins](https://claude.ai/customize/plugins), turn off the `alice-skills` you already have. Both have the same name, and with two enabled it is not documented which one loads.
+3. Choose **Add > Upload plugin** and pick the zip.
+4. Start a new thread. Running threads keep the plugin they started with.
+
+An uploaded plugin does not follow the repository: for a newer version, upload it again. To go back, remove it and turn the other one on. Your account's plugins also reach Claude Code on computers where you are signed in, unless one of the same name is installed there; outside a project this version works in `.work/` as before.
+
 ### Codex
 
 The [`codex` branch](https://github.com/aliyusufergin/alice-skills/tree/codex) packages all seven skills for Codex. Run these commands in your terminal.
@@ -64,9 +75,19 @@ agy plugin install https://github.com/aliyusufergin/alice-skills/tree/antigravit
 
 You can reuse your existing `.work/` records. See the [Antigravity guide](https://github.com/aliyusufergin/alice-skills/blob/antigravity/README.md) for compaction, independent checks and other agents. The sections below cover Claude Code.
 
+## In a Claude project
+
+Each cloud thread of a [project](https://code.claude.com/docs/en/claude-projects) starts from a fresh clone, so a record in the repository is lost if Git ignores it and stays on an unmerged branch if it doesn't. Where `/mnt/project-files/` exists, the skills therefore keep the record in `/mnt/project-files/work/`, which all the project's cloud threads share. What else changes is in [`projects.md`](skills/step/references/projects.md); outside a project nothing does.
+
+- **Starting:** `/alice-skills:spec` must be a message of its own. Written after other text, it did not run.
+- **Memory:** the project's memory holds one line that points to the record. `knowledge.md` stays the only place for what the skills look up.
+- **One thread per work:** a thread marks the work as held in `next.md`, and another one asks you instead of overwriting it. This is an instruction, not a lock: the folder keeps the last write, so two threads started in the same moment can still collide.
+- **Going on elsewhere:** a thread on your own computer (Remote Control) or a plain Claude Code session does not see the folder, so continue the work in the project's cloud threads.
+- **Compaction:** the hook looks in the shared folder first.
+
 ## Hooks
 
-The plugin runs a small shell script (`hooks/compact.sh`) around each compaction. When the project has work in progress in `.work/` (a `next.md` handover), it asks the summary to keep what exists only in the conversation rather than what the record already holds, and reminds the agent to re-read the record afterwards; otherwise it prints nothing. It also prints nothing when a subagent compacts, so a subagent given only part of the work (such as an independent check) is not sent to read the whole record. That silence needs Claude Code 2.1.323 or later, the first version whose compaction hooks receive the subagent's `agent_id`; before it, a compacting subagent is also told to re-read the record. It needs `sh`, so on Windows it works only with Git Bash or WSL.
+The plugin runs a small shell script (`hooks/compact.sh`) around each compaction. When the project has work in progress in its record (a `next.md` handover), it asks the summary to keep what exists only in the conversation rather than what the record already holds, and reminds the agent to re-read the record afterwards; otherwise it prints nothing. It also prints nothing when a subagent compacts, so a subagent given only part of the work (such as an independent check) is not sent to read the whole record. That silence needs Claude Code 2.1.323 or later, the first version whose compaction hooks receive the subagent's `agent_id`; before it, a compacting subagent is also told to re-read the record. It needs `sh`, so on Windows it works only with Git Bash or WSL.
 
 ## Independent checks
 

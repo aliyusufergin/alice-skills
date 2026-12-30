@@ -42,7 +42,8 @@ Stop when more reading would no longer change your recommendation.
 Tell the user the bottom line and the open decisions, each with your
 recommendation. If the work fits in one session, that is the whole report.
 
-Otherwise also write `.work/<name>/survey.md` in English, with the sections
+Otherwise also write `.work/<name>/survey.md` (in a Claude project
+`/mnt/project-files/work/<name>/survey.md`) in English, with the sections
 that bear on a decision: Intent, Bottom line, Options, Pitfalls, Decisions this
 opens, Sources. Facts other work in this project needs go to
 `.work/knowledge.md`, as "The record" in `step` describes

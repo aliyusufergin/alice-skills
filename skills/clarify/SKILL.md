@@ -8,7 +8,8 @@ description: Turns a rough idea into a shared understanding of what the user
 
 Find out what the user wants to be true when the work is done.
 
-If the work already has a spec in `.work/`, `/step` continues it.
+If the work already has a spec in `.work/` (`/mnt/project-files/work/` in a
+Claude project), `/step` continues it.
 If the intent is already clear, go straight to "Next step".
 
 ## Restate the intent
@@ -39,7 +40,8 @@ Once the user agrees with the intent, recommend a path and let them choose.
 - For work that spans sessions, recommend `/spec`. It writes down what they
   want and how they'll know it's done, so they won't have to explain it again.
   Only the user can start it, so give the command as this session lists it,
-  for example `/alice-skills:spec`.
+  for example `/alice-skills:spec`, to send as a message of its own: after other
+  text it does not run.
 
 In either case, start with `/survey` if the approach is open or
 the territory unfamiliar.

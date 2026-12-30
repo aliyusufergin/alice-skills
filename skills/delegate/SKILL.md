@@ -15,9 +15,9 @@ so the user knows where the work and quota went.
 ## Another company's agent
 
 Using one sends project code to that company, so it needs the user's recorded
-yes in `.work/knowledge.md`, and only for the uses it names. It checks work and
-takes reading that would fill this session. Claude implements, even where
-an older yes allows more.
+yes in `.work/knowledge.md` (`/mnt/project-files/work/knowledge.md` in a Claude
+project), and only for the uses it names. It checks work and takes reading that
+would fill this session. Claude implements, even where an older yes allows more.
 
 If work with a record has no answer on this, load the `alice-skills:start`
 skill before the first hand-off.
@@ -43,10 +43,11 @@ enough.
 
 2. **Keep only the spec in the copy's `.work/`.** The rest tells what the
    authors believe, which would hide the gaps the check is for, and holds facts
-   about the user. Delete the rest from the copy, or copy the spec in if Git
-   ignores `.work/`. A clone's history may still have it, so point reviewers
-   at diffs that leave it out (`-- . ':!.work'`) and tell them not to open it
-   there.
+   about the user. Delete the rest from the copy, or copy the spec in if the
+   repository doesn't hold it (Git ignores `.work/`, or the record is in a Claude
+   project's `/mnt/project-files/work/`). A clone's history may still have it, so
+   point reviewers at diffs that leave it out (`-- . ':!.work'`) and tell them
+   not to open it there.
 3. **Brief all reviewers alike,** and leave your own view of the work out.
    Give them:
    - the copy, the spec's path in it and the changes to look at

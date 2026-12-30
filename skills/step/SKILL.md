@@ -10,6 +10,10 @@ for a fresh agent to continue without this conversation.
 Without a spec, small tasks go ahead directly. Larger work starts with
 `/spec`, which only the user can start.
 
+In a Claude project (`/mnt/project-files/` exists), first read
+`${CLAUDE_SKILL_DIR}/references/projects.md`: the record is kept there, not in
+the repository.
+
 ## Who decides
 
 The user owns intent, commitments, "not doing" and "done means".
